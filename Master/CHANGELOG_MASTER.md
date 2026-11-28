@@ -4,11 +4,13 @@
 > Versão de referência: GNU Radio **3.10.12** + `gr-ieee802-11` (build 2025-09) + `gr-foo`
 > Todos os ficheiros desta pasta compilam com `grcc` (0 erros) e foram executados 10 s cada em modo headless, **sem hardware** (cadeia TX+RX simulada), sem erros de runtime.
 
+> **Versão única.** Esta pasta entrega apenas o fluxo final — `Master/master.grc`. As versões intermédias (v1–v5) foram removidas do repositório; fica aqui o registo do que cada uma acrescentou.
+
 ## Como usar
 
 ```bash
-grcc -o /tmp/out Master/master_v6.grc     # valida e gera o .py
-gnuradio-companion Master/master_v6.grc   # abre no GRC
+grcc -o /tmp/out Master/master.grc     # valida e gera o .py
+gnuradio-companion Master/master.grc   # abre no GRC
 ```
 
 Cada versão é **autónoma**: inclui transmissor 802.11a, canal, recetor e instrumentação. Não há dependências de ficheiros externos nem de periféricos. Para trabalhar com o Pluto, substituir o bloco `channel` (saída do `gain_block`) pela fonte `iio_pluto_source` já usada no projeto original — os parâmetros de amostragem são os mesmos (20 Msps).

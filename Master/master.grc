@@ -11,7 +11,7 @@ options:
     generator_class_name: PythonQtGuiGenerator
     generator_module: gnuradio.grc.workflows.python_qt_gui
     hier_block_src_path: '.:'
-    id: master_v6
+    id: master
     max_nouts: '0'
     output_language: python
     qt_qss_theme: ''
@@ -19,7 +19,7 @@ options:
     run: 'True'
     run_command: '{python} -u {filename}'
     thread_safe_setters: ''
-    title: Master v6 - recetor completo com Socket PDU/Wireshark
+    title: Master - recetor completo com Socket PDU/Wireshark
   states:
     bus_sink: false
     bus_source: false

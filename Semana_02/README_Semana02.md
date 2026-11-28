@@ -70,7 +70,7 @@ o que na nossa cadeia dá tipicamente $0{,}45$–$0{,}65$. Com $N_{win}=48$ e $p
 
 ### 2.2 Efeito medido de variar o threshold
 
-Condições: cadeia completa (TX+RX simulados, como no `master_v2`), 20 Msps, BPSK 1/2, payload 10 B, 1 trama/100 ms, 4 s (≈40 tramas), ruído 0,01, $N_{win}=48$, `sync_length`=320, `delay`=320. O `demo_s2` termina no `tag_dbg_short`; para contar tramas descodificadas usa-se o `master`.
+Condições: cadeia completa (TX+RX simulados, como no `master`), 20 Msps, BPSK 1/2, payload 10 B, 1 trama/100 ms, 4 s (≈40 tramas), ruído 0,01, $N_{win}=48$, `sync_length`=320, `delay`=320. O `demo_s2` termina no `tag_dbg_short`; para contar tramas descodificadas usa-se o `master`.
 
 | $\theta$ | Tramas descodificadas | Interpretação |
 |---|---|---|
@@ -165,7 +165,7 @@ O `Tag Debug` mostra linhas do tipo (formato real do GNU Radio 3.10):
 Offset: 0  Source: sync_short  Key: wifi_start  Value: 0.00149614
 ```
 
-Sem CFO injetada, o valor fica na ordem de $10^{-3}$ rad/amostra (≈5 kHz — resíduo do ruído). Com `cfo_hz = 100 kHz` no `master_v3`, sobe para ≈0,0314 rad/amostra; multiplicar por $f_s/(2\pi)$ devolve os 100 kHz.
+Sem CFO injetada, o valor fica na ordem de $10^{-3}$ rad/amostra (≈5 kHz — resíduo do ruído). Com `cfo_hz = 100 kHz` no `master`, sobe para ≈0,0314 rad/amostra; multiplicar por $f_s/(2\pi)$ devolve os 100 kHz.
 
 ---
 

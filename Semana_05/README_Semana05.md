@@ -130,7 +130,7 @@ pelo que a quantização em 8 bits preserva a informação essencial. O Viterbi 
 1. **SIGNAL válido vs inválido.** Subir o ruído até a trama deixar de descodificar. Com `debug=True` no equalizador vê-se `SIGNAL: wrong parity` *antes* de qualquer erro de payload: o SIGNAL é o primeiro a falhar porque toda a trama depende dele.
 2. **LENGTH coerente.** Alterar `payload_len` e confirmar que `frame bytes` cresce exatamente `payload_len + 28` (24 de cabeçalho + 4 de FCS). Nota: o PDU entregue ao MAC tem `payload_len + 24` bytes — o FCS é verificado e removido pelo `decode_mac`.
 3. **encoding coerente.** Trocar o MCS no seletor e confirmar que a tag `encoding` acompanha (0…7).
-4. **CFO em Hz.** Com `master_v5` e `cfo_hz = 50 kHz`, ler `frequency offset` e comparar com o valor injetado (a estimativa deve ficar na mesma ordem de grandeza).
+4. **CFO em Hz.** Com `master` e `cfo_hz = 50 kHz`, ler `frequency offset` e comparar com o valor injetado (a estimativa deve ficar na mesma ordem de grandeza).
 5. **Soft vs hard.** Acrescentar um `blocks_file_sink` (tipo byte, vlen 48) à saída `eq` e guardar 48 bytes por símbolo; depois, offline, comparar um Viterbi com métricas moles e outro com decisões duras. É a experiência que quantifica os ~2 dB.
 
 ---

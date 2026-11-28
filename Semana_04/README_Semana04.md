@@ -119,7 +119,7 @@ A versão atual já descodifica QAM em canal plano. Medições (3 s ≈ 30 trama
 
 | Aspeto | Interpretação | Ação |
 |---|---|---|
-| Nuvem circular difusa | ruído dominante / CFO mal corrigida | subir SNR; ver `master_v3` com `cfo_hz` |
+| Nuvem circular difusa | ruído dominante / CFO mal corrigida | subir SNR; ver `master` com `cfo_hz` |
 | Nuvem em anel (fase certa, amplitude errada) | equalização de magnitude deficiente | comparar LS vs LMS; reduzir ordem de modulação |
 | 4 nuvens mas rodadas | fase comum não corrigida | confirmar pilotos e polaridade |
 | Pontos em linha (só eixo real) | BPSK (esperado) | — |
@@ -131,7 +131,7 @@ A versão atual já descodifica QAM em canal plano. Medições (3 s ≈ 30 trama
 
 1. **LS vs LMS vs COMB vs STA** (`algo`): mesmo MCS, mesmo ruído; registar a dispersão da constelação e o nº de tramas descodificadas.
 2. **BPSK → 64-QAM** (`encoding`): com ruído fixo (0,10), ver a constelação abrir e o número de tramas cair.
-3. **CFO** (`master_v4`, `cfo_hz` = 0, 50, 100, 200 kHz): observar a rotação em `const_pre` e a correção em `const_post`.
+3. **CFO** (`master`, `cfo_hz` = 0, 50, 100, 200 kHz): observar a rotação em `const_pre` e a correção em `const_post`.
 4. **Sem equalizer**: desativar o bloco `eq` e acrescentar um `qtgui_const_sink_x` de tipo *complex* ligado a `v2s_pre` (o `const_post` é `msg_complex` e só aceita mensagens) — a constelação fica rodada e escalada; é a demonstração de que o equalizador faz falta.
 
 > Nota: o `const_post` é alimentado pela **mensagem** `symbols`, publicada apenas para símbolos de dados (o SIGNAL não é incluído). É por isso que não se vê a constelação do campo SIGNAL — essa é descodificada internamente e observa-se pelos tags (Semana 5).
