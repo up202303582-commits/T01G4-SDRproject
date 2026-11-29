@@ -3,7 +3,7 @@ options:
     alias: ''
     author: ''
     catch_exceptions: 'True'
-    comment: v5 + pcap para Wireshark e Socket PDU TCP 52001; painel de parametros completo.
+    comment: 'Recetor 802.11a/g/p: sinal recebido, detecao c[n], constelacao pos-equalizer, pcap e Socket PDU. 7 parametros.'
     copyright: ''
     description: ''
     gen_linking: dynamic
@@ -19,7 +19,7 @@ options:
     run: 'True'
     run_command: '{python} -u {filename}'
     thread_safe_setters: ''
-    title: Master - recetor completo com Socket PDU/Wireshark
+    title: Master - recetor 802.11a/g/p (sinal, c[n], constelacao, pcap)
   states:
     bus_sink: false
     bus_source: false
@@ -70,18 +70,9 @@ blocks:
     rotation: 0
     state: enabled
 - name: nwin
-  id: variable_qtgui_range
+  id: variable
   parameters:
-    label: N_win (aplicar = reiniciar)
-    rangeType: int
     value: '48'
-    start: '16'
-    stop: '128'
-    step: '8'
-    widget: counter_slider
-    orient: QtCore.Qt.Horizontal
-    min_len: '200'
-    gui_hint: 0,0,1,1
   states:
     bus_sink: false
     bus_source: false
@@ -107,7 +98,7 @@ blocks:
 - name: threshold
   id: variable_qtgui_range
   parameters:
-    label: Threshold c[n]
+    label: Threshold
     rangeType: float
     value: '0.56'
     start: '0.2'
@@ -115,8 +106,8 @@ blocks:
     step: '0.01'
     widget: counter_slider
     orient: QtCore.Qt.Horizontal
-    min_len: '200'
-    gui_hint: 0,1,1,1
+    min_len: '20'
+    gui_hint: 1,2,1,1
   states:
     bus_sink: false
     bus_source: false
@@ -140,18 +131,9 @@ blocks:
     rotation: 0
     state: enabled
 - name: min_plateau
-  id: variable_qtgui_range
+  id: variable
   parameters:
-    label: Min plateau (amostras)
-    rangeType: int
     value: '2'
-    start: '1'
-    stop: '8'
-    step: '1'
-    widget: counter_slider
-    orient: QtCore.Qt.Horizontal
-    min_len: '200'
-    gui_hint: 0,2,1,1
   states:
     bus_sink: false
     bus_source: false
@@ -177,7 +159,7 @@ blocks:
 - name: noise
   id: variable_qtgui_range
   parameters:
-    label: Ruido AWGN (V)
+    label: Ruido (V)
     rangeType: float
     value: '0.05'
     start: '0.0'
@@ -185,8 +167,8 @@ blocks:
     step: '0.01'
     widget: counter_slider
     orient: QtCore.Qt.Horizontal
-    min_len: '200'
-    gui_hint: 0,3,1,1
+    min_len: '20'
+    gui_hint: 0,1,1,1
   states:
     bus_sink: false
     bus_source: false
@@ -207,8 +189,8 @@ blocks:
     step: '0.002'
     widget: counter_slider
     orient: QtCore.Qt.Horizontal
-    min_len: '200'
-    gui_hint: 0,4,1,1
+    min_len: '20'
+    gui_hint: 0,2,1,1
   states:
     bus_sink: false
     bus_source: false
@@ -234,38 +216,29 @@ blocks:
 - name: payload_len
   id: variable_qtgui_range
   parameters:
-    label: Payload (bytes)
+    label: Payload (B)
     rangeType: int
     value: '10'
-    start: '0'
-    stop: '200'
-    step: '1'
+    start: '10'
+    stop: '100'
+    step: '10'
     widget: counter_slider
     orient: QtCore.Qt.Horizontal
-    min_len: '200'
-    gui_hint: 1,0,1,1
+    min_len: '20'
+    gui_hint: 1,3,1,1
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate:
-    - 380
+    - 760
     - 2040
     rotation: 0
     state: enabled
 - name: interval
-  id: variable_qtgui_range
+  id: variable
   parameters:
-    label: Intervalo entre frames (ms)
-    rangeType: int
     value: '100'
-    start: '20'
-    stop: '1000'
-    step: '10'
-    widget: counter_slider
-    orient: QtCore.Qt.Horizontal
-    min_len: '200'
-    gui_hint: 1,1,1,1
   states:
     bus_sink: false
     bus_source: false
@@ -276,18 +249,9 @@ blocks:
     rotation: 0
     state: enabled
 - name: pad_tail
-  id: variable_qtgui_range
+  id: variable
   parameters:
-    label: Silencio entre frames (amostras)
-    rangeType: int
     value: '4000'
-    start: '0'
-    stop: '20000'
-    step: '100'
-    widget: counter_slider
-    orient: QtCore.Qt.Horizontal
-    min_len: '200'
-    gui_hint: 1,2,1,1
   states:
     bus_sink: false
     bus_source: false
@@ -313,7 +277,7 @@ blocks:
 - name: encoding
   id: variable_qtgui_chooser
   parameters:
-    label: MCS do transmissor
+    label: MCS
     type: int
     num_opts: '0'
     options: '[0, 1, 2, 3, 4, 5, 6, 7]'
@@ -331,7 +295,7 @@ blocks:
     label4: '""'
     widget: combo_box
     orient: Qt.QHBoxLayout
-    gui_hint: 1,3,1,1
+    gui_hint: 0,0,1,1
   states:
     bus_sink: false
     bus_source: false
@@ -342,18 +306,9 @@ blocks:
     rotation: 0
     state: enabled
 - name: sync_length
-  id: variable_qtgui_range
+  id: variable
   parameters:
-    label: SYNC_LENGTH
-    rangeType: int
     value: '320'
-    start: '128'
-    stop: '480'
-    step: '8'
-    widget: counter_slider
-    orient: QtCore.Qt.Horizontal
-    min_len: '200'
-    gui_hint: 1,4,1,1
   states:
     bus_sink: false
     bus_source: false
@@ -377,18 +332,9 @@ blocks:
     rotation: 0
     state: enabled
 - name: delay
-  id: variable_qtgui_range
+  id: variable
   parameters:
-    label: Delay do ramo atrasado
-    rangeType: int
     value: '320'
-    start: '0'
-    stop: '480'
-    step: '4'
-    widget: counter_slider
-    orient: QtCore.Qt.Horizontal
-    min_len: '200'
-    gui_hint: 2,0,1,1
   states:
     bus_sink: false
     bus_source: false
@@ -414,7 +360,7 @@ blocks:
 - name: cfo_hz
   id: variable_qtgui_range
   parameters:
-    label: CFO injetado (Hz)
+    label: CFO (Hz)
     rangeType: float
     value: '0'
     start: '-300000'
@@ -422,8 +368,8 @@ blocks:
     step: '5000'
     widget: counter_slider
     orient: QtCore.Qt.Horizontal
-    min_len: '200'
-    gui_hint: 2,1,1,1
+    min_len: '20'
+    gui_hint: 1,1,1,1
   states:
     bus_sink: false
     bus_source: false
@@ -467,7 +413,7 @@ blocks:
     label4: '""'
     widget: combo_box
     orient: Qt.QHBoxLayout
-    gui_hint: 2,2,1,1
+    gui_hint: 1,0,1,1
   states:
     bus_sink: false
     bus_source: false
@@ -1459,198 +1405,6 @@ blocks:
     - 4455
     rotation: 0
     state: enabled
-- name: sink_c
-  id: qtgui_time_sink_x
-  parameters:
-    type: float
-    name: '"c[n] - correlacao normalizada"'
-    ylabel: '|a|/p'
-    yunit: '""'
-    size: '1024'
-    srate: samp_rate
-    grid: 'True'
-    autoscale: 'False'
-    ymin: '0'
-    ymax: '1.1'
-    nconnections: '1'
-    update_time: '0.10'
-    entags: 'True'
-    gui_hint: 3,0,1,2
-    tr_mode: qtgui.TRIG_MODE_AUTO
-    tr_slope: qtgui.TRIG_SLOPE_POS
-    tr_level: '0.5'
-    tr_delay: '0'
-    tr_chan: '0'
-    tr_tag: '""'
-    ctrlpanel: 'False'
-    legend: 'True'
-    axislabels: 'True'
-    stemplot: 'False'
-    label1: c[n]
-    width1: '1'
-    color1: blue
-    style1: '1'
-    marker1: '-1'
-    alpha1: '1.0'
-    label2: Signal 2
-    width2: '1'
-    color2: red
-    style2: '1'
-    marker2: '-1'
-    alpha2: '1.0'
-    label3: Signal 3
-    width3: '1'
-    color3: green
-    style3: '1'
-    marker3: '-1'
-    alpha3: '1.0'
-    label4: Signal 4
-    width4: '1'
-    color4: black
-    style4: '1'
-    marker4: '-1'
-    alpha4: '1.0'
-    label5: Signal 5
-    width5: '1'
-    color5: cyan
-    style5: '1'
-    marker5: '-1'
-    alpha5: '1.0'
-    label6: Signal 6
-    width6: '1'
-    color6: magenta
-    style6: '1'
-    marker6: '-1'
-    alpha6: '1.0'
-    label7: Signal 7
-    width7: '1'
-    color7: yellow
-    style7: '1'
-    marker7: '-1'
-    alpha7: '1.0'
-    label8: Signal 8
-    width8: '1'
-    color8: dark red
-    style8: '1'
-    marker8: '-1'
-    alpha8: '1.0'
-    label9: Signal 9
-    width9: '1'
-    color9: dark green
-    style9: '1'
-    marker9: '-1'
-    alpha9: '1.0'
-    label10: Signal 10
-    width10: '1'
-    color10: dark blue
-    style10: '1'
-    marker10: '-1'
-    alpha10: '1.0'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 2280
-    - 510
-    rotation: 0
-    state: enabled
-- name: sink_p
-  id: qtgui_time_sink_x
-  parameters:
-    type: float
-    name: '"p[n] - potencia media"'
-    ylabel: p[n]
-    yunit: '""'
-    size: '512'
-    srate: samp_rate
-    grid: 'True'
-    autoscale: 'True'
-    ymin: '-1'
-    ymax: '1'
-    nconnections: '1'
-    update_time: '0.10'
-    entags: 'True'
-    gui_hint: 3,2,1,2
-    tr_mode: qtgui.TRIG_MODE_AUTO
-    tr_slope: qtgui.TRIG_SLOPE_POS
-    tr_level: '0.2'
-    tr_delay: '0'
-    tr_chan: '0'
-    tr_tag: '""'
-    ctrlpanel: 'False'
-    legend: 'True'
-    axislabels: 'True'
-    stemplot: 'False'
-    label1: p[n]
-    width1: '1'
-    color1: blue
-    style1: '1'
-    marker1: '-1'
-    alpha1: '1.0'
-    label2: Signal 2
-    width2: '1'
-    color2: red
-    style2: '1'
-    marker2: '-1'
-    alpha2: '1.0'
-    label3: Signal 3
-    width3: '1'
-    color3: green
-    style3: '1'
-    marker3: '-1'
-    alpha3: '1.0'
-    label4: Signal 4
-    width4: '1'
-    color4: black
-    style4: '1'
-    marker4: '-1'
-    alpha4: '1.0'
-    label5: Signal 5
-    width5: '1'
-    color5: cyan
-    style5: '1'
-    marker5: '-1'
-    alpha5: '1.0'
-    label6: Signal 6
-    width6: '1'
-    color6: magenta
-    style6: '1'
-    marker6: '-1'
-    alpha6: '1.0'
-    label7: Signal 7
-    width7: '1'
-    color7: yellow
-    style7: '1'
-    marker7: '-1'
-    alpha7: '1.0'
-    label8: Signal 8
-    width8: '1'
-    color8: dark red
-    style8: '1'
-    marker8: '-1'
-    alpha8: '1.0'
-    label9: Signal 9
-    width9: '1'
-    color9: dark green
-    style9: '1'
-    marker9: '-1'
-    alpha9: '1.0'
-    label10: Signal 10
-    width10: '1'
-    color10: dark blue
-    style10: '1'
-    marker10: '-1'
-    alpha10: '1.0'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 2660
-    - 510
-    rotation: 0
-    state: enabled
 - name: sync_short
   id: ieee802_11_sync_short
   parameters:
@@ -1678,37 +1432,6 @@ blocks:
     coordinate:
     - 380
     - 4455
-    rotation: 0
-    state: enabled
-- name: tag_dbg_short
-  id: blocks_tag_debug
-  parameters:
-    type: complex
-    name: '"sync_short"'
-    filter: '""'
-    num_inputs: '1'
-    vlen: '1'
-    display: 'True'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 3040
-    - 745
-    rotation: 0
-    state: enabled
-- name: tag_dbg_short_note
-  id: note
-  parameters:
-    note: '"Tags wifi_start: valor = CFO grosseira (rad/amostra)"'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 380
-    - 4660
     rotation: 0
     state: enabled
 - name: sl_delay
@@ -1767,239 +1490,6 @@ blocks:
     coordinate:
     - 1180
     - 4660
-    rotation: 0
-    state: enabled
-- name: ltf_mf
-  id: fir_filter_xxx
-  parameters:
-    type: ccc
-    decim: '1'
-    taps: |-
-      [(-0.0455-1.0679j),
-       (0.3528-0.9865j),
-       (0.8594+0.7348j),
-       (0.1874+0.2475j),
-       (0.5309-0.7784j),
-       (-1.0218-0.4897j),
-       (-0.3401-0.9423j),
-       (0.8657-0.2298j),
-       (0.4734+0.0362j),
-       (0.0088-1.0207j),
-       (-1.2142-0.4205j),
-       (0.2172-0.5195j),
-       (0.5207-0.1326j),
-       (-0.1995+1.4259j),
-       (1.0583-0.0363j),
-       (0.5547-0.5547j),
-       (0.3277+0.8728j),
-       (-0.5077+0.3488j),
-       (-1.165+0.5789j),
-       (0.7297+0.8197j),
-       (0.6173+0.1253j),
-       (-0.5353+0.7214j),
-       (-0.5011-0.1935j),
-       (-0.311-1.3392j),
-       (-1.0818-0.147j),
-       (-1.13-0.182j),
-       (0.6663-0.6571j),
-       (-0.0249+0.4773j),
-       (-0.8155+1.0218j),
-       (0.814+0.9396j),
-       (0.109+0.8662j),
-       (-1.3868+0j),
-       (0.109-0.8662j),
-       (0.814-0.9396j),
-       (-0.8155-1.0218j),
-       (-0.0249-0.4773j),
-       (0.6663+0.6571j),
-       (-1.13+0.182j),
-       (-1.0818+0.147j),
-       (-0.311+1.3392j),
-       (-0.5011+0.1935j),
-       (-0.5353-0.7214j),
-       (0.6173-0.1253j),
-       (0.7297-0.8197j),
-       (-1.165-0.5789j),
-       (-0.5077-0.3488j),
-       (0.3277-0.8728j),
-       (0.5547+0.5547j),
-       (1.0583+0.0363j),
-       (-0.1995-1.4259j),
-       (0.5207+0.1326j),
-       (0.2172+0.5195j),
-       (-1.2142+0.4205j),
-       (0.0088+1.0207j),
-       (0.4734-0.0362j),
-       (0.8657+0.2298j),
-       (-0.3401+0.9423j),
-       (-1.0218+0.4897j),
-       (0.5309+0.7784j),
-       (0.1874-0.2475j),
-       (0.8594-0.7348j),
-       (0.3528+0.9865j),
-       (-0.0455+1.0679j),
-       (1.3868+0j)]
-    samp_delay: '0'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 1900
-    - 745
-    rotation: 0
-    state: enabled
-- name: ltf_mf_note
-  id: note
-  parameters:
-    note: '"Correlacao com o LTF (64 taps) - Figura 3"'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 1180
-    - 4865
-    rotation: 0
-    state: enabled
-- name: ltf_mag
-  id: blocks_complex_to_mag
-  parameters:
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 1520
-    - 745
-    rotation: 0
-    state: enabled
-- name: sink_ltf
-  id: qtgui_time_sink_x
-  parameters:
-    type: float
-    name: '"Correlacao com o LTF (2 picos a 64 amostras)"'
-    ylabel: '|corr|'
-    yunit: '""'
-    size: '1024'
-    srate: samp_rate
-    grid: 'True'
-    autoscale: 'True'
-    ymin: '-1'
-    ymax: '1'
-    nconnections: '1'
-    update_time: '0.10'
-    entags: 'True'
-    gui_hint: 4,0,1,2
-    tr_mode: qtgui.TRIG_MODE_AUTO
-    tr_slope: qtgui.TRIG_SLOPE_POS
-    tr_level: '40'
-    tr_delay: '0'
-    tr_chan: '0'
-    tr_tag: '""'
-    ctrlpanel: 'False'
-    legend: 'True'
-    axislabels: 'True'
-    stemplot: 'False'
-    label1: '|corr|'
-    width1: '1'
-    color1: blue
-    style1: '1'
-    marker1: '-1'
-    alpha1: '1.0'
-    label2: Signal 2
-    width2: '1'
-    color2: red
-    style2: '1'
-    marker2: '-1'
-    alpha2: '1.0'
-    label3: Signal 3
-    width3: '1'
-    color3: green
-    style3: '1'
-    marker3: '-1'
-    alpha3: '1.0'
-    label4: Signal 4
-    width4: '1'
-    color4: black
-    style4: '1'
-    marker4: '-1'
-    alpha4: '1.0'
-    label5: Signal 5
-    width5: '1'
-    color5: cyan
-    style5: '1'
-    marker5: '-1'
-    alpha5: '1.0'
-    label6: Signal 6
-    width6: '1'
-    color6: magenta
-    style6: '1'
-    marker6: '-1'
-    alpha6: '1.0'
-    label7: Signal 7
-    width7: '1'
-    color7: yellow
-    style7: '1'
-    marker7: '-1'
-    alpha7: '1.0'
-    label8: Signal 8
-    width8: '1'
-    color8: dark red
-    style8: '1'
-    marker8: '-1'
-    alpha8: '1.0'
-    label9: Signal 9
-    width9: '1'
-    color9: dark green
-    style9: '1'
-    marker9: '-1'
-    alpha9: '1.0'
-    label10: Signal 10
-    width10: '1'
-    color10: dark blue
-    style10: '1'
-    marker10: '-1'
-    alpha10: '1.0'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 1140
-    - 745
-    rotation: 0
-    state: enabled
-- name: tag_dbg_long
-  id: blocks_tag_debug
-  parameters:
-    type: complex
-    name: '"sync_long"'
-    filter: '""'
-    num_inputs: '1'
-    vlen: '1'
-    display: 'True'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 760
-    - 745
-    rotation: 0
-    state: enabled
-- name: tag_dbg_long_note
-  id: note
-  parameters:
-    note: '"Tag wifi_start (valor residual de CFO) e inicio dos simbolos"'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 780
-    - 4865
     rotation: 0
     state: enabled
 - name: s2v
@@ -2061,125 +1551,6 @@ blocks:
     - 5070
     rotation: 0
     state: enabled
-- name: v2s_pre
-  id: blocks_vector_to_stream
-  parameters:
-    type: complex
-    num_items: '64'
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 760
-    - 980
-    rotation: 0
-    state: enabled
-- name: v2s_pre_note
-  id: note
-  parameters:
-    note: '"Vector -> stream para observar os 64 bins"'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 780
-    - 5070
-    rotation: 0
-    state: enabled
-- name: const_pre
-  id: qtgui_const_sink_x
-  parameters:
-    type: complex
-    name: '"Constelacao pos-FFT (64 bins, antes do equalizer)"'
-    size: '1024'
-    grid: 'False'
-    autoscale: 'False'
-    ymin: '-2'
-    ymax: '2'
-    xmin: '-2'
-    xmax: '2'
-    nconnections: '1'
-    update_time: '0.10'
-    gui_hint: 4,2,1,2
-    tr_mode: qtgui.TRIG_MODE_FREE
-    tr_slope: qtgui.TRIG_MODE_POS
-    tr_level: '0.0'
-    tr_chan: '0'
-    tr_tag: '""'
-    legend: 'True'
-    axislabels: 'True'
-    label1: '""'
-    width1: '1'
-    color1: '"blue"'
-    style1: '3'
-    marker1: '-1'
-    alpha1: '1.0'
-    label2: '""'
-    width2: '1'
-    color2: '"red"'
-    style2: '3'
-    marker2: '-1'
-    alpha2: '1.0'
-    label3: '""'
-    width3: '1'
-    color3: '"green"'
-    style3: '3'
-    marker3: '-1'
-    alpha3: '1.0'
-    label4: '""'
-    width4: '1'
-    color4: '"black"'
-    style4: '3'
-    marker4: '-1'
-    alpha4: '1.0'
-    label5: '""'
-    width5: '1'
-    color5: '"cyan"'
-    style5: '3'
-    marker5: '-1'
-    alpha5: '1.0'
-    label6: '""'
-    width6: '1'
-    color6: '"magenta"'
-    style6: '3'
-    marker6: '-1'
-    alpha6: '1.0'
-    label7: '""'
-    width7: '1'
-    color7: '"yellow"'
-    style7: '3'
-    marker7: '-1'
-    alpha7: '1.0'
-    label8: '""'
-    width8: '1'
-    color8: '"dark red"'
-    style8: '3'
-    marker8: '-1'
-    alpha8: '1.0'
-    label9: '""'
-    width9: '1'
-    color9: '"dark green"'
-    style9: '3'
-    marker9: '-1'
-    alpha9: '1.0'
-    label10: '""'
-    width10: '1'
-    color10: '"dark blue"'
-    style10: '3'
-    marker10: '-1'
-    alpha10: '1.0'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 1140
-    - 980
-    rotation: 0
-    state: enabled
 - name: eq
   id: ieee802_11_frame_equalizer
   parameters:
@@ -2215,28 +1586,28 @@ blocks:
   parameters:
     type: msg_complex
     name: '"Constelacao pos-equalizer (48 dados)"'
-    size: '1024'
+    size: '256'
     grid: 'False'
-    autoscale: 'False'
+    autoscale: 'True'
     ymin: '-2'
     ymax: '2'
     xmin: '-2'
     xmax: '2'
     nconnections: '1'
     update_time: '0.10'
-    gui_hint: 5,0,1,2
+    gui_hint: 4,1,3,4
     tr_mode: qtgui.TRIG_MODE_FREE
     tr_slope: qtgui.TRIG_MODE_POS
     tr_level: '0.0'
     tr_chan: '0'
     tr_tag: '""'
-    legend: 'True'
+    legend: 'False'
     axislabels: 'True'
     label1: '""'
-    width1: '1'
+    width1: '2'
     color1: '"blue"'
-    style1: '3'
-    marker1: '-1'
+    style1: '0'
+    marker1: '0'
     alpha1: '1.0'
     label2: '""'
     width2: '1'
@@ -2301,88 +1672,10 @@ blocks:
     - 980
     rotation: 0
     state: enabled
-- name: spec
-  id: qtgui_freq_sink_x
-  parameters:
-    type: complex
-    name: '"Espectro do sinal recebido"'
-    fftsize: '1024'
-    freqhalf: 'True'
-    wintype: window.WIN_BLACKMAN_hARRIS
-    norm_window: 'False'
-    fc: freq
-    bw: samp_rate
-    grid: 'True'
-    autoscale: 'True'
-    average: '0.2'
-    ymin: '-120'
-    ymax: '10'
-    label: Relative Gain
-    units: dB
-    nconnections: '1'
-    update_time: '0.10'
-    showports: 'False'
-    gui_hint: 5,2,1,2
-    tr_mode: qtgui.TRIG_MODE_FREE
-    tr_level: '0.0'
-    tr_chan: '0'
-    tr_tag: '""'
-    ctrlpanel: 'False'
-    legend: 'True'
-    axislabels: 'True'
-    label1: '""'
-    width1: '1'
-    color1: '"blue"'
-    alpha1: '1.0'
-    label2: ''''''
-    width2: '1'
-    color2: '"red"'
-    alpha2: '1.0'
-    label3: ''''''
-    width3: '1'
-    color3: '"green"'
-    alpha3: '1.0'
-    label4: ''''''
-    width4: '1'
-    color4: '"black"'
-    alpha4: '1.0'
-    label5: ''''''
-    width5: '1'
-    color5: '"cyan"'
-    alpha5: '1.0'
-    label6: ''''''
-    width6: '1'
-    color6: '"magenta"'
-    alpha6: '1.0'
-    label7: ''''''
-    width7: '1'
-    color7: '"yellow"'
-    alpha7: '1.0'
-    label8: ''''''
-    width8: '1'
-    color8: '"dark red"'
-    alpha8: '1.0'
-    label9: ''''''
-    width9: '1'
-    color9: '"dark green"'
-    alpha9: '1.0'
-    label10: ''''''
-    width10: '1'
-    color10: '"dark blue"'
-    alpha10: '1.0'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 2280
-    - 980
-    rotation: 0
-    state: enabled
 - name: decode
   id: ieee802_11_decode_mac
   parameters:
-    log: 'True'
+    log: 'False'
     debug: 'False'
   states:
     bus_sink: false
@@ -2433,41 +1726,10 @@ blocks:
     - 5275
     rotation: 0
     state: enabled
-- name: tag_dbg_eq
-  id: blocks_tag_debug
-  parameters:
-    type: byte
-    name: '"equalizer out"'
-    filter: '""'
-    num_inputs: '1'
-    vlen: '48'
-    display: 'True'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 3040
-    - 1215
-    rotation: 0
-    state: enabled
-- name: tag_dbg_eq_note
-  id: note
-  parameters:
-    note: '"Tags por simbolo entregues ao decoder"'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 380
-    - 5275
-    rotation: 0
-    state: enabled
 - name: parse
   id: ieee802_11_parse_mac
   parameters:
-    log: 'True'
+    log: 'False'
     debug: 'False'
   states:
     bus_sink: false
@@ -2552,7 +1814,7 @@ blocks:
   id: network_socket_pdu
   parameters:
     type: TCP_SERVER
-    host: 0.0.0.0
+    host: 127.0.0.1
     port: '52001'
     mtu: '10000'
     tcp_no_delay: 'False'
@@ -2568,7 +1830,7 @@ blocks:
 - name: socket_note
   id: note
   parameters:
-    note: '"PDUs por TCP 52001 (netcat, Wireshark, app externa)"'
+    note: '"PDUs por TCP 127.0.0.1:52001 - e preciso ligar um cliente: nc 127.0.0.1 52001. O Wireshark nao liga a sockets: abrir o cdig_80211a.pcap"'
   states:
     bus_sink: false
     bus_source: false
@@ -2578,7 +1840,276 @@ blocks:
     - 5685
     rotation: 0
     state: enabled
+- name: sink_c
+  id: qtgui_time_sink_x
+  parameters:
+    type: float
+    name: '"c[n] - correlacao normalizada"'
+    ylabel: '|a|/p'
+    yunit: '""'
+    size: '1024'
+    srate: samp_rate
+    grid: 'True'
+    autoscale: 'False'
+    ymin: '0'
+    ymax: '1.1'
+    nconnections: '1'
+    update_time: '0.10'
+    entags: 'True'
+    gui_hint: 2,3,2,3
+    tr_mode: qtgui.TRIG_MODE_AUTO
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_level: '0.56'
+    tr_delay: '0'
+    tr_chan: '0'
+    tr_tag: '""'
+    ctrlpanel: 'False'
+    legend: 'False'
+    axislabels: 'True'
+    stemplot: 'False'
+    label1: c[n]
+    width1: '1'
+    color1: blue
+    style1: '1'
+    marker1: '-1'
+    alpha1: '1.0'
+    label2: Signal 2
+    width2: '1'
+    color2: red
+    style2: '1'
+    marker2: '-1'
+    alpha2: '1.0'
+    label3: Signal 3
+    width3: '1'
+    color3: green
+    style3: '1'
+    marker3: '-1'
+    alpha3: '1.0'
+    label4: Signal 4
+    width4: '1'
+    color4: black
+    style4: '1'
+    marker4: '-1'
+    alpha4: '1.0'
+    label5: Signal 5
+    width5: '1'
+    color5: cyan
+    style5: '1'
+    marker5: '-1'
+    alpha5: '1.0'
+    label6: Signal 6
+    width6: '1'
+    color6: magenta
+    style6: '1'
+    marker6: '-1'
+    alpha6: '1.0'
+    label7: Signal 7
+    width7: '1'
+    color7: yellow
+    style7: '1'
+    marker7: '-1'
+    alpha7: '1.0'
+    label8: Signal 8
+    width8: '1'
+    color8: dark red
+    style8: '1'
+    marker8: '-1'
+    alpha8: '1.0'
+    label9: Signal 9
+    width9: '1'
+    color9: dark green
+    style9: '1'
+    marker9: '-1'
+    alpha9: '1.0'
+    label10: Signal 10
+    width10: '1'
+    color10: dark blue
+    style10: '1'
+    marker10: '-1'
+    alpha10: '1.0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 2280
+    - 510
+    rotation: 0
+    state: enabled
+- name: sink_rx
+  id: qtgui_time_sink_x
+  parameters:
+    type: float
+    name: '"RX - |sinal recebido| (tempo)"'
+    ylabel: '|rx|'
+    yunit: '""'
+    size: '8192'
+    srate: samp_rate
+    grid: 'True'
+    autoscale: 'True'
+    ymin: '0'
+    ymax: '2'
+    nconnections: '1'
+    update_time: '0.10'
+    entags: 'True'
+    gui_hint: 2,0,2,3
+    tr_mode: qtgui.TRIG_MODE_AUTO
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_level: '0.1'
+    tr_delay: '0'
+    tr_chan: '0'
+    tr_tag: '""'
+    ctrlpanel: 'False'
+    legend: 'False'
+    axislabels: 'True'
+    stemplot: 'False'
+    label1: RX
+    width1: '1'
+    color1: blue
+    style1: '1'
+    marker1: '-1'
+    alpha1: '1.0'
+    label2: Signal 2
+    width2: '1'
+    color2: red
+    style2: '1'
+    marker2: '-1'
+    alpha2: '1.0'
+    label3: Signal 3
+    width3: '1'
+    color3: green
+    style3: '1'
+    marker3: '-1'
+    alpha3: '1.0'
+    label4: Signal 4
+    width4: '1'
+    color4: black
+    style4: '1'
+    marker4: '-1'
+    alpha4: '1.0'
+    label5: Signal 5
+    width5: '1'
+    color5: cyan
+    style5: '1'
+    marker5: '-1'
+    alpha5: '1.0'
+    label6: Signal 6
+    width6: '1'
+    color6: magenta
+    style6: '1'
+    marker6: '-1'
+    alpha6: '1.0'
+    label7: Signal 7
+    width7: '1'
+    color7: yellow
+    style7: '1'
+    marker7: '-1'
+    alpha7: '1.0'
+    label8: Signal 8
+    width8: '1'
+    color8: dark red
+    style8: '1'
+    marker8: '-1'
+    alpha8: '1.0'
+    label9: Signal 9
+    width9: '1'
+    color9: dark green
+    style9: '1'
+    marker9: '-1'
+    alpha9: '1.0'
+    label10: Signal 10
+    width10: '1'
+    color10: dark blue
+    style10: '1'
+    marker10: '-1'
+    alpha10: '1.0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 380
+    - 510
+    rotation: 0
+    state: enabled
+- name: const_nota
+  id: note
+  parameters:
+    note: '"BPSK = 2 simbolos no eixo I: a constelacao e uma linha (correto). QPSK/QAM -> 4/16/64 pontos. Autoscale: o ruido mostra-se como espessura"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 2280
+    - 5480
+    rotation: 0
+    state: enabled
+
+- name: throttle
+  id: blocks_throttle2
+  parameters:
+    type: complex
+    samples_per_second: samp_rate
+    vlen: '1'
+    ignoretag: 'True'
+    limit: 'auto'
+    maximum: '0.1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 2280
+    - 275
+    rotation: 0
+    state: enabled
+- name: throttle_note
+  id: note
+  parameters:
+    note: '"Throttle: sem hardware o fluxo corria o mais depressa possivel e a GUI ficava sem resposta"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 380
+    - 5885
+    rotation: 0
+    state: enabled
+
+- name: mag_rx
+  id: blocks_complex_to_mag
+  parameters:
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 760
+    - 980
+    rotation: 0
+    state: enabled
+
+- name: snr_note
+  id: note
+  parameters:
+    note: '"SNR ~ 20*log10(1/noise): 0.05->26 dB, 0.10->20 dB, 0.30->10 dB, 0.60->4 dB. Confere com o campo snr das mensagens do decode (consola): 26.4 dB com noise=0.05"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 780
+    - 6090
+    rotation: 0
+    state: enabled
+
 connections:
+- [channel, '0', mag_rx, '0']
+- [mag_rx, '0', sink_rx, '0']
+- [div, '0', sink_c, '0']
 - [msg_strobe, 'strobe', mac_tx, 'app in']
 - [mac_tx, 'phy out', mapper, 'in']
 - [mapper, '0', hdr_gen, '0']
@@ -2590,7 +2121,8 @@ connections:
 - [alloc, '0', ifft, '0']
 - [ifft, '0', cp, '0']
 - [cp, '0', pad, '0']
-- [pad, '0', gain_block, '0']
+- [pad, '0', throttle, '0']
+- [throttle, '0', gain_block, '0']
 - [gain_block, '0', channel, '0']
 - [channel, '0', d16, '0']
 - [d16, '0', conj, '0']
@@ -2602,29 +2134,18 @@ connections:
 - [mag2, '0', ma_p, '0']
 - [mag_c, '0', div, '0']
 - [ma_p, '0', div, '1']
-- [div, '0', sink_c, '0']
-- [ma_p, '0', sink_p, '0']
 - [channel, '0', sync_short, '0']
 - [ma_c, '0', sync_short, '1']
 - [div, '0', sync_short, '2']
-- [sync_short, '0', tag_dbg_short, '0']
 - [sync_short, '0', sl_delay, '0']
 - [sync_short, '0', sync_long, '0']
 - [sl_delay, '0', sync_long, '1']
-- [sync_short, '0', ltf_mf, '0']
-- [ltf_mf, '0', ltf_mag, '0']
-- [ltf_mag, '0', sink_ltf, '0']
-- [sync_long, '0', tag_dbg_long, '0']
 - [sync_long, '0', s2v, '0']
 - [s2v, '0', fft_rx, '0']
-- [fft_rx, '0', v2s_pre, '0']
-- [v2s_pre, '0', const_pre, '0']
 - [fft_rx, '0', eq, '0']
 - [eq, 'symbols', const_post, 'in']
-- [channel, '0', spec, '0']
 - [eq, '0', decode, '0']
 - [decode, 'out', msg_dbg, 'print']
-- [eq, '0', tag_dbg_eq, '0']
 - [decode, 'out', parse, 'in']
 - [parse, 'out', pcap, 'in']
 - [pcap, '0', pcap_file, '0']

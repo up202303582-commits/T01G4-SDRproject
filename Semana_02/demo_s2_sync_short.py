@@ -1,0 +1,844 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+#
+# SPDX-License-Identifier: GPL-3.0
+#
+# GNU Radio Python Flow Graph
+# Title: Semana 2 - OFDM Sync Short: threshold, min_plateau e ganho
+# GNU Radio version: 3.10.12.0
+
+from PyQt5 import Qt
+from gnuradio import qtgui
+from PyQt5 import QtCore
+from PyQt5.QtCore import QObject, pyqtSlot
+from gnuradio import blocks
+import pmt
+from gnuradio import channels
+from gnuradio.filter import firdes
+from gnuradio import digital
+from gnuradio import fft
+from gnuradio.fft import window
+from gnuradio import filter
+from gnuradio import gr
+import sys
+import signal
+from PyQt5 import Qt
+from argparse import ArgumentParser
+from gnuradio.eng_arg import eng_float, intx
+from gnuradio import eng_notation
+import foo
+import ieee802_11
+import sip
+import threading
+
+
+
+class demo_s2_sync_short(gr.top_block, Qt.QWidget):
+
+    def __init__(self):
+        gr.top_block.__init__(self, "Semana 2 - OFDM Sync Short: threshold, min_plateau e ganho", catch_exceptions=True)
+        Qt.QWidget.__init__(self)
+        self.setWindowTitle("Semana 2 - OFDM Sync Short: threshold, min_plateau e ganho")
+        qtgui.util.check_set_qss()
+        try:
+            self.setWindowIcon(Qt.QIcon.fromTheme('gnuradio-grc'))
+        except BaseException as exc:
+            print(f"Qt GUI: Could not set Icon: {str(exc)}", file=sys.stderr)
+        self.top_scroll_layout = Qt.QVBoxLayout()
+        self.setLayout(self.top_scroll_layout)
+        self.top_scroll = Qt.QScrollArea()
+        self.top_scroll.setFrameStyle(Qt.QFrame.NoFrame)
+        self.top_scroll_layout.addWidget(self.top_scroll)
+        self.top_scroll.setWidgetResizable(True)
+        self.top_widget = Qt.QWidget()
+        self.top_scroll.setWidget(self.top_widget)
+        self.top_layout = Qt.QVBoxLayout(self.top_widget)
+        self.top_grid_layout = Qt.QGridLayout()
+        self.top_layout.addLayout(self.top_grid_layout)
+
+        self.settings = Qt.QSettings("gnuradio/flowgraphs", "demo_s2_sync_short")
+
+        try:
+            geometry = self.settings.value("geometry")
+            if geometry:
+                self.restoreGeometry(geometry)
+        except BaseException as exc:
+            print(f"Qt GUI: Could not restore geometry: {str(exc)}", file=sys.stderr)
+        self.flowgraph_started = threading.Event()
+
+        ##################################################
+        # Variables
+        ##################################################
+        self.threshold = threshold = 0.56
+        self.samp_rate = samp_rate = 20000000
+        self.payload_len = payload_len = 10
+        self.pad_tail = pad_tail = 4000
+        self.nwin = nwin = 48
+        self.noise = noise = 0.05
+        self.min_plateau = min_plateau = 2
+        self.interval = interval = 100
+        self.gain = gain = 1.0
+        self.freq = freq = 2.437e9
+        self.encoding = encoding = 0
+        self.bw = bw = 20e6
+
+        ##################################################
+        # Blocks
+        ##################################################
+
+        self._threshold_range = qtgui.Range(0.2, 0.95, 0.01, 0.56, 200)
+        self._threshold_win = qtgui.RangeWidget(self._threshold_range, self.set_threshold, "Threshold c[n]", "counter_slider", float, QtCore.Qt.Horizontal)
+        self.top_grid_layout.addWidget(self._threshold_win, 0, 1, 1, 1)
+        for r in range(0, 1):
+            self.top_grid_layout.setRowStretch(r, 1)
+        for c in range(1, 2):
+            self.top_grid_layout.setColumnStretch(c, 1)
+        self._payload_len_range = qtgui.Range(0, 200, 1, 10, 200)
+        self._payload_len_win = qtgui.RangeWidget(self._payload_len_range, self.set_payload_len, "Payload (bytes)", "counter_slider", int, QtCore.Qt.Horizontal)
+        self.top_grid_layout.addWidget(self._payload_len_win, 1, 0, 1, 1)
+        for r in range(1, 2):
+            self.top_grid_layout.setRowStretch(r, 1)
+        for c in range(0, 1):
+            self.top_grid_layout.setColumnStretch(c, 1)
+        self._nwin_range = qtgui.Range(16, 128, 8, 48, 200)
+        self._nwin_win = qtgui.RangeWidget(self._nwin_range, self.set_nwin, "N_win (aplicar = reiniciar)", "counter_slider", int, QtCore.Qt.Horizontal)
+        self.top_grid_layout.addWidget(self._nwin_win, 0, 0, 1, 1)
+        for r in range(0, 1):
+            self.top_grid_layout.setRowStretch(r, 1)
+        for c in range(0, 1):
+            self.top_grid_layout.setColumnStretch(c, 1)
+        self._noise_range = qtgui.Range(0.0, 0.6, 0.01, 0.05, 200)
+        self._noise_win = qtgui.RangeWidget(self._noise_range, self.set_noise, "Ruido AWGN (V)", "counter_slider", float, QtCore.Qt.Horizontal)
+        self.top_grid_layout.addWidget(self._noise_win, 0, 3, 1, 1)
+        for r in range(0, 1):
+            self.top_grid_layout.setRowStretch(r, 1)
+        for c in range(3, 4):
+            self.top_grid_layout.setColumnStretch(c, 1)
+        self._min_plateau_range = qtgui.Range(1, 8, 1, 2, 200)
+        self._min_plateau_win = qtgui.RangeWidget(self._min_plateau_range, self.set_min_plateau, "Min plateau (amostras)", "counter_slider", int, QtCore.Qt.Horizontal)
+        self.top_grid_layout.addWidget(self._min_plateau_win, 0, 2, 1, 1)
+        for r in range(0, 1):
+            self.top_grid_layout.setRowStretch(r, 1)
+        for c in range(2, 3):
+            self.top_grid_layout.setColumnStretch(c, 1)
+        self._interval_range = qtgui.Range(20, 1000, 10, 100, 200)
+        self._interval_win = qtgui.RangeWidget(self._interval_range, self.set_interval, "Intervalo entre frames (ms)", "counter_slider", int, QtCore.Qt.Horizontal)
+        self.top_grid_layout.addWidget(self._interval_win, 1, 1, 1, 1)
+        for r in range(1, 2):
+            self.top_grid_layout.setRowStretch(r, 1)
+        for c in range(1, 2):
+            self.top_grid_layout.setColumnStretch(c, 1)
+        self._gain_range = qtgui.Range(0.002, 1.0, 0.002, 1.0, 200)
+        self._gain_win = qtgui.RangeWidget(self._gain_range, self.set_gain, "Ganho RX", "counter_slider", float, QtCore.Qt.Horizontal)
+        self.top_grid_layout.addWidget(self._gain_win, 0, 4, 1, 1)
+        for r in range(0, 1):
+            self.top_grid_layout.setRowStretch(r, 1)
+        for c in range(4, 5):
+            self.top_grid_layout.setColumnStretch(c, 1)
+        # Create the options list
+        self._encoding_options = [0, 1, 2, 3, 4, 5, 6, 7]
+        # Create the labels list
+        self._encoding_labels = ['BPSK 1/2', 'BPSK 3/4', 'QPSK 1/2', 'QPSK 3/4', '16QAM 1/2', '16QAM 3/4', '64QAM 2/3', '64QAM 3/4']
+        # Create the combo box
+        self._encoding_tool_bar = Qt.QToolBar(self)
+        self._encoding_tool_bar.addWidget(Qt.QLabel("MCS do transmissor" + ": "))
+        self._encoding_combo_box = Qt.QComboBox()
+        self._encoding_tool_bar.addWidget(self._encoding_combo_box)
+        for _label in self._encoding_labels: self._encoding_combo_box.addItem(_label)
+        self._encoding_callback = lambda i: Qt.QMetaObject.invokeMethod(self._encoding_combo_box, "setCurrentIndex", Qt.Q_ARG("int", self._encoding_options.index(i)))
+        self._encoding_callback(self.encoding)
+        self._encoding_combo_box.currentIndexChanged.connect(
+            lambda i: self.set_encoding(self._encoding_options[i]))
+        # Create the radio buttons
+        self.top_grid_layout.addWidget(self._encoding_tool_bar, 1, 3, 1, 1)
+        for r in range(1, 2):
+            self.top_grid_layout.setRowStretch(r, 1)
+        for c in range(3, 4):
+            self.top_grid_layout.setColumnStretch(c, 1)
+        self.tsmux = blocks.tagged_stream_mux(gr.sizeof_gr_complex*1, "packet_len", 1)
+        self.tag_dbg_short = blocks.tag_debug(gr.sizeof_gr_complex*1, "sync_short", "")
+        self.tag_dbg_short.set_display(True)
+        self.sync_short = ieee802_11.sync_short(threshold, int(min_plateau), False, False)
+        self.sink_p = qtgui.time_sink_f(
+            512, #size
+            samp_rate, #samp_rate
+            "p[n] - potencia media", #name
+            1, #number of inputs
+            None # parent
+        )
+        self.sink_p.set_update_time(0.10)
+        self.sink_p.set_y_axis(-1, 1)
+
+        self.sink_p.set_y_label('p[n]', "")
+
+        self.sink_p.enable_tags(True)
+        self.sink_p.set_trigger_mode(qtgui.TRIG_MODE_AUTO, qtgui.TRIG_SLOPE_POS, 0.2, 0, 0, "")
+        self.sink_p.enable_autoscale(True)
+        self.sink_p.enable_grid(True)
+        self.sink_p.enable_axis_labels(True)
+        self.sink_p.enable_control_panel(False)
+        self.sink_p.enable_stem_plot(False)
+
+
+        labels = ['p[n]', 'Signal 2', 'Signal 3', 'Signal 4', 'Signal 5',
+            'Signal 6', 'Signal 7', 'Signal 8', 'Signal 9', 'Signal 10']
+        widths = [1, 1, 1, 1, 1,
+            1, 1, 1, 1, 1]
+        colors = ['blue', 'red', 'green', 'black', 'cyan',
+            'magenta', 'yellow', 'dark red', 'dark green', 'dark blue']
+        alphas = [1.0, 1.0, 1.0, 1.0, 1.0,
+            1.0, 1.0, 1.0, 1.0, 1.0]
+        styles = [1, 1, 1, 1, 1,
+            1, 1, 1, 1, 1]
+        markers = [-1, -1, -1, -1, -1,
+            -1, -1, -1, -1, -1]
+
+
+        for i in range(1):
+            if len(labels[i]) == 0:
+                self.sink_p.set_line_label(i, "Data {0}".format(i))
+            else:
+                self.sink_p.set_line_label(i, labels[i])
+            self.sink_p.set_line_width(i, widths[i])
+            self.sink_p.set_line_color(i, colors[i])
+            self.sink_p.set_line_style(i, styles[i])
+            self.sink_p.set_line_marker(i, markers[i])
+            self.sink_p.set_line_alpha(i, alphas[i])
+
+        self._sink_p_win = sip.wrapinstance(self.sink_p.qwidget(), Qt.QWidget)
+        self.top_grid_layout.addWidget(self._sink_p_win, 2, 2, 1, 2)
+        for r in range(2, 3):
+            self.top_grid_layout.setRowStretch(r, 1)
+        for c in range(2, 4):
+            self.top_grid_layout.setColumnStretch(c, 1)
+        self.sink_c = qtgui.time_sink_f(
+            1024, #size
+            samp_rate, #samp_rate
+            "c[n] - correlacao normalizada", #name
+            1, #number of inputs
+            None # parent
+        )
+        self.sink_c.set_update_time(0.10)
+        self.sink_c.set_y_axis(0, 1.1)
+
+        self.sink_c.set_y_label('|a|/p', "")
+
+        self.sink_c.enable_tags(True)
+        self.sink_c.set_trigger_mode(qtgui.TRIG_MODE_AUTO, qtgui.TRIG_SLOPE_POS, 0.5, 0, 0, "")
+        self.sink_c.enable_autoscale(False)
+        self.sink_c.enable_grid(True)
+        self.sink_c.enable_axis_labels(True)
+        self.sink_c.enable_control_panel(False)
+        self.sink_c.enable_stem_plot(False)
+
+
+        labels = ['c[n]', 'Signal 2', 'Signal 3', 'Signal 4', 'Signal 5',
+            'Signal 6', 'Signal 7', 'Signal 8', 'Signal 9', 'Signal 10']
+        widths = [1, 1, 1, 1, 1,
+            1, 1, 1, 1, 1]
+        colors = ['blue', 'red', 'green', 'black', 'cyan',
+            'magenta', 'yellow', 'dark red', 'dark green', 'dark blue']
+        alphas = [1.0, 1.0, 1.0, 1.0, 1.0,
+            1.0, 1.0, 1.0, 1.0, 1.0]
+        styles = [1, 1, 1, 1, 1,
+            1, 1, 1, 1, 1]
+        markers = [-1, -1, -1, -1, -1,
+            -1, -1, -1, -1, -1]
+
+
+        for i in range(1):
+            if len(labels[i]) == 0:
+                self.sink_c.set_line_label(i, "Data {0}".format(i))
+            else:
+                self.sink_c.set_line_label(i, labels[i])
+            self.sink_c.set_line_width(i, widths[i])
+            self.sink_c.set_line_color(i, colors[i])
+            self.sink_c.set_line_style(i, styles[i])
+            self.sink_c.set_line_marker(i, markers[i])
+            self.sink_c.set_line_alpha(i, alphas[i])
+
+        self._sink_c_win = sip.wrapinstance(self.sink_c.qwidget(), Qt.QWidget)
+        self.top_grid_layout.addWidget(self._sink_c_win, 2, 0, 1, 2)
+        for r in range(2, 3):
+            self.top_grid_layout.setRowStretch(r, 1)
+        for c in range(0, 2):
+            self.top_grid_layout.setColumnStretch(c, 1)
+        self._pad_tail_range = qtgui.Range(0, 20000, 100, 4000, 200)
+        self._pad_tail_win = qtgui.RangeWidget(self._pad_tail_range, self.set_pad_tail, "Silencio entre frames (amostras)", "counter_slider", int, QtCore.Qt.Horizontal)
+        self.top_grid_layout.addWidget(self._pad_tail_win, 1, 2, 1, 1)
+        for r in range(1, 2):
+            self.top_grid_layout.setRowStretch(r, 1)
+        for c in range(2, 3):
+            self.top_grid_layout.setColumnStretch(c, 1)
+        self.pad = foo.packet_pad2(False, False, 0.001, 500, int(pad_tail))
+        self.pad.set_min_output_buffer(65536)
+        self.mult = blocks.multiply_vcc(1)
+        self.msg_strobe = blocks.message_strobe(pmt.cons(pmt.PMT_NIL, pmt.init_u8vector(int(payload_len), [0x41]*int(payload_len))), interval)
+        self.mapper = ieee802_11.mapper(ieee802_11.Encoding(encoding), False)
+        self.mag_c = blocks.complex_to_mag(1)
+        self.mag2 = blocks.complex_to_mag_squared(1)
+        self.mac_tx = ieee802_11.mac([0x23, 0x23, 0x23, 0x23, 0x23, 0x23], [0x42, 0x42, 0x42, 0x42, 0x42, 0x42], [0xff, 0xff, 0xff, 0xff, 0xff, 0xff])
+        self.ma_p = filter.fir_filter_fff(1, [1]*(int(nwin) + 16))
+        self.ma_p.declare_sample_delay(0)
+        self.ma_c = filter.fir_filter_ccc(1, [1]*int(nwin))
+        self.ma_c.declare_sample_delay(0)
+        self.ifft = fft.fft_vcc(64, False, tuple([1/52**.5] * 64), True, 1)
+        self.hdr_gen = digital.packet_headergenerator_bb(ieee802_11.signal_field().formatter(), "packet_len")
+        self.gain_block = blocks.multiply_const_cc(gain, 1)
+        self.div = blocks.divide_ff(1)
+        self.d16 = blocks.delay(gr.sizeof_gr_complex*1, 16)
+        self.cp = digital.ofdm_cyclic_prefixer(
+            64,
+            64 + 16,
+            2,
+            "packet_len")
+        self.conj = blocks.conjugate_cc()
+        self.channel = channels.channel_model(
+            noise_voltage=noise,
+            frequency_offset=0.0,
+            epsilon=1.0,
+            taps=[1.0],
+            noise_seed=0,
+            block_tags=False)
+        self.c2s_payload = ieee802_11.chunks_to_symbols()
+        self.c2s_hdr = digital.chunks_to_symbols_bc([-1, 1], 1)
+        self.alloc = digital.ofdm_carrier_allocator_cvc( 64, (list(range(-26, -21)) + list(range(-20, -7)) + list(range(-6, 0)) + list(range(1, 7)) + list(range(8, 21)) + list(range(22, 27)),), ((-21, -7, 7, 21),), ((1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (1, 1, 1, -1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1),
+         (-1, -1, -1, 1)), ((0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          (1.4719601443879746+1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          (-1.4719601443879746-1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          (1.4719601443879746+1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          (-1.4719601443879746-1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          (-1.4719601443879746-1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          (1.4719601443879746+1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          (-1.4719601443879746-1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          (-1.4719601443879746-1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          (1.4719601443879746+1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          (1.4719601443879746+1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          (1.4719601443879746+1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          (1.4719601443879746+1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0),
+         (0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          (1.4719601443879746+1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          (-1.4719601443879746-1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          (1.4719601443879746+1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          (-1.4719601443879746-1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          (-1.4719601443879746-1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          (1.4719601443879746+1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          (-1.4719601443879746-1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          (-1.4719601443879746-1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          (1.4719601443879746+1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          (1.4719601443879746+1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          (1.4719601443879746+1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          (1.4719601443879746+1.4719601443879746j),
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0),
+         (0,
+          0j,
+          0,
+          0j,
+          0,
+          0j,
+          -1,
+          1j,
+          -1,
+          1j,
+          -1,
+          1j,
+          -1,
+          (-0-1j),
+          1,
+          1j,
+          1,
+          (-0-1j),
+          -1,
+          1j,
+          1,
+          1j,
+          1,
+          1j,
+          1,
+          1j,
+          -1,
+          -1j,
+          1,
+          (-0-1j),
+          -1,
+          1j,
+          0,
+          (-0-1j),
+          1,
+          -1j,
+          1,
+          (-0-1j),
+          1,
+          1j,
+          -1,
+          (-0-1j),
+          1,
+          -1j,
+          -1,
+          1j,
+          1,
+          1j,
+          1,
+          1j,
+          1,
+          1j,
+          -1,
+          (-0-1j),
+          1,
+          1j,
+          1,
+          (-0-1j),
+          -1,
+          0j,
+          0,
+          0j,
+          0,
+          0j),
+         (0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          -1,
+          -1,
+          1,
+          1,
+          -1,
+          1,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          1,
+          1,
+          -1,
+          1,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          -1,
+          -1,
+          1,
+          1,
+          -1,
+          1,
+          -1,
+          1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          1,
+          1,
+          -1,
+          -1,
+          1,
+          -1,
+          1,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0)), "packet_len", True)
+
+
+        ##################################################
+        # Connections
+        ##################################################
+        self.msg_connect((self.mac_tx, 'phy out'), (self.mapper, 'in'))
+        self.msg_connect((self.msg_strobe, 'strobe'), (self.mac_tx, 'app in'))
+        self.connect((self.alloc, 0), (self.ifft, 0))
+        self.connect((self.c2s_hdr, 0), (self.tsmux, 0))
+        self.connect((self.c2s_payload, 0), (self.tsmux, 1))
+        self.connect((self.channel, 0), (self.d16, 0))
+        self.connect((self.channel, 0), (self.mag2, 0))
+        self.connect((self.channel, 0), (self.mult, 0))
+        self.connect((self.channel, 0), (self.sync_short, 0))
+        self.connect((self.conj, 0), (self.mult, 1))
+        self.connect((self.cp, 0), (self.pad, 0))
+        self.connect((self.d16, 0), (self.conj, 0))
+        self.connect((self.div, 0), (self.sink_c, 0))
+        self.connect((self.div, 0), (self.sync_short, 2))
+        self.connect((self.gain_block, 0), (self.channel, 0))
+        self.connect((self.hdr_gen, 0), (self.c2s_hdr, 0))
+        self.connect((self.ifft, 0), (self.cp, 0))
+        self.connect((self.ma_c, 0), (self.mag_c, 0))
+        self.connect((self.ma_c, 0), (self.sync_short, 1))
+        self.connect((self.ma_p, 0), (self.div, 1))
+        self.connect((self.ma_p, 0), (self.sink_p, 0))
+        self.connect((self.mag2, 0), (self.ma_p, 0))
+        self.connect((self.mag_c, 0), (self.div, 0))
+        self.connect((self.mapper, 0), (self.c2s_payload, 0))
+        self.connect((self.mapper, 0), (self.hdr_gen, 0))
+        self.connect((self.mult, 0), (self.ma_c, 0))
+        self.connect((self.pad, 0), (self.gain_block, 0))
+        self.connect((self.sync_short, 0), (self.tag_dbg_short, 0))
+        self.connect((self.tsmux, 0), (self.alloc, 0))
+
+
+    def closeEvent(self, event):
+        self.settings = Qt.QSettings("gnuradio/flowgraphs", "demo_s2_sync_short")
+        self.settings.setValue("geometry", self.saveGeometry())
+        self.stop()
+        self.wait()
+
+        event.accept()
+
+    def get_threshold(self):
+        return self.threshold
+
+    def set_threshold(self, threshold):
+        self.threshold = threshold
+
+    def get_samp_rate(self):
+        return self.samp_rate
+
+    def set_samp_rate(self, samp_rate):
+        self.samp_rate = samp_rate
+        self.sink_c.set_samp_rate(self.samp_rate)
+        self.sink_p.set_samp_rate(self.samp_rate)
+
+    def get_payload_len(self):
+        return self.payload_len
+
+    def set_payload_len(self, payload_len):
+        self.payload_len = payload_len
+        self.msg_strobe.set_msg(pmt.cons(pmt.PMT_NIL, pmt.init_u8vector(int(self.payload_len), [0x41]*int(self.payload_len))))
+
+    def get_pad_tail(self):
+        return self.pad_tail
+
+    def set_pad_tail(self, pad_tail):
+        self.pad_tail = pad_tail
+
+    def get_nwin(self):
+        return self.nwin
+
+    def set_nwin(self, nwin):
+        self.nwin = nwin
+        self.ma_c.set_taps([1]*int(self.nwin))
+        self.ma_p.set_taps([1]*(int(self.nwin) + 16))
+
+    def get_noise(self):
+        return self.noise
+
+    def set_noise(self, noise):
+        self.noise = noise
+        self.channel.set_noise_voltage(self.noise)
+
+    def get_min_plateau(self):
+        return self.min_plateau
+
+    def set_min_plateau(self, min_plateau):
+        self.min_plateau = min_plateau
+
+    def get_interval(self):
+        return self.interval
+
+    def set_interval(self, interval):
+        self.interval = interval
+        self.msg_strobe.set_period(self.interval)
+
+    def get_gain(self):
+        return self.gain
+
+    def set_gain(self, gain):
+        self.gain = gain
+        self.gain_block.set_k(self.gain)
+
+    def get_freq(self):
+        return self.freq
+
+    def set_freq(self, freq):
+        self.freq = freq
+
+    def get_encoding(self):
+        return self.encoding
+
+    def set_encoding(self, encoding):
+        self.encoding = encoding
+        self._encoding_callback(self.encoding)
+        self.mapper.set_encoding(ieee802_11.Encoding(self.encoding))
+
+    def get_bw(self):
+        return self.bw
+
+    def set_bw(self, bw):
+        self.bw = bw
+
+
+
+
+def main(top_block_cls=demo_s2_sync_short, options=None):
+
+    qapp = Qt.QApplication(sys.argv)
+
+    tb = top_block_cls()
+
+    tb.start()
+    tb.flowgraph_started.set()
+
+    tb.show()
+
+    def sig_handler(sig=None, frame=None):
+        tb.stop()
+        tb.wait()
+
+        Qt.QApplication.quit()
+
+    signal.signal(signal.SIGINT, sig_handler)
+    signal.signal(signal.SIGTERM, sig_handler)
+
+    timer = Qt.QTimer()
+    timer.start(500)
+    timer.timeout.connect(lambda: None)
+
+    qapp.exec_()
+
+if __name__ == '__main__':
+    main()

@@ -27,6 +27,8 @@ Cada versão é **autónoma**: inclui transmissor 802.11a, canal, recetor e inst
 | **v4** | FFT + equalizer + constelações pré/pós + espectro | `algo` (LS/LMS/COMB/STA) | ✅ compila · ✅ MCS×ruído medido |
 | **v5** | `decode_mac` + metadados + tags por símbolo + pcap | — | ✅ compila · ✅ PDUs válidos |
 | **v6** | `parse_mac` → pcap + Socket PDU TCP | porta 52001 | ✅ compila · ✅ pcap/socket |
+| **v7** | simplificação: só constelação pós-equalizer + 6 parâmetros | — | ✅ compila · ✅ 60–80 PDUs/8 s |
+| **v8** | sinal recebido, `c[n]`, constelação com marcadores + throttle | `payload_len` (10–1500 B) | ✅ compila · ✅ GUI responsiva |
 
 ---
 
@@ -132,6 +134,64 @@ Cada versão é **autónoma**: inclui transmissor 802.11a, canal, recetor e inst
 - um ficheiro pcap por execução (`append=False`);
 - o socket é servidor TCP: quem ligar tem de o fazer depois de o fluxo arrancar.
 
+**Como ver no Wireshark.** O `pcap` é escrito em `cdig_80211a.pcap` no **diretório de trabalho** da execução; abrir esse ficheiro em Wireshark (`wlan.fc.type_subtype == 0x20`). O socket TCP `127.0.0.1:52001` **não** é lido pelo Wireshark — o Wireshark não liga a sockets: para o socket é preciso um cliente (`nc 127.0.0.1 52001`). Verificado com `tshark -r`: 113 tramas de 51 B, `radiotap → wlan → llc → data`, FC `0x0008`.
+
+
+
+---
+
+## v7 — versão final simplificada
+
+**Objetivo.** Um fluxo só com o que decide o resultado: descodificar tramas e ver a constelação, mexendo em poucos parâmetros. O v6 era bom para explicar cada bloco, mas tinha seis gráficos e quatro *debug* de tags que não mudam o resultado.
+
+**Removido face a v6 (17 blocos, 10 ligações):** `ltf_mf` + `ltf_mag` + `sink_ltf` (Figura 3), os gráficos `c[n]` (`sink_c`) e `p[n]` (`sink_p`), `const_pre` + `v2s_pre`, o espectro `spec` e os `tag_dbg_short` / `tag_dbg_long` / `tag_dbg_eq`. A cadeia de Schmidl & Cox (`mult`, `conj`, `d16`, `ma_c`, `mag_c`, `mag2`, `ma_p`, `div`) **fica**: é entrada obrigatória do `sync_short` (3 portas), só deixou de ter gráfico.
+
+**O que ficou no painel (6 controlos):** `MCS`, `Equalizador`, `Ruido`, `Ganho RX`, `CFO` e `Threshold`. Ficam fixos como variáveis da canvas (valores já medidos): `N_win=48`, `min_plateau=2`, `sync_length=delay=320`, `payload_len=10 B`, `interval=100 ms`, `pad_tail=4000`.
+
+**Resultado visível:** constelação de 48 pontos pós-equalizer (a nuvem pré-FFT saiu — mostrava 64 bins, incluindo nulos e pilotos), PDUs na consola (`pdu length`) e o `cdig_80211a.pcap`.
+
+**Matriz de experiências.**
+
+| Variar | O que olhar | Leitura |
+|---|---|---|
+| MCS | constelação (2/4/16/64 pontos) e nº de PDUs | um escalão de QAM custa ~4–6 dB |
+| Ruído | dispersão dos pontos | a partir de ~0,5 (BPSK 1/2) deixam de sair tramas |
+| Ganho RX | constelação e contagem | o detetor é invariante ao ganho (c[n] normalizado) |
+| CFO | pontos a rodar / em círculo | CFO residual degrada a fase até o equalizador perder o *lock* |
+| Threshold | nº de tramas detetadas | acima de 0,75 (= N_win/(N_win+16)) nunca deteta |
+| Equalizador | constelação e contagem | LS vs LMS / COMB / STA |
+
+## v8 — o que o receptor recebe, e porquê
+
+**O que faltava face ao guião.** O guião (semana 2) mede *tramas enviadas / triggers / tramas descodificadas* a variar SNR, `threshold`, `min_plateau` e payload; as checklists das semanas 1–4 pedem ainda `c[n]`/`p[n]`, o sinal recebido e as constelações pré/pós-equalizador. O v7 só tinha a constelação — sem ver a métrica de deteção nem o sinal, nenhum varrimento se explica.
+
+**Acrescentado.**
+- `sink_rx` — **RX - |sinal recebido| (tempo)**: envelope do que sai do canal, janela de 8192 amostras (410 µs = uma trama inteira). Lê-se o silêncio (~0,15 de ruído), a trama (~1,0) e, agarradas à trama, as tags `packet_len`, `psdu_len` e `encoding`. O `Ruido` e o `Ganho RX` mudam a amplitude à vista.
+- `sink_c` — **c[n] - correlação normalizada** (Figura 2): patamar em 0,75 durante o STS, ruído em ~0,1, linha tracejada no limiar. É a leitura que justifica `threshold ≤ 0,75`.
+- Constelação **com marcadores (círculos) e auto-escala** em vez de linha contínua: BPSK = dois aglomerados em I = ±1 (com espessura = ruído); QPSK = quatro, a ±0.7; 16-QAM = dezasseis. O `MCS` muda-a na hora.
+- `payload_len` no painel (10–100 B) — o varrimento de payload do guião, limitado ao que esta cadeia descodifica: acima de ~140 B o `chunks_to_symbols` do gr-ieee802-11 aborta com `Buffer too small for min_noutput_items`. É o mesmo muro que o guião encontra mais tarde (22 tramas a 400 B, 0 a 600 B); aqui aparece mais cedo porque a cadeia tem `pad` + `throttle` a mais.
+- **`throttle` a `samp_rate`** (20 Msps): sem hardware o fluxo corria o mais depressa possível e a janela ficava "não responde". É o aviso que o `grcc` já dava.
+
+**Porque a BPSK é uma linha (e não está errada).** BPSK tem dois símbolos: +1 e −1 no eixo I, Q = 0. Uma "linha" de pontos é o resultado correto; com auto-escala vê-se a espessura (= ruído). Para ver pontos em 2D, escolher QPSK ou QAM no seletor `MCS` — à esquerda do painel.
+
+**SNR em dB, sem instrumento.** O sinal do TX tem amplitude 1 e o ruído é gaussiano de desvio `noise`, logo SNR ≈ 20·log10(1/noise). A correspondência foi verificada contra o campo `snr` que o `decode_mac` põe nas mensagens: `noise = 0,05` → previsto 26,0 dB, medido 26,4–27,6 dB. Tabela rápida: 0,05 → 26 dB · 0,10 → 20 dB · 0,30 → 10 dB · 0,60 → 4 dB. É esta a abcissa das tabelas do guião.
+
+**Consola.** `decode` e `parse` já não imprimem log próprio (`log: False`); fica só o `msg_dbg`, com um bloco `VERBOSE PDU DEBUG PRINT` por trama — é aí que se lê `snr` e `frequency offset`, e é aí que se conta (`grep -c 'pdu length'`).
+
+**Efeito de cada controlo (o que olhar).**
+
+| Controlo | Efeito imediato |
+|---|---|
+| `MCS` | constelação 2 → 4 → 16 → 64 aglomerados; PDUs por segundo. Índices: 0 = BPSK 1/2, 1 = BPSK 3/4, 2 = QPSK 1/2, 3 = QPSK 3/4, 4 = 16-QAM 1/2 … |
+| `Ruido` | sinal RX mais grosso; c[n] com patamar mais curto/baixo; constelação mais espalhada; a partir de ~0,5 (BPSK) as tramas desaparecem |
+| `Ganho RX` | amplitude do sinal RX; a constelação e c[n] **não** mudam (detetor normalizado) |
+| `CFO` | constelação roda e fecha em círculo quando o CFO residual passa o que o piloto corrige |
+| `Threshold` | acima de 0,75 (teto = N_win/(N_win+16)) o c[n] nunca dispara e a constelação esvazia |
+| `Equalizador` | LS/LMS/COMB/STA — muda a dispersão dos aglomerados |
+| `Payload (B)` | tramas mais longas no RX (`psdu_len` nas tags e no pcap); 10–100 B descodificam, acima de ~140 B a cadeia aborta (ver acima) |
+
+**Contagem de tramas.** Não há no GR 3.10 um bloco de contador com saída para o painel (nem `epy_block` nesta instalação); conta-se pelas linhas `pdu length` na consola (`python3 -u master.py`) ou pelo número de pacotes do `cdig_80211a.pcap`.
+
 ---
 
 ## Dívida técnica e próximos passos (S7+)
@@ -153,4 +213,6 @@ v3  sync_long + delay + sonda do LTS + CFO injetado (S3)
 v4  FFT + equalizer + constelações + MCS/algoritmo (S4)
 v5  decode_mac + metadados + pcap (S5)
 v6  parse_mac + Socket PDU 52001 + painel completo (S6)
+v7  simplificacao final: constelacao pos-equalizer + 6 parametros
+v8  envelope do sinal recebido + c[n] + constelacao com marcadores + payload 10-100 B + throttle
 ```
