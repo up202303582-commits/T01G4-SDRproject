@@ -1,0 +1,14 @@
+# gravacoes: ficam no disco, nao no git (3,6 GB); o clip viaja com o repo
+Master/recordings/*.bin
+!Master/recordings/clip_ch6_20msps.bin
+
+*.pyc
+__pycache__/
+
+# python gerado pelo grcc a partir de um .grc (nao versionado)
+Semana_07/master.py
+Semana_07/demo_s7_decode_payload.py
+
+# resultado de cada corrida do master
+Master/cdig_80211a.pcap
+arquivo/
