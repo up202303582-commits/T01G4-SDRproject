@@ -390,7 +390,7 @@ class master(gr.top_block, Qt.QWidget):
         self.mag_c = blocks.complex_to_mag(1)
         self.mag2 = blocks.complex_to_mag_squared(1)
         self._gain_range = qtgui.Range(0.1, 100, 0.1, 1, 20)
-        self._gain_win = qtgui.RangeWidget(self._gain_range, self.set_gain, "Ganho (sim: TX / ficheiro: RX)", "counter_slider", float, QtCore.Qt.Horizontal)
+        self._gain_win = qtgui.RangeWidget(self._gain_range, self.set_gain, "Ganho (ficheiro: RX)", "counter_slider", float, QtCore.Qt.Horizontal)
         self.top_grid_layout.addWidget(self._gain_win, 0, 4, 1, 1)
         for r in range(0, 1):
             self.top_grid_layout.setRowStretch(r, 1)
