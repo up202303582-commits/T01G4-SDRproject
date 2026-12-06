@@ -173,7 +173,7 @@ Included simulation (802.11a TX + AWGN), GNU Radio 3.10.12 + `gr-ieee802-11`, 20
 
 The agreement between theory and measurement is the most direct validation of the normalisation model of §2.2: the maximum is **not** 1, it is $N_{win}/(N_{win}+16)$.
 
-**Consequence for the *threshold*:** since the noise floor is at 0.05–0.10 and the plateau at 0.75, a threshold between 0.4 and 0.6 separates the two regimes with margin. The full *threshold* sweep (with the decoding chain) is in [Week 2](../Semana_02/README_Week02.md#22-measured-effect-of-varying-the-threshold): 0.40–0.75 decode, 0.78–0.80 fail.
+**Consequence for the *threshold*:** since the noise floor is at 0.05–0.10 and the plateau at 0.75, a threshold between 0.4 and 0.6 separates the two regimes with margin. The full *threshold* sweep (with the decoding chain) is in [Week 2](../Week_02/README_Week02.md#22-measured-effect-of-varying-the-threshold): 0.40–0.75 decode, 0.78–0.80 fail.
 
 **Conclusion:** the detector is a **threshold on a normalised ratio**, not on an amplitude. The value 0.8 in the lab guide assumes $p$ over $N_{win}$; with the implementation's normalisation ($N_{win}+16$) the maximum is 0.75 — anyone who does not know this wrongly concludes that "the detector does not work".
 
