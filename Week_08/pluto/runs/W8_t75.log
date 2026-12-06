@@ -1,0 +1,1134 @@
+# W8_t75 {'threshold': 0.75} freq=2437000000 secs=45
+Warning: QT_DEVICE_PIXEL_RATIO is deprecated. Instead use:
+   QT_AUTO_SCREEN_SCALE_FACTOR to enable platform plugin controlled per-screen factors.
+   QT_SCREEN_SCALE_FACTORS to set per-screen DPI.
+   QT_SCALE_FACTOR to set the application global scale factor.
+entrada (ficheiro): C:\Users\youss\Desktop\PLUTO\recordings\clip_ch6_20msps.bin (NAO EXISTE - este grupo nao arranca; corre Master/setup.sh)
+pcap: C:\Users\youss\Desktop\PLUTO\cdig_80211a.pcap
+fonte: Pluto
+pcap: C:\Users\youss\Desktop\PLUTO\cdig_80211a.pcap
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   1365 items of size 48. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 65536 bytes.
+frame_equalizer :info: encoding: 6 - length: 423 - symbols: 18
+frame_equalizer :info: encoding: 4 - length: 2381 - symbols: 199
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 18.69 16501.7 -1 - e0:3e:44:08:88:22
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME CTS 10 30.88 16597.5 -1 - 34:2e:b7:18:c0:59
+W8FRAME ACK 10 31.65 17274.8 -1 - 34:2e:b7:18:c0:59
+Oframe_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+W8FRAME Block Ack 28 17.09 19596.6 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 67 - symbols: 24
+W8FRAME CTS 10 17.98 15378.1 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME Outro 16 11.84 23343.4 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME CTS 10 20.97 16966.9 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME ACK 10 29.57 17083.3 -1 - 34:2e:b7:18:c0:59
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 82 - symbols: 29
+W8FRAME Outro 16 12.26 21619.7 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ff
+W8FRAME CTS 10 20.23 16502.6 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME CTS 10 11.48 17927.6 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 6 - length: 10 - symbols: 1
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 3 - length: 3943 - symbols: 439
+frame_equalizer :info: encoding: 6 - length: 2996 - symbols: 125
+frame_equalizer :info: encoding: 6 - length: 3983 - symbols: 167
+frame_equalizer :info: encoding: 2 - length: 2137 - symbols: 357
+frame_equalizer :info: encoding: 0 - length: 1367 - symbols: 457
+frame_equalizer :info: encoding: 5 - length: 2036 - symbols: 114
+frame_equalizer :info: encoding: 5 - length: 618 - symbols: 35
+frame_equalizer :info: encoding: 3 - length: 2406 - symbols: 268
+frame_equalizer :info: encoding: 0 - length: 2982 - symbols: 995
+frame_equalizer :info: encoding: 3 - length: 383 - symbols: 43
+Oframe_equalizer :info: encoding: 5 - length: 21 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 15.94 17344.2 -1 - e0:3e:44:08:88:22
+Oframe_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+frame_equalizer :info: encoding: 3 - length: 1767 - symbols: 197
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+W8FRAME CTS 10 37.47 16907.5 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+W8FRAME ACK 10 37.17 16746.9 -1 - 34:2e:b7:18:c0:59decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 172 - symbols: 59
+W8FRAME CTS 10 37.37 16486.2 -1 - 34:2e:b7:18:c0:59frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 7 - length: 3884 - symbols: 144
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME ACK 10 36.68 16863.3 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 0 - length: 481 - symbols: 162
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 0 - length: 343 - symbols: 116
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+W8FRAME Outro 16 13.35 18361.3 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ff
+W8FRAME RTS 16 38.07 17045.8 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+W8FRAME CTS 10 36.93 16427.6 -1 - 34:2e:b7:18:c0:59
+W8FRAME ACK 10 37.06 16544.6 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+W8FRAME Outro 16 31.28 19850.3 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 448 - symbols: 151
+frame_equalizer :info: encoding: 0 - length: 1763 - symbols: 589
+W8FRAME Block Ack 28 30.97 19714.3 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6cdecode_mac :info: encoding: 4 - length: 20 - symbols: 2
+
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 691 - symbols: 232
+W8FRAME Block Ack 28 35.10 19460.5 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME RTS 16 23.03 16237.8 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59frame_equalizer :info: encoding: 0 - length: 70 - symbols: 25
+
+W8FRAME CTS 10 33.28 19586.0 -1 - 2a:af:1d:d0:a4:6c
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+W8FRAME Block Ack 28 34.37 20005.9 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+W8FRAME RTS 16 13.60 18716.9 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+W8FRAME CTS 10 33.41 16727.9 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+W8FRAME Block Ack 28 34.00 16612.2 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+W8FRAME Block Ack 28 39.50 20247.2 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 0 - length: 64 - symbols: 23
+frame_equalizer :info: encoding: 2 - length: 2434 - symbols: 407
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME RTS 16 14.04 19177.4 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+W8FRAME CTS 10 39.12 16739.4 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 0 - length: 661 - symbols: 222
+W8FRAME Block Ack 28 38.79 19632.5 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 37 - symbols: 14
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME CTS 10 41.72 16895.7 -1 - 34:2e:b7:18:c0:59
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME ACK 10 35.92 16533.0 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 7 - length: 1873 - symbols: 70
+frame_equalizer :info: encoding: 2 - length: 261 - symbols: 44
+frame_equalizer :info: encoding: 3 - length: 419 - symbols: 47
+frame_equalizer :info: encoding: 5 - length: 3170 - symbols: 177
+frame_equalizer :info: encoding: 2 - length: 505 - symbols: 85
+frame_equalizer :info: encoding: 2 - length: 505 - symbols: 85
+frame_equalizer :info: encoding: 2 - length: 623 - symbols: 105
+frame_equalizer :info: encoding: 0 - length: 3829 - symbols: 1278
+frame_equalizer :info: encoding: 7 - length: 888 - symbols: 33
+frame_equalizer :info: encoding: 2 - length: 3633 - symbols: 606
+frame_equalizer :info: encoding: 4 - length: 2977 - symbols: 249
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+Oframe_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 3694 - symbols: 309
+frame_equalizer :info: encoding: 2 - length: 1818 - symbols: 304
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 40 - symbols: 15
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 21.32 16634.5 -1 - e0:3e:44:08:88:22
+frame_equalizer :info: encoding: 1 - length: 2335 - symbols: 520
+frame_equalizer :info: encoding: 2 - length: 1839 - symbols: 307
+frame_equalizer :info: encoding: 1 - length: 1114 - symbols: 249
+frame_equalizer :info: encoding: 0 - length: 1621 - symbols: 542
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 20.60 27028.8 -1 - e0:3e:44:08:c7:5e
+frame_equalizer :info: encoding: 2 - length: 1985 - symbols: 332
+Oframe_equalizer :info: encoding: 2 - length: 1839 - symbols: 307
+frame_equalizer :info: encoding: 4 - length: 3070 - symbols: 257
+frame_equalizer :info: encoding: 5 - length: 1439 - symbols: 81
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 20.72 25826.6 -1 - e0:3e:44:08:c7:5e
+frame_equalizer :info: encoding: 4 - length: 484 - symbols: 41
+frame_equalizer :info: encoding: 2 - length: 1434 - symbols: 240
+frame_equalizer :info: encoding: 7 - length: 917 - symbols: 35
+frame_equalizer :info: encoding: 4 - length: 574 - symbols: 49
+frame_equalizer :info: encoding: 4 - length: 1996 - symbols: 167
+frame_equalizer :info: encoding: 4 - length: 3086 - symbols: 258
+frame_equalizer :info: encoding: 5 - length: 3323 - symbols: 185
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 12.89 16820.6 -1 - e0:3e:44:08:88:22
+frame_equalizer :info: encoding: 4 - length: 1314 - symbols: 110
+frame_equalizer :info: encoding: 4 - length: 211 - symbols: 18
+frame_equalizer :info: encoding: 3 - length: 3341 - symbols: 372
+frame_equalizer :info: encoding: 0 - length: 2485 - symbols: 830
+frame_equalizer :info: encoding: 1 - length: 3902 - symbols: 868
+frame_equalizer :info: encoding: 5 - length: 3493 - symbols: 195
+frame_equalizer :info: encoding: 6 - length: 1133 - symbols: 48
+frame_equalizer :info: encoding: 2 - length: 301 - symbols: 51
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 15.14 16773.5 -1 - e0:3e:44:08:88:22
+frame_equalizer :info: encoding: 5 - length: 3256 - symbols: 182
+frame_equalizer :info: encoding: 4 - length: 3482 - symbols: 291
+frame_equalizer :info: encoding: 5 - length: 1188 - symbols: 67
+frame_equalizer :info: encoding: 7 - length: 3605 - symbols: 134
+Oframe_equalizer :info: encoding: 4 - length: 2972 - symbols: 248
+frame_equalizer :info: encoding: 5 - length: 2575 - symbols: 144
+frame_equalizer :info: encoding: 5 - length: 4044 - symbols: 225
+frame_equalizer :info: encoding: 0 - length: 1537 - symbols: 514
+frame_equalizer :info: encoding: 5 - length: 3829 - symbols: 213
+frame_equalizer :info: encoding: 3 - length: 2027 - symbols: 226
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 37 - symbols: 14
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME CTS 10 28.50 16454.5 -1 - 34:2e:b7:18:c0:59
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME ACK 10 30.32 16659.6 -1 - 34:2e:b7:18:c0:59
+decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME Outro 16 10.99 22540.7 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 1554 - symbols: 519
+Oframe_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+W8FRAME RTS 16 26.41 17088.9 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME CTS 10 24.65 17380.1 -1 - 34:2e:b7:18:c0:59
+decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME ACK 10 21.68 17115.3 -1 - 34:2e:b7:18:c0:59
+W8FRAME Outro 16 13.29 19599.7 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+W8FRAME RTS 16 23.38 17519.8 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+Oframe_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 19.48 17415.4 -1 - e0:3e:44:08:88:22
+frame_equalizer :info: encoding: 1 - length: 574 - symbols: 129
+frame_equalizer :info: encoding: 3 - length: 582 - symbols: 65
+frame_equalizer :info: encoding: 2 - length: 734 - symbols: 123
+frame_equalizer :info: encoding: 0 - length: 7 - symbols: 4
+frame_equalizer :info: encoding: 6 - length: 4026 - symbols: 168
+frame_equalizer :info: encoding: 0 - length: 1531 - symbols: 512
+frame_equalizer :info: encoding: 4 - length: 211 - symbols: 18
+Oframe_equalizer :info: encoding: 7 - length: 2127 - symbols: 79
+frame_equalizer :info: encoding: 0 - length: 655 - symbols: 220
+frame_equalizer :info: encoding: 0 - length: 1579 - symbols: 528
+frame_equalizer :info: encoding: 0 - length: 929 - symbols: 311
+frame_equalizer :info: encoding: 1 - length: 1385 - symbols: 309
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 37 - symbols: 14
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+W8FRAME Block Ack 28 36.80 19707.7 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6cframe_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME RTS 16 39.81 16578.0 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 0 - length: 760 - symbols: 255
+W8FRAME CTS 10 32.04 19914.7 -1 - 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+W8FRAME Block Ack 28 38.54 19895.8 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 0 - length: 2995 - symbols: 1000
+frame_equalizer :info: encoding: 2 - length: 1773 - symbols: 296
+frame_equalizer :info: encoding: 3 - length: 3000 - symbols: 334
+frame_equalizer :info: encoding: 5 - length: 46 - symbols: 3
+frame_equalizer :info: encoding: 2 - length: 3576 - symbols: 597
+frame_equalizer :info: encoding: 3 - length: 2078 - symbols: 232
+Oframe_equalizer :info: encoding: 2 - length: 2439 - symbols: 407
+frame_equalizer :info: encoding: 2 - length: 2533 - symbols: 423
+frame_equalizer :info: encoding: 1 - length: 454 - symbols: 102
+frame_equalizer :info: encoding: 1 - length: 770 - symbols: 172
+frame_equalizer :info: encoding: 2 - length: 329 - symbols: 56
+frame_equalizer :info: encoding: 7 - length: 1777 - symbols: 66
+frame_equalizer :info: encoding: 3 - length: 1997 - symbols: 223
+frame_equalizer :info: encoding: 3 - length: 1060 - symbols: 119
+frame_equalizer :info: encoding: 6 - length: 1392 - symbols: 59
+frame_equalizer :info: encoding: 1 - length: 2609 - symbols: 581
+frame_equalizer :info: encoding: 6 - length: 1031 - symbols: 44
+frame_equalizer :info: encoding: 4 - length: 301 - symbols: 26
+frame_equalizer :info: encoding: 2 - length: 2369 - symbols: 396
+frame_equalizer :info: encoding: 2 - length: 2141 - symbols: 358
+frame_equalizer :info: encoding: 7 - length: 3162 - symbols: 118
+frame_equalizer :info: encoding: 2 - length: 913 - symbols: 153
+frame_equalizer :info: encoding: 2 - length: 1314 - symbols: 220
+frame_equalizer :info: encoding: 3 - length: 361 - symbols: 41
+frame_equalizer :info: encoding: 6 - length: 1695 - symbols: 71
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 40 - symbols: 15
+W8FRAME RTS 16 27.97 16518.4 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 2 - length: 1763 - symbols: 295
+frame_equalizer :info: encoding: 5 - length: 2706 - symbols: 151
+frame_equalizer :info: encoding: 6 - length: 229 - symbols: 10
+OOframe_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+W8FRAME CTS 10 33.56 16864.9 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 1 - length: 164 - symbols: 38
+frame_equalizer :info: encoding: 7 - length: 2614 - symbols: 97
+frame_equalizer :info: encoding: 5 - length: 614 - symbols: 35
+frame_equalizer :info: encoding: 1 - length: 801 - symbols: 179
+frame_equalizer :info: encoding: 2 - length: 329 - symbols: 56
+decode_mac :info: encoding: 2 - length: 329 - symbols: 56
+W8FRAME Outro 325 22.86 26261.0 -1 22:78:53:55:c9:b6 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 1 - length: 2507 - symbols: 558
+frame_equalizer :info: encoding: 7 - length: 2527 - symbols: 94
+frame_equalizer :info: encoding: 2 - length: 329 - symbols: 56
+Oframe_equalizer :info: encoding: 7 - length: 2464 - symbols: 92
+frame_equalizer :info: encoding: 7 - length: 3572 - symbols: 133
+frame_equalizer :info: encoding: 4 - length: 3298 - symbols: 276
+frame_equalizer :info: encoding: 5 - length: 1108 - symbols: 62
+frame_equalizer :info: encoding: 4 - length: 3879 - symbols: 324
+frame_equalizer :info: encoding: 4 - length: 30 - symbols: 3
+frame_equalizer :info: encoding: 4 - length: 2917 - symbols: 244
+frame_equalizer :info: encoding: 4 - length: 55 - symbols: 5
+frame_equalizer :info: encoding: 3 - length: 3704 - symbols: 412
+frame_equalizer :info: encoding: 5 - length: 2709 - symbols: 151
+frame_equalizer :info: encoding: 1 - length: 3052 - symbols: 679
+frame_equalizer :info: encoding: 7 - length: 2506 - symbols: 93
+frame_equalizer :info: encoding: 3 - length: 678 - symbols: 76
+frame_equalizer :info: encoding: 6 - length: 2822 - symbols: 118
+Oframe_equalizer :info: encoding: 1 - length: 1183 - symbols: 264
+frame_equalizer :info: encoding: 1 - length: 3501 - symbols: 779
+frame_equalizer :info: encoding: 2 - length: 399 - symbols: 67
+frame_equalizer :info: encoding: 2 - length: 3958 - symbols: 661
+frame_equalizer :info: encoding: 2 - length: 3521 - symbols: 588
+frame_equalizer :info: encoding: 4 - length: 2100 - symbols: 176
+frame_equalizer :info: encoding: 0 - length: 7 - symbols: 4
+frame_equalizer :info: encoding: 6 - length: 1600 - symbols: 67
+frame_equalizer :info: encoding: 1 - length: 4013 - symbols: 893
+frame_equalizer :info: encoding: 5 - length: 1825 - symbols: 102
+frame_equalizer :info: encoding: 7 - length: 1344 - symbols: 50
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 11.49 19154.2 -1 - e0:3e:44:08:88:22
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 67 - symbols: 24
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 238 - symbols: 81
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+W8FRAME RTS 16 19.92 16326.3 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+W8FRAME RTS 16 27.55 16610.3 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 238 - symbols: 81
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 1105 - symbols: 370
+W8FRAME RTS 16 28.90 15920.5 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 0 - length: 927 - symbols: 310
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 0 - length: 307 - symbols: 104
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 307 - symbols: 104
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 7 - length: 3 - symbols: 1
+W8FRAME RTS 16 37.81 16408.4 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+W8FRAME Block Ack 28 26.90 19309.3 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME CTS 10 37.86 16350.6 -1 - 34:2e:b7:18:c0:59
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME ACK 10 39.77 16683.7 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 448 - symbols: 151
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME RTS 16 28.83 16626.0 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+W8FRAME CTS 10 17.05 19817.4 -1 - 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 0 - length: 1210 - symbols: 405
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 0 - length: 934 - symbols: 313
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 1 - length: 664 - symbols: 149
+W8FRAME Block Ack 28 21.51 19809.2 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 1000 - symbols: 335
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 2 - length: 1928 - symbols: 322
+W8FRAME CTS 10 34.12 19675.7 -1 - 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 61 - symbols: 22
+frame_equalizer :info: encoding: 5 - length: 1970 - symbols: 110
+W8FRAME Block Ack 28 40.45 19678.7 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME RTS 16 13.51 17472.0 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+W8FRAME CTS 10 39.53 16752.0 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME Block Ack 28 39.78 19321.5 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+frame_equalizer :info: encoding: 3 - length: 3704 - symbols: 412
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME CTS 10 39.55 16283.5 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME Block Ack 28 34.57 16214.0 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+W8FRAME RTS 16 12.27 18363.1 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6cdecode_mac :info: encoding: 4 - length: 14 - symbols: 2
+
+W8FRAME CTS 10 35.06 16355.9 -1 - 34:2e:b7:18:c0:59
+W8FRAME ACK 10 34.98 16414.3 -1 - 34:2e:b7:18:c0:59
+W8FRAME Outro 16 33.48 19886.0 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ff
+W8FRAME RTS 16 14.60 19539.3 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+W8FRAME CTS 10 36.06 16397.9 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 0 - length: 103 - symbols: 36
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 61 - symbols: 22
+W8FRAME Block Ack 28 40.41 19695.3 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+W8FRAME RTS 16 12.20 18789.1 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+W8FRAME CTS 10 33.68 16560.5 -1 - 34:2e:b7:18:c0:59
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME Block Ack 28 29.66 17324.7 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+W8FRAME RTS 16 13.41 17498.0 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME CTS 10 28.51 16426.9 -1 - 34:2e:b7:18:c0:59
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME ACK 10 40.73 16423.3 -1 - 34:2e:b7:18:c0:59decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+
+W8FRAME Outro 16 34.04 19755.6 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 0 - length: 1926 - symbols: 643
+frame_equalizer :info: encoding: 0 - length: 3050 - symbols: 1018
+frame_equalizer :info: encoding: 2 - length: 2345 - symbols: 392
+frame_equalizer :info: encoding: 1 - length: 437 - symbols: 98
+frame_equalizer :info: encoding: 4 - length: 211 - symbols: 18
+frame_equalizer :info: encoding: 6 - length: 609 - symbols: 26
+frame_equalizer :info: encoding: 7 - length: 3064 - symbols: 114
+frame_equalizer :info: encoding: 5 - length: 912 - symbols: 51
+frame_equalizer :info: encoding: 3 - length: 1591 - symbols: 178
+frame_equalizer :info: encoding: 6 - length: 3820 - symbols: 160
+frame_equalizer :info: encoding: 2 - length: 715 - symbols: 120
+frame_equalizer :info: encoding: 5 - length: 1708 - symbols: 96
+frame_equalizer :info: encoding: 2 - length: 2837 - symbols: 474
+frame_equalizer :info: encoding: 6 - length: 2031 - symbols: 85
+frame_equalizer :info: encoding: 5 - length: 2721 - symbols: 152
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+Oframe_equalizer :info: encoding: 6 - length: 1673 - symbols: 70
+frame_equalizer :info: encoding: 6 - length: 1925 - symbols: 81
+frame_equalizer :info: encoding: 2 - length: 3676 - symbols: 614
+frame_equalizer :info: encoding: 2 - length: 3311 - symbols: 553
+frame_equalizer :info: encoding: 1 - length: 1117 - symbols: 249
+frame_equalizer :info: encoding: 6 - length: 3298 - symbols: 138
+frame_equalizer :info: encoding: 0 - length: 1600 - symbols: 535
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 5 - length: 633 - symbols: 36
+frame_equalizer :info: encoding: 1 - length: 3119 - symbols: 694
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 6 - length: 2103 - symbols: 88
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+Oframe_equalizer :info: encoding: 6 - length: 2258 - symbols: 95
+frame_equalizer :info: encoding: 2 - length: 327 - symbols: 55
+decode_mac :info: encoding: 2 - length: 327 - symbols: 55
+W8FRAME Outro 323 19.90 26480.3 -1 22:78:53:55:c9:b6 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 6 - length: 2458 - symbols: 103
+frame_equalizer :info: encoding: 0 - length: 1711 - symbols: 572
+frame_equalizer :info: encoding: 4 - length: 3700 - symbols: 309
+frame_equalizer :info: encoding: 0 - length: 3837 - symbols: 1280
+frame_equalizer :info: encoding: 4 - length: 578 - symbols: 49
+frame_equalizer :info: encoding: 1 - length: 3468 - symbols: 772
+frame_equalizer :info: encoding: 5 - length: 3327 - symbols: 185
+frame_equalizer :info: encoding: 0 - length: 1926 - symbols: 643
+frame_equalizer :info: encoding: 0 - length: 1046 - symbols: 350
+frame_equalizer :info: encoding: 1 - length: 1257 - symbols: 280
+frame_equalizer :info: encoding: 4 - length: 4011 - symbols: 335
+frame_equalizer :info: encoding: 4 - length: 211 - symbols: 18
+frame_equalizer :info: encoding: 6 - length: 1098 - symbols: 46
+frame_equalizer :info: encoding: 4 - length: 1032 - symbols: 87
+frame_equalizer :info: encoding: 7 - length: 895 - symbols: 34
+frame_equalizer :info: encoding: 6 - length: 689 - symbols: 29
+frame_equalizer :info: encoding: 1 - length: 564 - symbols: 126
+frame_equalizer :info: encoding: 0 - length: 1083 - symbols: 362
+frame_equalizer :info: encoding: 5 - length: 3494 - symbols: 195
+frame_equalizer :info: encoding: 7 - length: 3394 - symbols: 126
+frame_equalizer :info: encoding: 6 - length: 4032 - symbols: 169
+frame_equalizer :info: encoding: 4 - length: 2447 - symbols: 205
+Oframe_equalizer :info: encoding: 1 - length: 3825 - symbols: 851
+frame_equalizer :info: encoding: 5 - length: 3191 - symbols: 178
+frame_equalizer :info: encoding: 6 - length: 597 - symbols: 25
+frame_equalizer :info: encoding: 0 - length: 963 - symbols: 322
+frame_equalizer :info: encoding: 2 - length: 2426 - symbols: 405
+Oframe_equalizer :info: encoding: 7 - length: 3636 - symbols: 135
+frame_equalizer :info: encoding: 4 - length: 3645 - symbols: 304
+frame_equalizer :info: encoding: 3 - length: 3495 - symbols: 389
+frame_equalizer :info: encoding: 4 - length: 3704 - symbols: 309
+frame_equalizer :info: encoding: 1 - length: 1490 - symbols: 332
+frame_equalizer :info: encoding: 5 - length: 1294 - symbols: 73
+frame_equalizer :info: encoding: 0 - length: 2711 - symbols: 905
+Oframe_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 0 - length: 172 - symbols: 59
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 1 - length: 3477 - symbols: 774
+W8FRAME Block Ack 28 37.79 19735.5 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+W8FRAME Block Ack 28 37.44 19502.4 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 0 - length: 379 - symbols: 128
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+W8FRAME Block Ack 28 35.06 19793.8 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 0 - length: 724 - symbols: 243
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 2 - length: 1065 - symbols: 178
+W8FRAME Block Ack 28 37.55 19633.0 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 0 - length: 32 - symbols: 12
+decode_mac :info: encoding: 0 - length: 32 - symbols: 12
+W8FRAME Block Ack 28 27.51 16562.6 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 41.31 16690.2 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+frame_equalizer :info: encoding: 0 - length: 61 - symbols: 22
+W8FRAME ACK 10 25.56 16162.7 -1 - 34:2e:b7:18:c0:59
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+frame_equalizer :info: encoding: 0 - length: 32 - symbols: 12
+W8FRAME CTS 10 16.50 17451.9 -1 - 34:2e:b7:18:c0:59
+decode_mac :info: encoding: 0 - length: 32 - symbols: 12
+W8FRAME Block Ack 28 27.84 16437.1 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 1 - length: 3533 - symbols: 786
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 727 - symbols: 244
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME RTS 16 27.19 16099.9 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+W8FRAME CTS 10 26.36 19554.1 -1 - 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 0 - length: 337 - symbols: 114
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 0 - length: 448 - symbols: 151
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+W8FRAME Block Ack 28 31.83 19999.2 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+W8FRAME Block Ack 28 31.79 19456.2 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 6 - length: 1886 - symbols: 79
+frame_equalizer :info: encoding: 1 - length: 1853 - symbols: 413
+frame_equalizer :info: encoding: 0 - length: 690 - symbols: 231
+frame_equalizer :info: encoding: 5 - length: 556 - symbols: 32
+frame_equalizer :info: encoding: 5 - length: 3494 - symbols: 195
+frame_equalizer :info: encoding: 7 - length: 3367 - symbols: 125
+Oframe_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 16.36 18043.3 -1 - e0:3e:44:08:88:22
+frame_equalizer :info: encoding: 1 - length: 2976 - symbols: 662
+frame_equalizer :info: encoding: 0 - length: 557 - symbols: 187
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 12.30 20744.5 -1 - e0:3e:44:08:88:22
+frame_equalizer :info: encoding: 7 - length: 3668 - symbols: 136
+frame_equalizer :info: encoding: 3 - length: 648 - symbols: 73
+Oframe_equalizer :info: encoding: 5 - length: 2918 - symbols: 163
+frame_equalizer :info: encoding: 2 - length: 1247 - symbols: 209
+frame_equalizer :info: encoding: 4 - length: 220 - symbols: 19
+frame_equalizer :info: encoding: 4 - length: 116 - symbols: 10
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME Outro 16 11.17 16603.3 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 2 - length: 250 - symbols: 43
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 10.84 17871.9 -1 - e0:3e:44:08:88:22
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 2165 - symbols: 181
+Oframe_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 40 - symbols: 15
+frame_equalizer :info: encoding: 7 - length: 1438 - symbols: 54
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 3 - length: 994 - symbols: 111
+frame_equalizer :info: encoding: 4 - length: 3918 - symbols: 327
+frame_equalizer :info: encoding: 3 - length: 2093 - symbols: 233
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 2 - length: 1511 - symbols: 253
+frame_equalizer :info: encoding: 0 - length: 2365 - symbols: 790
+frame_equalizer :info: encoding: 3 - length: 4034 - symbols: 449
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 11.87 21021.7 -1 - e0:3e:44:08:88:22
+frame_equalizer :info: encoding: 6 - length: 3003 - symbols: 126
+frame_equalizer :info: encoding: 4 - length: 2963 - symbols: 248
+Oframe_equalizer :info: encoding: 0 - length: 67 - symbols: 24
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME Outro 16 9.71 22434.5 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 16.71 12137.9 -1 - e0:3e:44:08:88:22
+frame_equalizer :info: encoding: 4 - length: 3790 - symbols: 317
+frame_equalizer :info: encoding: 5 - length: 1897 - symbols: 106
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 3 - length: 708 - symbols: 79
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+Oframe_equalizer :info: encoding: 0 - length: 145 - symbols: 50
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+W8FRAME CTS 10 15.94 17149.1 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 2 - length: 3710 - symbols: 619
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME Outro 16 12.68 16628.9 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME Outro 16 10.63 22582.2 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 2 - length: 250 - symbols: 43
+frame_equalizer :info: encoding: 0 - length: 4044 - symbols: 1349
+frame_equalizer :info: encoding: 6 - length: 1658 - symbols: 70
+frame_equalizer :info: encoding: 0 - length: 1926 - symbols: 643
+Oframe_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME ACK 10 16.32 15832.7 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME RTS 16 18.43 17325.2 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+W8FRAME Block Ack 28 22.19 18941.7 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+Oframe_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 40 - symbols: 15
+W8FRAME RTS 16 24.38 16812.6 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME CTS 10 19.60 17037.4 -1 - 34:2e:b7:18:c0:59decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME ACK 10 20.18 15992.1 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 3 - length: 1130 - symbols: 126
+W8FRAME Outro 16 9.98 21526.2 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME CTS 10 19.21 16975.2 -1 - 34:2e:b7:18:c0:59
+decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME Outro 16 12.66 17805.4 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 0 - length: 655 - symbols: 220
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME Block Ack 28 40.99 16550.1 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME RTS 16 13.52 19569.0 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME CTS 10 40.80 16672.8 -1 - 34:2e:b7:18:c0:59
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME ACK 10 39.75 17066.2 -1 - 34:2e:b7:18:c0:59
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+W8FRAME Outro 16 31.24 20189.2 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME RTS 16 13.42 19001.6 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME CTS 10 41.35 16999.4 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME ACK 10 36.62 16449.3 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME Outro 16 30.06 19927.3 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 0 - length: 934 - symbols: 313
+W8FRAME RTS 16 35.88 16865.3 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+W8FRAME CTS 10 31.22 19917.3 -1 - 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 205 - symbols: 70
+frame_equalizer :info: encoding: 0 - length: 2841 - symbols: 948
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME RTS 16 41.03 16928.5 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 0 - length: 277 - symbols: 94
+W8FRAME CTS 10 19.67 20307.9 -1 - 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+W8FRAME Block Ack 28 24.99 20643.3 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME Block Ack 28 30.84 19965.0 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME CTS 10 35.67 17056.2 -1 - 34:2e:b7:18:c0:59
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME ACK 10 35.24 17047.9 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME Outro 16 25.95 20530.1 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ffframe_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+
+W8FRAME RTS 16 12.95 18780.7 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME CTS 10 41.95 16705.2 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME ACK 10 41.18 16666.4 -1 - 34:2e:b7:18:c0:59
+decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+W8FRAME Outro 16 34.29 19762.9 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ffdecode_mac :info: encoding: 4 - length: 14 - symbols: 2
+
+W8FRAME RTS 16 41.54 16902.1 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+W8FRAME CTS 10 34.57 19319.6 -1 - 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 0 - length: 238 - symbols: 81
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 226 - symbols: 77
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+W8FRAME RTS 16 39.84 16583.3 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 286 - symbols: 97
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+W8FRAME CTS 10 26.43 20135.3 -1 - 2a:af:1d:d0:a4:6cdecode_mac :info: encoding: 4 - length: 14 - symbols: 2
+
+W8FRAME RTS 16 28.21 17200.7 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+W8FRAME CTS 10 34.06 19578.5 -1 - 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 319 - symbols: 108
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+W8FRAME RTS 16 29.66 16614.9 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+W8FRAME CTS 10 33.88 19916.0 -1 - 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 242 - symbols: 21
+frame_equalizer :info: encoding: 3 - length: 3821 - symbols: 425
+frame_equalizer :info: encoding: 0 - length: 2301 - symbols: 768
+frame_equalizer :info: encoding: 2 - length: 3540 - symbols: 591
+frame_equalizer :info: encoding: 6 - length: 3470 - symbols: 145
+Oframe_equalizer :info: encoding: 2 - length: 2466 - symbols: 412
+frame_equalizer :info: encoding: 2 - length: 3868 - symbols: 646
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME Outro 16 9.71 19808.6 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 0 - length: 3353 - symbols: 1119
+frame_equalizer :info: encoding: 2 - length: 3421 - symbols: 571
+frame_equalizer :info: encoding: 0 - length: 3858 - symbols: 1287
+frame_equalizer :info: encoding: 7 - length: 4016 - symbols: 149
+frame_equalizer :info: encoding: 0 - length: 1256 - symbols: 420
+frame_equalizer :info: encoding: 4 - length: 2891 - symbols: 242
+frame_equalizer :info: encoding: 4 - length: 4084 - symbols: 341
+frame_equalizer :info: encoding: 1 - length: 1092 - symbols: 244
+frame_equalizer :info: encoding: 5 - length: 569 - symbols: 32
+frame_equalizer :info: encoding: 2 - length: 815 - symbols: 137
+frame_equalizer :info: encoding: 5 - length: 21 - symbols: 2
+frame_equalizer :info: encoding: 3 - length: 3417 - symbols: 380
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME Outro 16 10.12 20511.4 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+frame_equalizer :info: encoding: 2 - length: 3829 - symbols: 639
+frame_equalizer :info: encoding: 0 - length: 2711 - symbols: 905
+frame_equalizer :info: encoding: 4 - length: 1149 - symbols: 96
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 40 - symbols: 15
+frame_equalizer :info: encoding: 6 - length: 1477 - symbols: 62
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME Outro 16 10.18 22255.9 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+Oframe_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+frame_equalizer :info: encoding: 4 - length: 3132 - symbols: 262
+frame_equalizer :info: encoding: 5 - length: 456 - symbols: 26
+frame_equalizer :info: encoding: 3 - length: 3227 - symbols: 359
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 397 - symbols: 134
+frame_equalizer :info: encoding: 5 - length: 1252 - symbols: 70
+frame_equalizer :info: encoding: 4 - length: 2153 - symbols: 180
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 7 - length: 552 - symbols: 21
+frame_equalizer :info: encoding: 0 - length: 4069 - symbols: 1358
+frame_equalizer :info: encoding: 2 - length: 3431 - symbols: 573
+Oframe_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 11.72 20531.5 -1 - e0:3e:44:08:88:22
+frame_equalizer :info: encoding: 0 - length: 1267 - symbols: 424
+frame_equalizer :info: encoding: 6 - length: 906 - symbols: 38
+frame_equalizer :info: encoding: 3 - length: 3725 - symbols: 415
+frame_equalizer :info: encoding: 0 - length: 1769 - symbols: 591
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 3 - length: 3277 - symbols: 365
+frame_equalizer :info: encoding: 0 - length: 40 - symbols: 15
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+W8FRAME RTS 16 20.51 16225.6 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+W8FRAME RTS 16 19.71 16591.7 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 37 - symbols: 14
+W8FRAME RTS 16 23.10 16277.1 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 21.72 15899.7 -1 - e0:3e:44:08:88:22
+frame_equalizer :info: encoding: 5 - length: 4031 - symbols: 225
+frame_equalizer :info: encoding: 3 - length: 3341 - symbols: 372
+frame_equalizer :info: encoding: 2 - length: 3128 - symbols: 522
+frame_equalizer :info: encoding: 4 - length: 1318 - symbols: 111
+frame_equalizer :info: encoding: 0 - length: 3100 - symbols: 1035
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME ACK 10 14.27 17855.2 -1 - 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 6 - length: 367 - symbols: 16
+frame_equalizer :info: encoding: 2 - length: 419 - symbols: 71
+frame_equalizer :info: encoding: 1 - length: 2170 - symbols: 483
+frame_equalizer :info: encoding: 2 - length: 802 - symbols: 135
+frame_equalizer :info: encoding: 5 - length: 876 - symbols: 49
+frame_equalizer :info: encoding: 4 - length: 1926 - symbols: 161
+frame_equalizer :info: encoding: 2 - length: 399 - symbols: 67
+frame_equalizer :info: encoding: 7 - length: 2795 - symbols: 104
+frame_equalizer :info: encoding: 1 - length: 3503 - symbols: 780
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 10.52 20328.8 -1 - e0:3e:44:08:88:22
+frame_equalizer :info: encoding: 4 - length: 2318 - symbols: 194
+frame_equalizer :info: encoding: 1 - length: 846 - symbols: 189
+frame_equalizer :info: encoding: 0 - length: 844 - symbols: 283
+frame_equalizer :info: encoding: 2 - length: 3375 - symbols: 563
+frame_equalizer :info: encoding: 2 - length: 780 - symbols: 131
+Oframe_equalizer :info: encoding: 4 - length: 1782 - symbols: 149
+frame_equalizer :info: encoding: 3 - length: 1895 - symbols: 211
+frame_equalizer :info: encoding: 0 - length: 1579 - symbols: 528
+frame_equalizer :info: encoding: 0 - length: 1864 - symbols: 623
+frame_equalizer :info: encoding: 2 - length: 3116 - symbols: 520
+frame_equalizer :info: encoding: 7 - length: 3014 - symbols: 112
+frame_equalizer :info: encoding: 5 - length: 876 - symbols: 49
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 11.93 22730.0 -1 - e0:3e:44:08:88:22
+frame_equalizer :info: encoding: 0 - length: 2925 - symbols: 976
+frame_equalizer :info: encoding: 7 - length: 3456 - symbols: 129
+frame_equalizer :info: encoding: 5 - length: 3440 - symbols: 192
+frame_equalizer :info: encoding: 4 - length: 242 - symbols: 21
+decode_mac :info: encoding: 4 - length: 242 - symbols: 21
+W8FRAME Beacon 238 17.43 11470.4 -1 e0:cc:7a:71:85:41 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 5 - length: 2701 - symbols: 151
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 13.88 13618.0 -1 - e0:3e:44:08:88:22
+frame_equalizer :info: encoding: 6 - length: 939 - symbols: 40
+frame_equalizer :info: encoding: 5 - length: 2470 - symbols: 138
+Oframe_equalizer :info: encoding: 4 - length: 242 - symbols: 21
+decode_mac :info: encoding: 4 - length: 242 - symbols: 21
+W8FRAME Beacon 238 16.63 10685.8 -1 e0:cc:7a:71:85:42 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 1 - length: 3846 - symbols: 856
+frame_equalizer :info: encoding: 6 - length: 3275 - symbols: 137
+frame_equalizer :info: encoding: 7 - length: 577 - symbols: 22
+frame_equalizer :info: encoding: 4 - length: 3332 - symbols: 278
+frame_equalizer :info: encoding: 3 - length: 2446 - symbols: 273
+frame_equalizer :info: encoding: 2 - length: 3873 - symbols: 646
+frame_equalizer :info: encoding: 5 - length: 588 - symbols: 33
+frame_equalizer :info: encoding: 4 - length: 242 - symbols: 21
+decode_mac :info: encoding: 4 - length: 242 - symbols: 21
+W8FRAME Beacon 238 18.62 8508.1 -1 e0:cc:7a:71:85:42 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 5 - length: 3233 - symbols: 180
+frame_equalizer :info: encoding: 5 - length: 3758 - symbols: 209
+frame_equalizer :info: encoding: 0 - length: 34 - symbols: 13
+frame_equalizer :info: encoding: 0 - length: 236 - symbols: 80
+frame_equalizer :info: encoding: 0 - length: 1131 - symbols: 378
+frame_equalizer :info: encoding: 7 - length: 1850 - symbols: 69
+frame_equalizer :info: encoding: 4 - length: 242 - symbols: 21
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 10.54 17983.9 -1 - e0:3e:44:08:88:22
+frame_equalizer :info: encoding: 3 - length: 2022 - symbols: 225
+frame_equalizer :info: encoding: 0 - length: 1817 - symbols: 607
+frame_equalizer :info: encoding: 2 - length: 2589 - symbols: 432
+frame_equalizer :info: encoding: 4 - length: 1254 - symbols: 105
+frame_equalizer :info: encoding: 2 - length: 167 - symbols: 29
+frame_equalizer :info: encoding: 6 - length: 532 - symbols: 23
+frame_equalizer :info: encoding: 5 - length: 1145 - symbols: 64
+frame_equalizer :info: encoding: 2 - length: 7 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 6 - length: 1695 - symbols: 71
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 172 - symbols: 59
+W8FRAME RTS 16 22.70 16803.8 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 622 - symbols: 209
+W8FRAME RTS 16 26.01 16482.2 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 4 - length: 2424 - symbols: 203
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 0 - length: 448 - symbols: 151
+W8FRAME Block Ack 28 28.38 19914.9 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 0 - length: 67 - symbols: 24
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 20 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 20 - symbols: 2
+decode_mac :info: encoding: 4 - length: 14 - symbols: 2
+decode_mac :info: encoding: 4 - length: 32 - symbols: 3
+W8FRAME RTS 16 13.91 19467.8 -1 34:2e:b7:18:c0:59 2a:af:1d:d0:a4:6c
+W8FRAME CTS 10 33.34 16932.2 -1 - 34:2e:b7:18:c0:59
+W8FRAME Block Ack 28 29.16 16299.9 -1 2a:af:1d:d0:a4:6c 34:2e:b7:18:c0:59
+frame_equalizer :info: encoding: 7 - length: 2280 - symbols: 85
+frame_equalizer :info: encoding: 6 - length: 55 - symbols: 3
+frame_equalizer :info: encoding: 2 - length: 2571 - symbols: 429
+frame_equalizer :info: encoding: 5 - length: 1541 - symbols: 86
+frame_equalizer :info: encoding: 5 - length: 529 - symbols: 30
+frame_equalizer :info: encoding: 1 - length: 1940 - symbols: 432
+frame_equalizer :info: encoding: 1 - length: 1927 - symbols: 429
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 13.01 18372.7 -1 - e0:3e:44:08:88:22
+frame_equalizer :info: encoding: 7 - length: 2077 - symbols: 78
+frame_equalizer :info: encoding: 0 - length: 1908 - symbols: 637
+frame_equalizer :info: encoding: 2 - length: 2063 - symbols: 345
+frame_equalizer :info: encoding: 5 - length: 1168 - symbols: 66
+frame_equalizer :info: encoding: 0 - length: 2545 - symbols: 850
+frame_equalizer :info: encoding: 2 - length: 834 - symbols: 140
+frame_equalizer :info: encoding: 3 - length: 909 - symbols: 102
+frame_equalizer :info: encoding: 1 - length: 3441 - symbols: 766
+frame_equalizer :info: encoding: 6 - length: 3622 - symbols: 152
+frame_equalizer :info: encoding: 5 - length: 2532 - symbols: 141
+Oframe_equalizer :info: encoding: 2 - length: 3844 - symbols: 642
+frame_equalizer :info: encoding: 5 - length: 1119 - symbols: 63
+frame_equalizer :info: encoding: 2 - length: 639 - symbols: 107
+frame_equalizer :info: encoding: 3 - length: 46 - symbols: 6
+frame_equalizer :info: encoding: 7 - length: 4030 - symbols: 150
+frame_equalizer :info: encoding: 5 - length: 2342 - symbols: 131
+frame_equalizer :info: encoding: 1 - length: 2272 - symbols: 506
+frame_equalizer :info: encoding: 7 - length: 853 - symbols: 32
+frame_equalizer :info: encoding: 1 - length: 3953 - symbols: 880
+frame_equalizer :info: encoding: 7 - length: 1973 - symbols: 74
+Oframe_equalizer :info: encoding: 1 - length: 3284 - symbols: 731
+frame_equalizer :info: encoding: 1 - length: 3369 - symbols: 750
+frame_equalizer :info: encoding: 1 - length: 2186 - symbols: 487
+frame_equalizer :info: encoding: 5 - length: 1558 - symbols: 87
+frame_equalizer :info: encoding: 0 - length: 1963 - symbols: 656
+frame_equalizer :info: encoding: 7 - length: 602 - symbols: 23
+frame_equalizer :info: encoding: 1 - length: 406 - symbols: 91
+frame_equalizer :info: encoding: 4 - length: 3387 - symbols: 283
+frame_equalizer :info: encoding: 7 - length: 1604 - symbols: 60
+frame_equalizer :info: encoding: 5 - length: 3046 - symbols: 170
+frame_equalizer :info: encoding: 2 - length: 3913 - symbols: 653
+frame_equalizer :info: encoding: 4 - length: 14 - symbols: 2
+frame_equalizer :info: encoding: 4 - length: 32 - symbols: 3
+frame_equalizer :info: encoding: 1 - length: 441 - symbols: 99
+frame_equalizer :info: encoding: 2 - length: 453 - symbols: 76
+frame_equalizer :info: encoding: 5 - length: 3695 - symbols: 206
+frame_equalizer :info: encoding: 1 - length: 1207 - symbols: 269
+frame_equalizer :info: encoding: 0 - length: 2227 - symbols: 744
+frame_equalizer :info: encoding: 3 - length: 892 - symbols: 100
+frame_equalizer :info: encoding: 7 - length: 365 - symbols: 14
+frame_equalizer :info: encoding: 4 - length: 3342 - symbols: 279
+frame_equalizer :info: encoding: 3 - length: 3030 - symbols: 337
+frame_equalizer :info: encoding: 4 - length: 631 - symbols: 53
+frame_equalizer :info: encoding: 2 - length: 2584 - symbols: 432
+frame_equalizer :info: encoding: 4 - length: 1763 - symbols: 148
+frame_equalizer :info: encoding: 6 - length: 1490 - symbols: 63
+frame_equalizer :info: encoding: 3 - length: 4035 - symbols: 449
+frame_equalizer :info: encoding: 0 - length: 3583 - symbols: 1196
+frame_equalizer :info: encoding: 5 - length: 1485 - symbols: 83
+frame_equalizer :info: encoding: 1 - length: 588 - symbols: 132
+frame_equalizer :info: encoding: 1 - length: 1385 - symbols: 309
+frame_equalizer :info: encoding: 0 - length: 3773 - symbols: 1259
+frame_equalizer :info: encoding: 7 - length: 40 - symbols: 2
+frame_equalizer :info: encoding: 5 - length: 2532 - symbols: 141
+frame_equalizer :info: encoding: 6 - length: 3602 - symbols: 151
+frame_equalizer :info: encoding: 4 - length: 1789 - symbols: 150
+frame_equalizer :info: encoding: 1 - length: 535 - symbols: 120
+frame_equalizer :info: encoding: 4 - length: 1142 - symbols: 96
+frame_equalizer :info: encoding: 1 - length: 876 - symbols: 196
+frame_equalizer :info: encoding: 0 - length: 1353 - symbols: 452
+frame_equalizer :info: encoding: 7 - length: 292 - symbols: 11
+frame_equalizer :info: encoding: 4 - length: 2637 - symbols: 220
+frame_equalizer :info: encoding: 1 - length: 3452 - symbols: 768
+frame_equalizer :info: encoding: 2 - length: 3829 - symbols: 639
+frame_equalizer :info: encoding: 2 - length: 873 - symbols: 146
+frame_equalizer :info: encoding: 7 - length: 121 - symbols: 5
+Oframe_equalizer :info: encoding: 6 - length: 337 - symbols: 15
+frame_equalizer :info: encoding: 7 - length: 1998 - symbols: 75
+frame_equalizer :info: encoding: 3 - length: 3645 - symbols: 406
+frame_equalizer :info: encoding: 4 - length: 712 - symbols: 60
+frame_equalizer :info: encoding: 0 - length: 14 - symbols: 6
+decode_mac :info: encoding: 0 - length: 14 - symbols: 6
+W8FRAME CTS 10 18.23 16602.5 -1 - e0:3e:44:08:88:22
+Oframe_equalizer :info: encoding: 0 - length: 20 - symbols: 8
+decode_mac :info: encoding: 0 - length: 20 - symbols: 8
+W8FRAME Outro 16 12.42 16793.9 -1 34:2e:b7:18:c0:59 ff:ff:ff:ff:ff:ff
+frame_equalizer :info: encoding: 6 - length: 296 - symbols: 13
+frame_equalizer :info: encoding: 0 - length: 2671 - symbols: 892

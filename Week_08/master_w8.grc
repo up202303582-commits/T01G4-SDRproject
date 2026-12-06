@@ -1,0 +1,1300 @@
+options:
+  parameters:
+    alias: ''
+    author: ''
+    catch_exceptions: 'True'
+    comment: 'Recetor unico. Fonte ativa = Pluto por IP (ip:192.168.2.1); para trocar: desativar (D) o grupo atual e ativar (E) o outro. Por USB: pluto_uri vazio. Ver nota_fonte e nota_pluto.'
+    copyright: ''
+    description: ''
+    gen_linking: dynamic
+    generate_options: qt_gui
+    generator_class_name: PythonQtGuiGenerator
+    generator_module: gnuradio.grc.workflows.python_qt_gui
+    hier_block_src_path: '.:'
+    id: master_w8
+    max_nouts: '0'
+    output_language: python
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    thread_safe_setters: ''
+    title: 'Master - recetor 802.11a/g/p (fonte: ficheiro / Pluto)'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 8
+    - 8
+    rotation: 0
+    state: enabled
+blocks:
+- name: samp_rate
+  id: variable
+  parameters:
+    value: '20000000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - -300
+    - 830
+    rotation: 0
+    state: enabled
+- name: freq
+  id: variable
+  parameters:
+    value: 2.437e9
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - -300
+    - 280
+    rotation: 0
+    state: enabled
+- name: bw
+  id: variable
+  parameters:
+    value: 20e6
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - -300
+    - 60
+    rotation: 0
+    state: enabled
+- name: min_plateau
+  id: variable
+  parameters:
+    value: '2'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - -300
+    - 610
+    rotation: 0
+    state: enabled
+- name: gain
+  id: variable_qtgui_range
+  parameters:
+    label: 'Ganho (ficheiro: RX)'
+    rangeType: float
+    value: '1'
+    start: '0.1'
+    stop: '100'
+    step: '0.1'
+    widget: counter_slider
+    orient: QtCore.Qt.Horizontal
+    min_len: '20'
+    gui_hint: 0,4,1,1
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - -300
+    - 390
+    rotation: 0
+    state: enabled
+- name: sync_length
+  id: variable
+  parameters:
+    value: '320'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - -300
+    - 940
+    rotation: 0
+    state: enabled
+- name: delay
+  id: variable
+  parameters:
+    value: '320'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - -300
+    - 170
+    rotation: 0
+    state: enabled
+- name: d16
+  id: blocks_delay
+  parameters:
+    type: complex
+    delay: '16'
+    num_ports: '1'
+    vlen: '1'
+    showports: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 310
+    - 60
+    rotation: 0
+    state: enabled
+- name: conj
+  id: blocks_conjugate_cc
+  parameters: {}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 560
+    - 60
+    rotation: 0
+    state: enabled
+- name: mult
+  id: blocks_multiply_xx
+  parameters:
+    type: complex
+    num_inputs: '2'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 810
+    - 200
+    rotation: 0
+    state: enabled
+- name: fir_c
+  id: fir_filter_xxx
+  parameters:
+    type: ccf
+    decim: '1'
+    taps: '[1.0]*int(nwin)'
+    samp_delay: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1060
+    - 200
+    rotation: 0
+    state: enabled
+- name: mag_c
+  id: blocks_complex_to_mag
+  parameters:
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1310
+    - 200
+    rotation: 0
+    state: enabled
+- name: mag2
+  id: blocks_complex_to_mag_squared
+  parameters:
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 560
+    - 400
+    rotation: 0
+    state: enabled
+- name: fir_p
+  id: fir_filter_xxx
+  parameters:
+    type: fff
+    decim: '1'
+    taps: '[1.0]*(int(nwin)+16)'
+    samp_delay: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 810
+    - 400
+    rotation: 0
+    state: enabled
+- name: div
+  id: blocks_divide_xx
+  parameters:
+    type: float
+    vlen: '1'
+    num_inputs: '2'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1560
+    - 300
+    rotation: 0
+    state: enabled
+- name: sync_short
+  id: ieee802_11_sync_short
+  parameters:
+    log: 'False'
+    debug: 'False'
+    threshold: '0.5'
+    min_plateau: int(min_plateau)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1810
+    - 760
+    rotation: 0
+    state: enabled
+- name: sl_delay
+  id: blocks_delay
+  parameters:
+    type: complex
+    delay: int(delay)
+    num_ports: '1'
+    vlen: '1'
+    showports: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1544
+    - 880.0
+    rotation: 0
+    state: enabled
+- name: sync_long
+  id: ieee802_11_sync_long
+  parameters:
+    log: 'False'
+    debug: 'False'
+    sync_length: int(sync_length)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1310
+    - 760
+    rotation: 0
+    state: enabled
+- name: s2v
+  id: blocks_stream_to_vector
+  parameters:
+    type: complex
+    num_items: '64'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1060
+    - 760
+    rotation: 0
+    state: enabled
+- name: fft_rx
+  id: fft_vxx
+  parameters:
+    type: complex
+    fft_size: '64'
+    forward: 'True'
+    window: window.rectangular(64)
+    shift: 'True'
+    nthreads: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 810
+    - 760
+    rotation: 0
+    state: enabled
+- name: eq
+  id: ieee802_11_frame_equalizer
+  parameters:
+    algo: ieee802_11.Equalizer(eq_algo)
+    freq: freq
+    bw: bw
+    log: 'True'
+    debug: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 810
+    - 1000
+    rotation: 0
+    state: enabled
+- name: const_post
+  id: qtgui_const_sink_x
+  parameters:
+    type: msg_complex
+    name: '"Constelacao pos-equalizer (48 dados)"'
+    size: '512'
+    grid: 'False'
+    autoscale: 'False'
+    ymin: '-3'
+    ymax: '3'
+    xmin: '-3'
+    xmax: '3'
+    nconnections: '1'
+    update_time: '0.3'
+    gui_hint: 6,0,3,3
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_level: '0.0'
+    tr_chan: '0'
+    tr_tag: '""'
+    legend: 'False'
+    axislabels: 'True'
+    label1: '""'
+    width1: '2'
+    color1: '"blue"'
+    style1: '0'
+    marker1: '0'
+    alpha1: '1.0'
+    label2: '""'
+    width2: '1'
+    color2: '"red"'
+    style2: '3'
+    marker2: '-1'
+    alpha2: '1.0'
+    label3: '""'
+    width3: '1'
+    color3: '"green"'
+    style3: '3'
+    marker3: '-1'
+    alpha3: '1.0'
+    label4: '""'
+    width4: '1'
+    color4: '"black"'
+    style4: '3'
+    marker4: '-1'
+    alpha4: '1.0'
+    label5: '""'
+    width5: '1'
+    color5: '"cyan"'
+    style5: '3'
+    marker5: '-1'
+    alpha5: '1.0'
+    label6: '""'
+    width6: '1'
+    color6: '"magenta"'
+    style6: '3'
+    marker6: '-1'
+    alpha6: '1.0'
+    label7: '""'
+    width7: '1'
+    color7: '"yellow"'
+    style7: '3'
+    marker7: '-1'
+    alpha7: '1.0'
+    label8: '""'
+    width8: '1'
+    color8: '"dark red"'
+    style8: '3'
+    marker8: '-1'
+    alpha8: '1.0'
+    label9: '""'
+    width9: '1'
+    color9: '"dark green"'
+    style9: '3'
+    marker9: '-1'
+    alpha9: '1.0'
+    label10: '""'
+    width10: '1'
+    color10: '"dark blue"'
+    style10: '3'
+    marker10: '-1'
+    alpha10: '1.0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 810
+    - 1160
+    rotation: 0
+    state: enabled
+- name: decode
+  id: ieee802_11_decode_mac
+  parameters:
+    log: 'True'
+    debug: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1060
+    - 1000
+    rotation: 0
+    state: enabled
+- name: sink_c
+  id: qtgui_time_sink_x
+  parameters:
+    type: float
+    name: '"c[n] - correlacao normalizada"'
+    ylabel: '|a|/p'
+    yunit: '""'
+    size: '1024'
+    srate: samp_rate
+    grid: 'True'
+    autoscale: 'False'
+    ymin: '0'
+    ymax: '1.1'
+    nconnections: '1'
+    update_time: '0.3'
+    entags: 'True'
+    gui_hint: 4,3,2,3
+    tr_mode: qtgui.TRIG_MODE_AUTO
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_level: threshold
+    tr_delay: '0'
+    tr_chan: '0'
+    tr_tag: '""'
+    ctrlpanel: 'False'
+    legend: 'False'
+    axislabels: 'True'
+    stemplot: 'False'
+    label1: c[n]
+    width1: '1'
+    color1: blue
+    style1: '1'
+    marker1: '-1'
+    alpha1: '1.0'
+    label2: Signal 2
+    width2: '1'
+    color2: red
+    style2: '1'
+    marker2: '-1'
+    alpha2: '1.0'
+    label3: Signal 3
+    width3: '1'
+    color3: green
+    style3: '1'
+    marker3: '-1'
+    alpha3: '1.0'
+    label4: Signal 4
+    width4: '1'
+    color4: black
+    style4: '1'
+    marker4: '-1'
+    alpha4: '1.0'
+    label5: Signal 5
+    width5: '1'
+    color5: cyan
+    style5: '1'
+    marker5: '-1'
+    alpha5: '1.0'
+    label6: Signal 6
+    width6: '1'
+    color6: magenta
+    style6: '1'
+    marker6: '-1'
+    alpha6: '1.0'
+    label7: Signal 7
+    width7: '1'
+    color7: yellow
+    style7: '1'
+    marker7: '-1'
+    alpha7: '1.0'
+    label8: Signal 8
+    width8: '1'
+    color8: dark red
+    style8: '1'
+    marker8: '-1'
+    alpha8: '1.0'
+    label9: Signal 9
+    width9: '1'
+    color9: dark green
+    style9: '1'
+    marker9: '-1'
+    alpha9: '1.0'
+    label10: Signal 10
+    width10: '1'
+    color10: dark blue
+    style10: '1'
+    marker10: '-1'
+    alpha10: '1.0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 2060
+    - 430
+    rotation: 0
+    state: enabled
+- name: sink_rx
+  id: qtgui_time_sink_x
+  parameters:
+    type: float
+    name: '"RX - |sinal recebido| (tempo)"'
+    ylabel: '|rx|'
+    yunit: '""'
+    size: '8192'
+    srate: samp_rate
+    grid: 'True'
+    autoscale: 'False'
+    ymin: '0'
+    ymax: escala_rx
+    nconnections: '1'
+    update_time: '0.3'
+    entags: 'True'
+    gui_hint: 4,0,2,3
+    tr_mode: qtgui.TRIG_MODE_AUTO
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_level: '0.1'
+    tr_delay: '0'
+    tr_chan: '0'
+    tr_tag: '""'
+    ctrlpanel: 'False'
+    legend: 'False'
+    axislabels: 'True'
+    stemplot: 'False'
+    label1: RX
+    width1: '1'
+    color1: blue
+    style1: '1'
+    marker1: '-1'
+    alpha1: '1.0'
+    label2: Signal 2
+    width2: '1'
+    color2: red
+    style2: '1'
+    marker2: '-1'
+    alpha2: '1.0'
+    label3: Signal 3
+    width3: '1'
+    color3: green
+    style3: '1'
+    marker3: '-1'
+    alpha3: '1.0'
+    label4: Signal 4
+    width4: '1'
+    color4: black
+    style4: '1'
+    marker4: '-1'
+    alpha4: '1.0'
+    label5: Signal 5
+    width5: '1'
+    color5: cyan
+    style5: '1'
+    marker5: '-1'
+    alpha5: '1.0'
+    label6: Signal 6
+    width6: '1'
+    color6: magenta
+    style6: '1'
+    marker6: '-1'
+    alpha6: '1.0'
+    label7: Signal 7
+    width7: '1'
+    color7: yellow
+    style7: '1'
+    marker7: '-1'
+    alpha7: '1.0'
+    label8: Signal 8
+    width8: '1'
+    color8: dark red
+    style8: '1'
+    marker8: '-1'
+    alpha8: '1.0'
+    label9: Signal 9
+    width9: '1'
+    color9: dark green
+    style9: '1'
+    marker9: '-1'
+    alpha9: '1.0'
+    label10: Signal 10
+    width10: '1'
+    color10: dark blue
+    style10: '1'
+    marker10: '-1'
+    alpha10: '1.0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 560
+    - 540
+    rotation: 0
+    state: enabled
+- name: throttle
+  id: blocks_throttle2
+  parameters:
+    type: complex
+    samples_per_second: samp_rate
+    vlen: '1'
+    ignoretag: 'True'
+    limit: auto
+    maximum: '0.1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 60
+    - 200
+    rotation: 0
+    state: enabled
+- name: mag_rx
+  id: blocks_complex_to_mag
+  parameters:
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 310
+    - 540
+    rotation: 0
+    state: enabled
+- name: p_eps
+  id: blocks_add_const_vxx
+  parameters:
+    const: 1e-9
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1060
+    - 400
+    rotation: 0
+    state: enabled
+- name: nota_entrada
+  id: note
+  parameters:
+    note: '"FONTES (so uma ativa de cada vez): [1] PLUTO (por defeito) = pluto (freq 2.437e9, AGC slow_attack). [2] FICHEIRO = rx_src + gain_rx (input_file; freq 5.5e9 p/ canal 100). Trocar: selecionar o grupo atual (caixa) + D; selecionar o outro + E. Ambas ligam ao mesmo ponto: throttle."'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 2400
+    - 60
+    rotation: 0
+    state: enabled
+- name: nota_sc
+  id: note
+  parameters:
+    note: '"METRICA (Schmidl & Cox): d16+conj+mult = s[n]*s*[n-16] | fir_c = soma de N_win amostras -> a[n] | mag2+fir_p = soma de N_win+16 amostras -> p[n] | taps [1.0] (somas) -> c[n]=|a|/p ~ N_win/(N_win+16) no STS (0.75 com N_win=48); threshold acima disto nunca deteta | p_eps soma 1e-9 para nao dividir por zero."'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 2400
+    - 280
+    rotation: 0
+    state: enabled
+- name: nota_sync
+  id: note
+  parameters:
+    note: '"SINCRONISMO: sync_short abre quando c[n]>threshold durante min_plateau+1 amostras | sl_delay = ramo atrasado | sync_long correlaciona os 2 LTF (CFO fina + alinhamento + remove CP) | s2v agrupa 64 amostras | fft_rx | eq estima o canal nos LTF e corrige a fase nos 4 pilotos -> 48 subportadoras."'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 2400
+    - 500
+    rotation: 0
+    state: enabled
+- name: nota_out
+  id: note
+  parameters:
+    note: '"SAIDA: decode = de-interleaving + Viterbi + descrambler + FCS | decode -> pcap_stats: escreve cdig_80211a.pcap (radiotap, DLT 127) e abre a janela de estatisticas. | WIRESHARK: abrir cdig_80211a.pcap e fazer View -> Reload (Ctrl+R) para ver as tramas novas; wireshark_live.py so automatiza o reload."'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 2400
+    - 940
+    rotation: 0
+    state: enabled
+- name: nota_const
+  id: note
+  parameters:
+    note: '"CONSTELACAO: e trafego real - mistura BPSK/QPSK/QAM de varias tramas, logo e uma nuvem; numa simulacao BPSK daria 2 pontos e QPSK 4."'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 2400
+    - 1160
+    rotation: 0
+    state: enabled
+- name: entrada
+  id: snippet
+  parameters:
+    section: init_before_blocks
+    priority: '0'
+    code: "import os as _os, sys as _sys\n\n# O file source abre o caminho no construtor e o pcap e escrito num caminho relativo:\n# passar para a pasta do master.py faz os dois apontarem sempre ao mesmo sitio, seja\n# qual for a pasta de onde se arranca (GRC, run.ps1, python Master/master.py).\ntry:\n    _aqui = _os.path.dirname(_os.path.abspath(_sys.argv[0]))\n    if _os.path.isdir(_aqui) and _os.path.abspath(_os.getcwd()) != _aqui:\n        _os.chdir(_aqui)\nexcept Exception:\n    pass\n_ent = getattr(self, \"input_file\", \"\")\n_abs = _ent if _os.path.isabs(_ent) else _os.path.abspath(_ent)\nif _os.path.exists(_abs):\n    print(\"entrada (ficheiro):\", _abs, flush=True)\nelse:\n    print(\"entrada (ficheiro):\", _abs, \"(NAO EXISTE - este grupo nao arranca; corre Master/setup.sh)\", flush=True)\n"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 60
+    - 2500
+    rotation: 0
+    state: enabled
+- name: fecho_seguro
+  id: snippet
+  parameters:
+    section: main_after_init
+    priority: '0'
+    code: "import atexit, os, sys, threading\n\n# A janela fecha de imediato; o fluxo para num fio e o processo sai quando o\n# stop acabar. Nada aqui bloqueia a thread do Qt (era o que deixava a janela\n# sem responder e o Run do GRC preso a espera do watchdog).\n_stop_real, _wait_real = self.stop, self.wait\n_pedido = threading.Event()   # stop pedido (uma so vez)\n_parado = threading.Event()   # _stop_real + _wait_real terminaram\n\ndef _pedir_stop(*_a):\n    if _pedido.is_set():\n        return\n    _pedido.set()\n    try:\n        self.hide()\n    except Exception:\n        pass\n\n    def _trabalho():\n        try:\n            _stop_real()\n            _wait_real()\n        except Exception:\n            pass\n        for _s in (sys.stdout, sys.stderr):\n            try:\n                _s.flush()\n            except Exception:\n                pass\n        _parado.set()\n        # sai já, sem o teardown do Qt/Python (era aí que o fecho se prendia)\n        os._exit(0)\n\n    threading.Thread(target=_trabalho, name=\"fecho\", daemon=True).start()\n    # sai imediatamente: nao espera pelo stop() nem pelo teardown do Qt\n    for _s in (sys.stdout, sys.stderr):\n        try:\n            _s.flush()\n        except Exception:\n            pass\n    os._exit(0)\n    # rede: se um bloco se recusar a parar, o processo sai em 5 s\n    def _limite():\n        if not _parado.is_set():\n            os._exit(0)\n    _t = threading.Timer(5.0, _limite)\n    _t.daemon = True\n    _t.start()\n\ndef _esperar_stop(*_a):\n    # so a saida do processo espera pelo stop; a janela nao\n    _parado.wait(6.0)\n\nclass _FiltroFecho(Qt.QObject):\n    # o main() gerado pelo GRC acaba em qapp.exec_() sem stop/wait: fechar a\n    # janela tem de parar o fluxo, senao fica vivo com o socket e o pcap abertos\n    def eventFilter(self, obj, ev):\n        if ev.type() == Qt.QEvent.Close:\n            _pedir_stop()\n        return False\n\nself.stop = _pedir_stop\nself.wait = lambda *a: None\nself._filtro_fecho = _FiltroFecho()\nself.installEventFilter(self._filtro_fecho)\n_app = Qt.QApplication.instance()\nif _app is not None:\n    _app.aboutToQuit.connect(_pedir_stop)\natexit.register(_esperar_stop)\n_fonte = \"Pluto\" if hasattr(self, \"pluto\") else (\n    \"ficheiro\" if hasattr(self, \"rx_src\") else \"simulado (TX interno)\")\nprint(\"fonte:\", _fonte, flush=True)\nprint(\"pcap:\", os.path.abspath(\"cdig_80211a.pcap\"), flush=True)\n"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 60
+    - 2700
+    rotation: 0
+    state: enabled
+- name: nwin
+  id: variable_qtgui_range
+  parameters:
+    label: Janela N_win
+    rangeType: int
+    value: '48'
+    start: '16'
+    stop: '96'
+    step: '8'
+    widget: counter_slider
+    orient: QtCore.Qt.Horizontal
+    min_len: '150'
+    gui_hint: 0,0,1,2
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - -300
+    - 1050
+    rotation: 0
+    state: enabled
+- name: threshold
+  id: variable_qtgui_range
+  parameters:
+    label: Threshold
+    rangeType: float
+    value: '0.56'
+    start: '0.2'
+    stop: '0.9'
+    step: '0.01'
+    widget: counter_slider
+    orient: QtCore.Qt.Horizontal
+    min_len: '150'
+    gui_hint: 0,2,1,2
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - -300
+    - 1160
+    rotation: 0
+    state: enabled
+- name: c_escala
+  id: blocks_multiply_const_vxx
+  parameters:
+    const: 0.5/threshold
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1810
+    - 300
+    rotation: 0
+    state: enabled
+- name: input_file
+  id: variable
+  parameters:
+    value: '"recordings/clip_ch6_20msps.bin"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 60
+    - 2860
+    rotation: 0
+    state: enabled
+- name: rx_src
+  id: blocks_file_source
+  parameters:
+    begin_tag: pmt.PMT_NIL
+    file: input_file
+    length: '0'
+    offset: '0'
+    repeat: 'True'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 60
+    - 3000
+    rotation: 0
+    state: disabled
+- name: gain_rx
+  id: blocks_multiply_const_vxx
+  parameters:
+    const: gain * 100
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 310
+    - 3000
+    rotation: 0
+    state: disabled
+- name: pluto_gain
+  id: variable_qtgui_range
+  parameters:
+    label: Ganho Pluto (dB)
+    rangeType: float
+    value: '40'
+    start: '0'
+    stop: '70'
+    step: '1'
+    widget: counter_slider
+    orient: QtCore.Qt.Horizontal
+    min_len: '20'
+    gui_hint: 0,5,1,1
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 60
+    - 3260
+    rotation: 0
+    state: enabled
+- name: pluto
+  id: iio_pluto_source
+  parameters:
+    type: fc32
+    uri: pluto_uri
+    frequency: int(freq)
+    samplerate: int(samp_rate)
+    bandwidth: '20000000'
+    buffer_size: '0x8000'
+    quadrature: 'True'
+    rfdc: 'True'
+    bbdc: 'True'
+    gain1: '''slow_attack'''
+    manual_gain1: pluto_gain
+    filter_source: '''Auto'''
+    filter: ''''''
+    fpass: '0'
+    fstop: '0'
+    len_tag_key: packet_len
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 60
+    - 3400
+    rotation: 0
+    state: enabled
+- name: nota_fonte
+  id: note
+  parameters:
+    note: '"TROCAR FONTE: D no grupo ativo, E no grupo pretendido. Pluto = pluto. Ficheiro = rx_src + gain_rx. Se nao tens a Pluto ligada, desativa-a e ativa o ficheiro (o bloco liga ao dispositivo ao arrancar)."'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 2400
+    - 1380
+    rotation: 0
+    state: enabled
+- name: rotulo_deteccao
+  id: note
+  parameters:
+    note: '"=== FRAME DETECTION === (Schmidl & Cox: c[n] = |a[n]| / p[n])"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 310
+    - -80
+    rotation: 0
+    state: enabled
+- name: rotulo_decodificacao
+  id: note
+  parameters:
+    note: '"=== FRAME DECODING === (sync_short > sync_long > FFT > equalizer > decode MAC)"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 310
+    - 660
+    rotation: 0
+    state: enabled
+- name: rotulo_fontes
+  id: note
+  parameters:
+    note: '"=== FONTES === (so uma ativa; ligam ambas ao throttle)"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 60
+    - 1500
+    rotation: 0
+    state: enabled
+- name: eq_algo
+  id: variable_qtgui_chooser
+  parameters:
+    label: Equalizador
+    type: int
+    num_opts: '0'
+    options: '[0, 1, 2, 3]'
+    labels: '["LS", "LMS", "COMB", "STA"]'
+    value: '0'
+    option0: '0'
+    label0: '""'
+    option1: '1'
+    label1: '""'
+    option2: '2'
+    label2: '""'
+    option3: '3'
+    label3: '""'
+    option4: '4'
+    label4: '""'
+    widget: combo_box
+    orient: Qt.QHBoxLayout
+    gui_hint: 2,0,1,2
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - -300
+    - 1270
+    rotation: 0
+    state: enabled
+- name: spectrum
+  id: qtgui_freq_sink_x
+  parameters:
+    type: complex
+    name: '"Espetro RX"'
+    fftsize: '2048'
+    freqhalf: 'True'
+    wintype: window.WIN_BLACKMAN_hARRIS
+    fc: '0'
+    bw: samp_rate
+    grid: 'True'
+    autoscale: 'False'
+    average: '0.1'
+    ymin: '-120'
+    ymax: '10'
+    nconnections: '1'
+    update_time: '0.3'
+    showports: 'False'
+    legend: 'False'
+    axislabels: 'True'
+    gui_hint: 6,3,3,3
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    label: Relative Gain
+    label10: ''''''
+    label2: ''''''
+    label3: ''''''
+    label4: ''''''
+    label5: ''''''
+    label6: ''''''
+    label7: ''''''
+    label8: ''''''
+    label9: ''''''
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_tag: '""'
+    units: dB
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 60
+    - 540
+    rotation: 0
+    state: enabled
+- name: escala_rx
+  id: variable_qtgui_range
+  parameters:
+    label: Escala Y do grafico RX
+    rangeType: float
+    value: '2'
+    start: '0.05'
+    stop: '5'
+    step: '0.05'
+    widget: counter_slider
+    orient: QtCore.Qt.Horizontal
+    min_len: '200'
+    gui_hint: 3,0,1,3
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - -300
+    - 1380
+    rotation: 0
+    state: enabled
+- name: pluto_uri
+  id: variable
+  parameters:
+    comment: vazio = USB (iio.get_pluto_uri()); ip:192.168.2.1 = rede
+    value: ''''''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - -300
+    - 690
+    rotation: 0
+    state: enabled
+- name: nota_pluto
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"PLUTO: pluto_uri = ip:192.168.2.1 (Ethernet; PC em 192.168.2.x) ou vazio (USB). "
+
+      "Testar: iio_info -u ip:192.168.2.1  |  ganho slow_attack = AGC, 40 dB manual da 8x menos tramas."'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - -300
+    - 860
+    rotation: 0
+    state: enabled
+- name: pcap_stats
+  id: epy_block
+  parameters:
+    _source_code: "import os\nimport struct\nimport threading\nimport time\nfrom collections import deque\n\nimport pmt\nfrom gnuradio import gr\nfrom PyQt5 import Qt\n\nRADIOTAP = (\n    struct.pack(\"<BBHI\", 0, 0, 17, 0x86E)\n    + bytes([0x00, 0x0C])\n    + struct.pack(\"<HH\", 178, 0)\n    + bytes([10, 0, 1])\n)\n\nTIPOS = {\n    (0, 4): \"Probe Req\", (0, 5): \"Probe Resp\", (0, 8): \"Beacon\",\n    (0, 12): \"Action\", (1, 9): \"Block Ack\", (1, 11): \"RTS\",\n    (1, 12): \"CTS\", (1, 13): \"ACK\", (2, 0): \"Data\", (2, 4): \"Null\",\n    (2, 12): \"QoS Null\",\n}\nORDEM = [\"Beacon\", \"Probe Req\", \"Probe Resp\", \"Action\", \"RTS\", \"CTS\", \"ACK\",\n         \"Block Ack\", \"Data\", \"Null\", \"QoS Null\", \"Outro\"]\n\nFUNDO = \"#ffffff\"\nCARTAO = \"#b9c6d2\"\nTINTA = \"#16222e\"\nSUAVE = \"#5b6a78\"\nVERDE = \"#0b7a3e\"\nVERMELHO = \"#b3261e\"\nTRILHO = \"#e6edf3\"\nBARRA = \"#2f6f8f\"\nAZUL = \"#0b57a4\"\nAMBAR = \"#946200\"\nROXO = \"#5e2a86\"\n\n\ndef _pcap_path():\n    try:\n        base = os.path.dirname(os.path.abspath(__file__))\n    except NameError:\n        base = os.getcwd()\n    return os.path.join(base, \"cdig_80211a.pcap\")\n\n\ndef _ler(msg):\n    \"\"\"Devolve (metadados, PSDU) de uma mensagem do decode.\"\"\"\n    meta, val = msg, None\n    if pmt.is_pair(msg) or pmt.is_tuple(msg):\n        meta, val = pmt.car(msg), pmt.cdr(msg)\n    if val is not None and pmt.is_u8vector(val):\n        return meta, bytes(pmt.u8vector_elements(val))\n    if pmt.is_u8vector(msg):\n        return None, bytes(pmt.u8vector_elements(msg))\n    return None, b\"\"\n\n\ndef _num(meta, chave, omissao=0.0):\n    try:\n        v = pmt.dict_ref(meta, pmt.intern(chave), pmt.PMT_NIL)\n        if pmt.is_null(v):\n            return omissao\n        return float(pmt.to_double(v))\n    except Exception:\n        return omissao\n\n\nclass _Metrica(Qt.QWidget):\n    \"\"\"Numero grande escuro + seta de subida/descida + linha de 60 s.\"\"\"\n\n    def __init__(self, titulo, unidade, cor, casas=1):\n        super().__init__()\n        self.titulo = titulo\n        self.unidade = unidade\n        self.cor = Qt.QColor(cor)\n        self.casas = casas\n        self.hist = deque()\n        self.valor = None\n        self.delta = 0.0\n        self.setMinimumSize(340, 160)\n\n    def novo(self, valor, t):\n        if self.valor is not None:\n            self.delta = valor - self.valor\n        self.valor = valor\n        self.hist.append((t, valor))\n        while self.hist and self.hist[0][0] < t - 60.0:\n            self.hist.popleft()\n        self.update()\n\n    def paintEvent(self, _ev):\n        p = Qt.QPainter(self)\n        p.setRenderHint(Qt.QPainter.Antialiasing)\n        r = self.rect().adjusted(1, 1, -1, -1)\n        p.fillRect(r, Qt.QColor(FUNDO))\n        p.setPen(Qt.QPen(Qt.QColor(CARTAO), 1))\n        p.drawRoundedRect(r, 6, 6)\n        fonte = p.font()\n        fonte.setBold(True)\n        fonte.setPointSize(8)\n        fonte.setLetterSpacing(Qt.QFont.AbsoluteSpacing, 1.2)\n        p.setFont(fonte)\n        p.setPen(Qt.QColor(SUAVE))\n        p.drawText(12, 20, self.titulo.upper())\n        fonte.setLetterSpacing(Qt.QFont.PercentageSpacing, 100)\n        if self.valor is None:\n            fonte.setBold(False)\n            fonte.setPointSize(10)\n            p.setFont(fonte)\n            p.drawText(12, 50, \"a espera de tramas...\")\n            p.end()\n            return\n        fonte.setBold(True)\n        fonte.setPointSize(30)\n        p.setFont(fonte)\n        p.setPen(Qt.QColor(TINTA))\n        txt = (\"%%.%df\" % self.casas) % self.valor\n        p.drawText(10, 60, txt)\n        largura = p.fontMetrics().width(txt)\n        fonte.setBold(False)\n        fonte.setPointSize(11)\n        p.setFont(fonte)\n        p.setPen(Qt.QColor(SUAVE))\n        p.drawText(16 + largura, 60, self.unidade)\n        if abs(self.delta) > 1e-9:\n            sobe = self.delta > 0\n            p.setPen(Qt.QColor(VERDE) if sobe else Qt.QColor(VERMELHO))\n            fonte.setBold(True)\n            fonte.setPointSize(13)\n       \
+      \     p.setFont(fonte)\n            dtxt = (\"\\u25b2 +%.2f\" if sobe else \"\\u25bc %.2f\") % abs(self.delta)\n            p.drawText(Qt.QRect(0, 36, r.width() - 14, 30),\n                       Qt.Qt.AlignRight | Qt.Qt.AlignVCenter, dtxt)\n        if len(self.hist) > 1:\n            x0, x1 = self.hist[0][0], self.hist[-1][0]\n            vals = [v for _t, v in self.hist]\n            lo, hi = min(vals), max(vals)\n            if hi - lo < 1e-9:\n                lo, hi = lo - 1.0, hi + 1.0\n            topo, fundo, esq, dir_ = 86, r.height() - 26, 12, r.width() - 12\n            p.setPen(Qt.QPen(Qt.QColor(CARTAO), 1, Qt.Qt.DotLine))\n            p.drawLine(esq, fundo, dir_, fundo)\n            pts = []\n            for t, v in self.hist:\n                x = esq + (dir_ - esq) * ((t - x0) / max(1e-6, x1 - x0))\n                y = fundo - (fundo - topo) * ((v - lo) / (hi - lo))\n                pts.append(Qt.QPointF(x, y))\n            p.setPen(Qt.QPen(self.cor, 2.2))\n            p.drawPolyline(Qt.QPolygonF(pts))\n            fonte.setBold(False)\n            fonte.setPointSize(8)\n            p.setFont(fonte)\n            p.setPen(Qt.QColor(SUAVE))\n            vmin = (\"min %%.%df\" % self.casas) % lo\n            vmax = (\"max %%.%df\" % self.casas) % hi\n            p.drawText(esq, fundo + 14, vmin)\n            p.drawText(Qt.QRect(0, fundo + 4, r.width() - 12, 14),\n                       Qt.Qt.AlignRight, vmax)\n        p.end()\n\n\nclass _Barras(Qt.QWidget):\n    \"\"\"Barras horizontais por tipo de trama, com contagem e percentagem.\"\"\"\n\n    def __init__(self, ordem):\n        super().__init__()\n        self.ordem = ordem\n        self.contagens = {}\n        self.setMinimumHeight(360)\n\n    def novo(self, por_tipo):\n        self.contagens = {n: por_tipo.get(n, (0, 0))[0] for n in self.ordem}\n        self.update()\n\n    def paintEvent(self, _ev):\n        p = Qt.QPainter(self)\n        p.setRenderHint(Qt.QPainter.Antialiasing)\n        r = self.rect().adjusted(1, 1, -1, -1)\n        p.fillRect(r, Qt.QColor(FUNDO))\n        p.setPen(Qt.QPen(Qt.QColor(CARTAO), 1))\n        p.drawRoundedRect(r, 6, 6)\n        fonte = p.font()\n        fonte.setBold(True)\n        fonte.setPointSize(8)\n        fonte.setLetterSpacing(Qt.QFont.AbsoluteSpacing, 1.2)\n        p.setFont(fonte)\n        p.setPen(Qt.QColor(SUAVE))\n        p.drawText(12, 20, \"TRAMAS POR TIPO (TOTAL E PERCENTAGEM)\")\n        total = max(1, sum(self.contagens.values()))\n        maximo = max(1, max(self.contagens.values() or [1]))\n        usados = [n for n in self.ordem if self.contagens.get(n, 0) > 0]\n        if not usados:\n            fonte.setBold(False)\n            fonte.setPointSize(10)\n            p.setFont(fonte)\n            p.drawText(12, 50, \"ainda sem tramas\")\n            p.end()\n            return\n        base = 36\n        altura = (r.height() - base - 10) / len(usados)\n        rotulo = 132\n        xbarra = 12 + rotulo + 8\n        largura_max = max(40, r.width() - xbarra - 150)\n        for i, nome in enumerate(usados):\n            n = self.contagens.get(nome, 0)\n            y = int(base + i * altura)\n            fonte.setBold(True)\n            fonte.setPointSize(10)\n            p.setFont(fonte)\n            p.setPen(Qt.QColor(TINTA))\n            p.drawText(12, y + 14, nome)\n            largura = max(4, int(largura_max * (n / float(maximo))))\n            p.setPen(Qt.Qt.NoPen)\n            p.setBrush(Qt.QColor(TRILHO))\n            p.drawRect(Qt.QRect(xbarra, y + 4, largura_max, 12))\n            p.setBrush(Qt.QColor(BARRA))\n            p.drawRect(Qt.QRect(xbarra, y + 4, largura, 12))\n            p.setPen(Qt.QColor(TINTA))\n            p.drawText(Qt.QRect(xbarra + largura_max + 8, y, 140, 18),\n                       Qt.Qt.AlignLeft | Qt.Qt.AlignVCenter,\n                       \"%d  (%.1f%%)\" % (n, 100.0 * n / total))\n        p.end()\n\n\nclass _Janela(Qt.QWidget):\n    def __init__(self, blk):\n        super().__init__()\n        self.blk = blk\n        self.setWindowTitle(\"Estatisticas 802.11a/g/p - recetor\"\
+      )\n        self.resize(1000, 860)\n        self.m_taxa = _Metrica(\"Tramas por segundo\", \"t/s\", AZUL, 1)\n        self.m_snr = _Metrica(\"SNR\", \"dB\", VERDE, 1)\n        self.m_cfo = _Metrica(\"CFO\", \"kHz\", AMBAR, 1)\n        self.m_deb = _Metrica(\"Debito PSDU\", \"Mbit/s\", ROXO, 3)\n        grade = Qt.QGridLayout()\n        grade.setContentsMargins(8, 8, 8, 4)\n        grade.setSpacing(8)\n        grade.addWidget(self.m_taxa, 0, 0)\n        grade.addWidget(self.m_snr, 0, 1)\n        grade.addWidget(self.m_cfo, 1, 0)\n        grade.addWidget(self.m_deb, 1, 1)\n        self.resumo = Qt.QLabel(\"\")\n        self.resumo.setStyleSheet(\"color:%s; font-size:10px;\" % TINTA)\n        self.barras = _Barras(ORDEM)\n        self.baixo = Qt.QLabel(\"\")\n        self.baixo.setWordWrap(True)\n        self.baixo.setStyleSheet(\"color:%s; font-size:10px;\" % SUAVE)\n        self.baixo.setTextInteractionFlags(Qt.Qt.TextSelectableByMouse)\n        lay = Qt.QVBoxLayout(self)\n        lay.setContentsMargins(8, 8, 8, 8)\n        lay.addLayout(grade)\n        lay.addWidget(self.resumo)\n        lay.addWidget(self.barras, 1)\n        lay.addWidget(self.baixo)\n\n    def actualiza(self):\n        r = self.blk.resumo()\n        t = time.time()\n        self.m_taxa.novo(r[\"taxa\"], t)\n        self.m_snr.novo(r[\"snr\"], t)\n        self.m_cfo.novo(r[\"cfo\"] / 1000.0, t)\n        self.m_deb.novo(r[\"debito\"], t)\n        self.barras.novo(r[\"por_tipo\"])\n        self.resumo.setText(\n            \"SNR min-max: %.1f - %.1f dB   |   CFO: %.1f kHz   |   SNR agora: %.1f dB\"\n            % (r[\"snr_min\"], r[\"snr_max\"], r[\"cfo\"] / 1000.0, r[\"snr\"]))\n        self.baixo.setText(\n            \"ultima: %s   %s -> %s   (%d B)   |   %d tramas, %d B\\n%s\"\n            % (r[\"ultimo_tipo\"], r[\"ultimo_ta\"], r[\"ultimo_ra\"],\n               r[\"ultimo_len\"], r[\"tramas\"], r[\"bytes\"], r[\"ficheiro\"]))\n\n\nclass blk(gr.sync_block):\n    def __init__(self):\n        gr.sync_block.__init__(self, name=\"pcap + estatisticas\",\n                               in_sig=None, out_sig=None)\n        self.message_port_register_in(pmt.intern(\"in\"))\n        self.set_msg_handler(pmt.intern(\"in\"), self.handle)\n        self._lock = threading.Lock()\n        self._tramas = 0\n        self._bytes = 0\n        self._snr = deque(maxlen=64)\n        self._cfo = deque(maxlen=64)\n        self._por_tipo = {}\n        self._hist = deque()\n        self._ultimo = (\"-\", \"\", \"\", 0)\n        self._t_inicio = time.time()\n        self.ficheiro = _pcap_path()\n        self._f = open(self.ficheiro, \"wb\", buffering=0)\n        self._f.write(struct.pack(\"<IHHiIII\", 0xA1B2C3D4, 2, 4, 0, 0, 65535, 127))\n        print(\"pcap:\", self.ficheiro, flush=True)\n        self._janela = None\n        try:\n            app = Qt.QApplication.instance()\n            if app is not None and not os.environ.get(\"ESTAT_SEM_JANELA\"):\n                self._janela = _Janela(self)\n                self._janela.show()\n                self._relogio = Qt.QTimer()\n                self._relogio.timeout.connect(self._janela.actualiza)\n                self._relogio.start(500)\n        except Exception:\n            self._janela = None\n\n    def handle(self, msg):\n        meta, dados = _ler(msg)\n        if not dados:\n            return\n        tipo = ((dados[0] >> 2) & 0x3, (dados[0] >> 4) & 0xF)\n        nome = TIPOS.get(tipo, \"Outro\")\n        snr = _num(meta, \"snr\") if meta is not None else 0.0\n        cfo = _num(meta, \"frequency offset\") if meta is not None else 0.0\n        ta = \":\".join(\"%02x\" % b for b in dados[10:16]) if len(dados) >= 16 else \"\"\n        ra = \":\".join(\"%02x\" % b for b in dados[4:10]) if len(dados) >= 10 else \"\"\n        t = time.time()\n        enc = _num(meta, \"encoding\", -1.0) if meta is not None else -1.0\n        print(\"W8FRAME %s %d %.2f %.1f %d %s %s\" % (nome, len(dados), snr, cfo, int(enc), ta or \"-\", ra or \"-\"), flush=True)\n        rec = RADIOTAP + dados\n        self._f.write(struct.pack(\"<IIII\"\
+      , int(t), int((t % 1) * 1e6),\n                                  len(rec), len(rec)) + rec)\n        with self._lock:\n            self._tramas += 1\n            self._bytes += len(dados)\n            self._snr.append(snr)\n            self._cfo.append(cfo)\n            cont, _ult = self._por_tipo.get(nome, (0, 0))\n            self._por_tipo[nome] = (cont + 1, len(dados))\n            self._ultimo = (nome, ta, ra, len(dados))\n            self._hist.append((t, self._tramas))\n            while len(self._hist) > 1 and self._hist[0][0] < t - 2.0:\n                self._hist.popleft()\n\n    def resumo(self):\n        with self._lock:\n            n = self._tramas\n            agora = time.time()\n            t0, n0 = self._hist[0] if self._hist else (agora, n)\n            taxa = (n - n0) / max(1e-6, agora - t0)\n            snr = list(self._snr)\n            cfo = list(self._cfo)\n            return {\n                \"tramas\": n,\n                \"bytes\": self._bytes,\n                \"taxa\": taxa,\n                \"debito\": self._bytes * 8.0 / 1e6 / max(1e-6, agora - self._t_inicio),\n                \"snr\": snr[-1] if snr else 0.0,\n                \"snr_min\": min(snr) if snr else 0.0,\n                \"snr_max\": max(snr) if snr else 0.0,\n                \"cfo\": cfo[-1] if cfo else 0.0,\n                \"por_tipo\": dict(self._por_tipo),\n                \"ultimo_tipo\": self._ultimo[0],\n                \"ultimo_ta\": self._ultimo[1],\n                \"ultimo_ra\": self._ultimo[2],\n                \"ultimo_len\": self._ultimo[3],\n                \"ficheiro\": self.ficheiro,\n            }\n\n    def stop(self):\n        try:\n            self._f.close()\n        except Exception:\n            pass\n        return True\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1400
+    - 640
+    rotation: 0
+    state: enabled
+connections:
+- - c_escala
+  - '0'
+  - sync_short
+  - '2'
+- - conj
+  - '0'
+  - mult
+  - '1'
+- - d16
+  - '0'
+  - conj
+  - '0'
+- - decode
+  - out
+  - pcap_stats
+  - in
+- - div
+  - '0'
+  - c_escala
+  - '0'
+- - div
+  - '0'
+  - sink_c
+  - '0'
+- - eq
+  - '0'
+  - decode
+  - '0'
+- - eq
+  - symbols
+  - const_post
+  - in
+- - fft_rx
+  - '0'
+  - eq
+  - '0'
+- - fir_c
+  - '0'
+  - mag_c
+  - '0'
+- - fir_c
+  - '0'
+  - sync_short
+  - '1'
+- - fir_p
+  - '0'
+  - p_eps
+  - '0'
+- - gain_rx
+  - '0'
+  - throttle
+  - '0'
+- - mag2
+  - '0'
+  - fir_p
+  - '0'
+- - mag_c
+  - '0'
+  - div
+  - '0'
+- - mag_rx
+  - '0'
+  - sink_rx
+  - '0'
+- - mult
+  - '0'
+  - fir_c
+  - '0'
+- - p_eps
+  - '0'
+  - div
+  - '1'
+- - pluto
+  - '0'
+  - throttle
+  - '0'
+- - rx_src
+  - '0'
+  - gain_rx
+  - '0'
+- - s2v
+  - '0'
+  - fft_rx
+  - '0'
+- - sl_delay
+  - '0'
+  - sync_long
+  - '1'
+- - sync_long
+  - '0'
+  - s2v
+  - '0'
+- - sync_short
+  - '0'
+  - sl_delay
+  - '0'
+- - sync_short
+  - '0'
+  - sync_long
+  - '0'
+- - throttle
+  - '0'
+  - d16
+  - '0'
+- - throttle
+  - '0'
+  - mag2
+  - '0'
+- - throttle
+  - '0'
+  - mag_rx
+  - '0'
+- - throttle
+  - '0'
+  - mult
+  - '0'
+- - throttle
+  - '0'
+  - spectrum
+  - '0'
+- - throttle
+  - '0'
+  - sync_short
+  - '0'
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0
