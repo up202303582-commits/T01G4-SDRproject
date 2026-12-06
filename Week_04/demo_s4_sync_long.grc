@@ -1,0 +1,2341 @@
+options:
+  parameters:
+    author: ''
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: 'Master + sondas da semana 4: metrica LTF normalizada c_long[n], tags
+      wifi_start apos sync_short / sync_long / stream_to_vector, delay_offset ao vivo.'
+    copyright: ''
+    description: ''
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: demo_s4_sync_long
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: Semana 4 - OFDM Sync Long + Stream to Vector (alinhamento de simbolo)
+    window_size: (1000,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 8]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: algo
+  id: variable_qtgui_chooser
+  parameters:
+    comment: ''
+    gui_hint: 1,0,1,1
+    label: Equalizador
+    label0: '""'
+    label1: '""'
+    label2: '""'
+    label3: '""'
+    label4: '""'
+    labels: '["LS", "LMS", "COMB", "STA"]'
+    num_opts: '0'
+    option0: '0'
+    option1: '1'
+    option2: '2'
+    option3: '3'
+    option4: '4'
+    options: '[0, 1, 2, 3]'
+    orient: Qt.QHBoxLayout
+    type: int
+    value: '0'
+    widget: combo_box
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 2295]
+    rotation: 0
+    state: enabled
+- name: bw
+  id: variable
+  parameters:
+    comment: ''
+    value: 20e6
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1020, 1530]
+    rotation: 0
+    state: enabled
+- name: cfo_hz
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: 1,1,1,1
+    label: CFO (Hz)
+    min_len: '20'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '-300000'
+    step: '5000'
+    stop: '300000'
+    value: '0'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [700, 2295]
+    rotation: 0
+    state: enabled
+- name: delay
+  id: variable
+  parameters:
+    comment: ''
+    value: '320'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1020, 2295]
+    rotation: 0
+    state: enabled
+- name: delay_offset
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: 1,4,1,1
+    label: Delay - sync_length
+    min_len: '20'
+    orient: QtCore.Qt.Horizontal
+    rangeType: int
+    start: '-32'
+    step: '1'
+    stop: '32'
+    value: '0'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3400, 1800]
+    rotation: 0
+    state: enabled
+- name: encoding
+  id: variable_qtgui_chooser
+  parameters:
+    comment: ''
+    gui_hint: 0,0,1,1
+    label: MCS
+    label0: '""'
+    label1: '""'
+    label2: '""'
+    label3: '""'
+    label4: '""'
+    labels: '["BPSK 1/2", "BPSK 3/4", "QPSK 1/2", "QPSK 3/4", "16QAM 1/2", "16QAM
+      3/4", "64QAM 2/3", "64QAM 3/4"]'
+    num_opts: '0'
+    option0: '0'
+    option1: '1'
+    option2: '2'
+    option3: '3'
+    option4: '4'
+    options: '[0, 1, 2, 3, 4, 5, 6, 7]'
+    orient: Qt.QHBoxLayout
+    type: int
+    value: '0'
+    widget: combo_box
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1340, 2040]
+    rotation: 0
+    state: enabled
+- name: freq
+  id: variable
+  parameters:
+    comment: ''
+    value: 2.437e9
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [700, 1530]
+    rotation: 0
+    state: enabled
+- name: gain
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: 0,2,1,1
+    label: Ganho RX
+    min_len: '20'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0.002'
+    step: '0.002'
+    stop: '1.0'
+    value: '1.0'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 1785]
+    rotation: 0
+    state: enabled
+- name: interval
+  id: variable
+  parameters:
+    comment: ''
+    value: '100'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [700, 2040]
+    rotation: 0
+    state: enabled
+- name: ltf_freq
+  id: variable
+  parameters:
+    comment: ''
+    value: '[0]*6 + [1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, -1, 1, 1,
+      -1, 1, -1, 1, 1, 1, 1, 0, 1, -1, -1, 1, 1, -1, 1, -1, 1, -1, -1, -1, -1, -1,
+      1, 1, -1, -1, 1, -1, 1, -1, 1, 1, 1, 1] + [0]*5'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3400, 1530]
+    rotation: 0
+    state: enabled
+- name: ltf_taps
+  id: variable
+  parameters:
+    comment: ''
+    value: (np.conj(np.fft.ifft(np.fft.ifftshift(ltf_freq))[::-1]) / np.linalg.norm(np.fft.ifft(np.fft.ifftshift(ltf_freq)))).tolist()
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3400, 1660]
+    rotation: 0
+    state: enabled
+- name: min_plateau
+  id: variable
+  parameters:
+    comment: ''
+    value: '2'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1020, 1785]
+    rotation: 0
+    state: enabled
+- name: noise
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: 0,1,1,1
+    label: Ruido (V)
+    min_len: '20'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0.0'
+    step: '0.01'
+    stop: '0.6'
+    value: '0.05'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [700, 1785]
+    rotation: 0
+    state: enabled
+- name: nwin
+  id: variable
+  parameters:
+    comment: ''
+    value: '48'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1340, 1530]
+    rotation: 0
+    state: enabled
+- name: pad_tail
+  id: variable
+  parameters:
+    comment: ''
+    value: '4000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1020, 2040]
+    rotation: 0
+    state: enabled
+- name: payload_len
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: 1,3,1,1
+    label: Payload (B)
+    min_len: '20'
+    orient: QtCore.Qt.Horizontal
+    rangeType: int
+    start: '10'
+    step: '10'
+    stop: '100'
+    value: '10'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [760, 2040]
+    rotation: 0
+    state: enabled
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '20000000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 1530]
+    rotation: 0
+    state: enabled
+- name: sync_length
+  id: variable
+  parameters:
+    comment: ''
+    value: '320'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1340, 2295]
+    rotation: 0
+    state: enabled
+- name: threshold
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: 1,2,1,1
+    label: Threshold
+    min_len: '20'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0.2'
+    step: '0.01'
+    stop: '0.95'
+    value: '0.56'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1340, 1785]
+    rotation: 0
+    state: enabled
+- name: alloc
+  id: digital_ofdm_carrier_allocator_cvc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    fft_len: '64'
+    len_tag_key: '"packet_len"'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    occupied_carriers: (list(range(-26, -21)) + list(range(-20, -7)) + list(range(-6,
+      0)) + list(range(1, 7)) + list(range(8, 21)) + list(range(22, 27)),)
+    output_is_shifted: 'True'
+    pilot_carriers: ((-21, -7, 7, 21),)
+    pilot_symbols: "((1, 1, 1, -1),\n (1, 1, 1, -1),\n (1, 1, 1, -1),\n (1, 1, 1,\
+      \ -1),\n (-1, -1, -1, 1),\n (-1, -1, -1, 1),\n (-1, -1, -1, 1),\n (1, 1, 1,\
+      \ -1),\n (-1, -1, -1, 1),\n (-1, -1, -1, 1),\n (-1, -1, -1, 1),\n (-1, -1, -1,\
+      \ 1),\n (1, 1, 1, -1),\n (1, 1, 1, -1),\n (-1, -1, -1, 1),\n (1, 1, 1, -1),\n\
+      \ (-1, -1, -1, 1),\n (-1, -1, -1, 1),\n (1, 1, 1, -1),\n (1, 1, 1, -1),\n (-1,\
+      \ -1, -1, 1),\n (1, 1, 1, -1),\n (1, 1, 1, -1),\n (-1, -1, -1, 1),\n (1, 1,\
+      \ 1, -1),\n (1, 1, 1, -1),\n (1, 1, 1, -1),\n (1, 1, 1, -1),\n (1, 1, 1, -1),\n\
+      \ (1, 1, 1, -1),\n (-1, -1, -1, 1),\n (1, 1, 1, -1),\n (1, 1, 1, -1),\n (1,\
+      \ 1, 1, -1),\n (-1, -1, -1, 1),\n (1, 1, 1, -1),\n (1, 1, 1, -1),\n (-1, -1,\
+      \ -1, 1),\n (-1, -1, -1, 1),\n (1, 1, 1, -1),\n (1, 1, 1, -1),\n (1, 1, 1, -1),\n\
+      \ (-1, -1, -1, 1),\n (1, 1, 1, -1),\n (-1, -1, -1, 1),\n (-1, -1, -1, 1),\n\
+      \ (-1, -1, -1, 1),\n (1, 1, 1, -1),\n (-1, -1, -1, 1),\n (1, 1, 1, -1),\n (-1,\
+      \ -1, -1, 1),\n (-1, -1, -1, 1),\n (1, 1, 1, -1),\n (-1, -1, -1, 1),\n (-1,\
+      \ -1, -1, 1),\n (1, 1, 1, -1),\n (1, 1, 1, -1),\n (1, 1, 1, -1),\n (1, 1, 1,\
+      \ -1),\n (1, 1, 1, -1),\n (-1, -1, -1, 1),\n (-1, -1, -1, 1),\n (1, 1, 1, -1),\n\
+      \ (1, 1, 1, -1),\n (-1, -1, -1, 1),\n (-1, -1, -1, 1),\n (1, 1, 1, -1),\n (-1,\
+      \ -1, -1, 1),\n (1, 1, 1, -1),\n (-1, -1, -1, 1),\n (1, 1, 1, -1),\n (1, 1,\
+      \ 1, -1),\n (-1, -1, -1, 1),\n (-1, -1, -1, 1),\n (-1, -1, -1, 1),\n (1, 1,\
+      \ 1, -1),\n (1, 1, 1, -1),\n (-1, -1, -1, 1),\n (-1, -1, -1, 1),\n (-1, -1,\
+      \ -1, 1),\n (-1, -1, -1, 1),\n (1, 1, 1, -1),\n (-1, -1, -1, 1),\n (-1, -1,\
+      \ -1, 1),\n (1, 1, 1, -1),\n (-1, -1, -1, 1),\n (1, 1, 1, -1),\n (1, 1, 1, -1),\n\
+      \ (1, 1, 1, -1),\n (1, 1, 1, -1),\n (-1, -1, -1, 1),\n (1, 1, 1, -1),\n (-1,\
+      \ -1, -1, 1),\n (1, 1, 1, -1),\n (-1, -1, -1, 1),\n (1, 1, 1, -1),\n (-1, -1,\
+      \ -1, 1),\n (-1, -1, -1, 1),\n (-1, -1, -1, 1),\n (-1, -1, -1, 1),\n (-1, -1,\
+      \ -1, 1),\n (1, 1, 1, -1),\n (-1, -1, -1, 1),\n (1, 1, 1, -1),\n (1, 1, 1, -1),\n\
+      \ (-1, -1, -1, 1),\n (1, 1, 1, -1),\n (-1, -1, -1, 1),\n (1, 1, 1, -1),\n (1,\
+      \ 1, 1, -1),\n (1, 1, 1, -1),\n (-1, -1, -1, 1),\n (-1, -1, -1, 1),\n (1, 1,\
+      \ 1, -1),\n (-1, -1, -1, 1),\n (-1, -1, -1, 1),\n (-1, -1, -1, 1),\n (1, 1,\
+      \ 1, -1),\n (1, 1, 1, -1),\n (1, 1, 1, -1),\n (-1, -1, -1, 1),\n (-1, -1, -1,\
+      \ 1),\n (-1, -1, -1, 1),\n (-1, -1, -1, 1),\n (-1, -1, -1, 1),\n (-1, -1, -1,\
+      \ 1),\n (-1, -1, -1, 1))"
+    sync_words: "((0.0,\n  0.0,\n  0.0,\n  0.0,\n  0.0,\n  0.0,\n  0.0,\n  0.0,\n\
+      \  (1.4719601443879746+1.4719601443879746j),\n  0.0,\n  0.0,\n  0.0,\n  (-1.4719601443879746-1.4719601443879746j),\n\
+      \  0.0,\n  0.0,\n  0.0,\n  (1.4719601443879746+1.4719601443879746j),\n  0.0,\n\
+      \  0.0,\n  0.0,\n  (-1.4719601443879746-1.4719601443879746j),\n  0.0,\n  0.0,\n\
+      \  0.0,\n  (-1.4719601443879746-1.4719601443879746j),\n  0.0,\n  0.0,\n  0.0,\n\
+      \  (1.4719601443879746+1.4719601443879746j),\n  0.0,\n  0.0,\n  0.0,\n  0.0,\n\
+      \  0.0,\n  0.0,\n  0.0,\n  (-1.4719601443879746-1.4719601443879746j),\n  0.0,\n\
+      \  0.0,\n  0.0,\n  (-1.4719601443879746-1.4719601443879746j),\n  0.0,\n  0.0,\n\
+      \  0.0,\n  (1.4719601443879746+1.4719601443879746j),\n  0.0,\n  0.0,\n  0.0,\n\
+      \  (1.4719601443879746+1.4719601443879746j),\n  0.0,\n  0.0,\n  0.0,\n  (1.4719601443879746+1.4719601443879746j),\n\
+      \  0.0,\n  0.0,\n  0.0,\n  (1.4719601443879746+1.4719601443879746j),\n  0.0,\n\
+      \  0.0,\n  0.0,\n  0.0,\n  0.0,\n  0.0,\n  0.0),\n (0.0,\n  0.0,\n  0.0,\n \
+      \ 0.0,\n  0.0,\n  0.0,\n  0.0,\n  0.0,\n  (1.4719601443879746+1.4719601443879746j),\n\
+      \  0.0,\n  0.0,\n  0.0,\n  (-1.4719601443879746-1.4719601443879746j),\n  0.0,\n\
+      \  0.0,\n  0.0,\n  (1.4719601443879746+1.4719601443879746j),\n  0.0,\n  0.0,\n\
+      \  0.0,\n  (-1.4719601443879746-1.4719601443879746j),\n  0.0,\n  0.0,\n  0.0,\n\
+      \  (-1.4719601443879746-1.4719601443879746j),\n  0.0,\n  0.0,\n  0.0,\n  (1.4719601443879746+1.4719601443879746j),\n\
+      \  0.0,\n  0.0,\n  0.0,\n  0.0,\n  0.0,\n  0.0,\n  0.0,\n  (-1.4719601443879746-1.4719601443879746j),\n\
+      \  0.0,\n  0.0,\n  0.0,\n  (-1.4719601443879746-1.4719601443879746j),\n  0.0,\n\
+      \  0.0,\n  0.0,\n  (1.4719601443879746+1.4719601443879746j),\n  0.0,\n  0.0,\n\
+      \  0.0,\n  (1.4719601443879746+1.4719601443879746j),\n  0.0,\n  0.0,\n  0.0,\n\
+      \  (1.4719601443879746+1.4719601443879746j),\n  0.0,\n  0.0,\n  0.0,\n  (1.4719601443879746+1.4719601443879746j),\n\
+      \  0.0,\n  0.0,\n  0.0,\n  0.0,\n  0.0,\n  0.0,\n  0.0),\n (0,\n  0j,\n  0,\n\
+      \  0j,\n  0,\n  0j,\n  -1,\n  1j,\n  -1,\n  1j,\n  -1,\n  1j,\n  -1,\n  (-0-1j),\n\
+      \  1,\n  1j,\n  1,\n  (-0-1j),\n  -1,\n  1j,\n  1,\n  1j,\n  1,\n  1j,\n  1,\n\
+      \  1j,\n  -1,\n  -1j,\n  1,\n  (-0-1j),\n  -1,\n  1j,\n  0,\n  (-0-1j),\n  1,\n\
+      \  -1j,\n  1,\n  (-0-1j),\n  1,\n  1j,\n  -1,\n  (-0-1j),\n  1,\n  -1j,\n  -1,\n\
+      \  1j,\n  1,\n  1j,\n  1,\n  1j,\n  1,\n  1j,\n  -1,\n  (-0-1j),\n  1,\n  1j,\n\
+      \  1,\n  (-0-1j),\n  -1,\n  0j,\n  0,\n  0j,\n  0,\n  0j),\n (0,\n  0,\n  0,\n\
+      \  0,\n  0,\n  0,\n  1,\n  1,\n  -1,\n  -1,\n  1,\n  1,\n  -1,\n  1,\n  -1,\n\
+      \  1,\n  1,\n  1,\n  1,\n  1,\n  1,\n  -1,\n  -1,\n  1,\n  1,\n  -1,\n  1,\n\
+      \  -1,\n  1,\n  1,\n  1,\n  1,\n  0,\n  1,\n  -1,\n  -1,\n  1,\n  1,\n  -1,\n\
+      \  1,\n  -1,\n  1,\n  -1,\n  -1,\n  -1,\n  -1,\n  -1,\n  1,\n  1,\n  -1,\n \
+      \ -1,\n  1,\n  -1,\n  1,\n  -1,\n  1,\n  1,\n  1,\n  1,\n  0,\n  0,\n  0,\n\
+      \  0,\n  0))"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3040, 40]
+    rotation: 0
+    state: enabled
+- name: alloc_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Pilotos + preambulo (STS/LTF) + 52 subportadores ocupados"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1180, 3635]
+    rotation: 0
+    state: enabled
+- name: c2s_hdr
+  id: digital_chunks_to_symbols_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    dimension: '1'
+    in_type: byte
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_ports: '1'
+    out_type: complex
+    symbol_table: '[-1, 1]'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1900, 40]
+    rotation: 0
+    state: enabled
+- name: c2s_hdr_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Mapeamento BPSK do SIGNAL"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 3430]
+    rotation: 0
+    state: enabled
+- name: c2s_payload
+  id: ieee802_11_chunks_to_symbols_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2280, 40]
+    rotation: 0
+    state: enabled
+- name: c2s_payload_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Mapeia a MPDU nos 48 subportadores de dados"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [780, 3430]
+    rotation: 0
+    state: enabled
+- name: cfo_hz_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Desvio de frequencia entre TX e RX (osciladores reais: +-20 ppm)"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [780, 3020]
+    rotation: 0
+    state: enabled
+- name: channel
+  id: channels_channel_model
+  parameters:
+    affinity: ''
+    alias: ''
+    block_tags: 'False'
+    comment: ''
+    epsilon: '1.0'
+    freq_offset: 6.283185307179586 * cfo_hz / samp_rate
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    noise_voltage: noise
+    seed: '0'
+    taps: '[1.0]'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1520, 275]
+    rotation: 0
+    state: enabled
+- name: channel_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Canal AWGN (rad/amostra); no master ha CFO injetado"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1180, 3840]
+    rotation: 0
+    state: enabled
+- name: conj
+  id: blocks_conjugate_cc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [760, 275]
+    rotation: 0
+    state: enabled
+- name: conj_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"s*[n-16]"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [780, 4045]
+    rotation: 0
+    state: enabled
+- name: const_nota
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"BPSK = 2 simbolos no eixo I: a constelacao e uma linha (correto). QPSK/QAM
+      -> 4/16/64 pontos. Autoscale: o ruido mostra-se como espessura"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2280, 5480]
+    rotation: 0
+    state: enabled
+- name: const_post
+  id: qtgui_const_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    axislabels: 'True'
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    grid: 'False'
+    gui_hint: 4,1,3,4
+    label1: '""'
+    label10: '""'
+    label2: '""'
+    label3: '""'
+    label4: '""'
+    label5: '""'
+    label6: '""'
+    label7: '""'
+    label8: '""'
+    label9: '""'
+    legend: 'False'
+    marker1: '0'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: '"Constelacao pos-equalizer (48 dados)"'
+    nconnections: '1'
+    size: '256'
+    style1: '0'
+    style10: '3'
+    style2: '3'
+    style3: '3'
+    style4: '3'
+    style5: '3'
+    style6: '3'
+    style7: '3'
+    style8: '3'
+    style9: '3'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: msg_complex
+    update_time: '0.10'
+    width1: '2'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    xmax: '2'
+    xmin: '-2'
+    ymax: '2'
+    ymin: '-2'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1900, 980]
+    rotation: 0
+    state: enabled
+- name: cp
+  id: digital_ofdm_cyclic_prefixer
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    cp_len: '16'
+    input_size: '64'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    rolloff: '2'
+    tagname: '"packet_len"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2660, 275]
+    rotation: 0
+    state: enabled
+- name: cp_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"CP de 16 amostras: simbolo de 80 amostras (4 us)"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 3635]
+    rotation: 0
+    state: enabled
+- name: d16
+  id: blocks_delay
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    delay: '16'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_ports: '1'
+    showports: 'False'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1140, 275]
+    rotation: 0
+    state: enabled
+- name: d16_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"s[n-16]: lag do STS (16 amostras = 0.8 us)"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1180, 4045]
+    rotation: 0
+    state: enabled
+- name: decode
+  id: ieee802_11_decode_mac
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'False'
+    log: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2660, 980]
+    rotation: 0
+    state: enabled
+- name: decode_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"SIGNAL -> soft-bits -> de-interleaving -> Viterbi -> descrambler"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1180, 5275]
+    rotation: 0
+    state: enabled
+- name: delay_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"delay = sync_length + delay_offset (delay_offset = 0 para funcionar)"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 3020]
+    rotation: 0
+    state: enabled
+- name: delay_offset_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Exp. 3: desalinha de proposito o ramo atrasado (0 = correto). Muda ao
+      vivo."'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3400, 1880]
+    rotation: 0
+    state: enabled
+- name: div
+  id: blocks_divide_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '2'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1900, 510]
+    rotation: 0
+    state: enabled
+- name: div_long
+  id: blocks_divide_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '2'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3950, 330]
+    rotation: 0
+    state: enabled
+- name: div_long_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"c_long[n] = |sum s*conj(LT)| / sqrt(sum |s|^2), entre 0 e 1: picos ~1
+      no T1 e T2"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3400, 2020]
+    rotation: 0
+    state: enabled
+- name: div_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"eq. (3): c[n] = |a[n]|/p[n]"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [780, 4455]
+    rotation: 0
+    state: enabled
+- name: eq
+  id: ieee802_11_frame_equalizer
+  parameters:
+    affinity: ''
+    algo: ieee802_11.Equalizer(algo)
+    alias: ''
+    bw: bw
+    comment: ''
+    debug: 'False'
+    freq: freq
+    log: 'False'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1520, 980]
+    rotation: 0
+    state: enabled
+- name: eq_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Canal (LTF) + fase (4 pilotos) + remove DC/guarda/pilotos -> 48"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1180, 5070]
+    rotation: 0
+    state: enabled
+- name: fft_rx
+  id: fft_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    fft_size: '64'
+    forward: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nthreads: '1'
+    shift: 'True'
+    type: complex
+    window: window.rectangular(64)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 980]
+    rotation: 0
+    state: enabled
+- name: fft_rx_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"FFT 64 pontos: tempo -> frequencia (DC no centro)"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 5070]
+    rotation: 0
+    state: enabled
+- name: gain_block
+  id: blocks_multiply_const_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    const: gain
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1900, 275]
+    rotation: 0
+    state: enabled
+- name: gain_block_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Ganho de recepcao aplicado ANTES do ruido"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [780, 3840]
+    rotation: 0
+    state: enabled
+- name: gain_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Aplicado ANTES do ruido: emula o LNA (ganho baixo = SNR baixa)"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1180, 2815]
+    rotation: 0
+    state: enabled
+- name: hdr_gen
+  id: digital_packet_headergenerator_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    header_formatter: ieee802_11.signal_field().formatter()
+    len_tag_key: '"packet_len"'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1520, 40]
+    rotation: 0
+    state: enabled
+- name: hdr_gen_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Campo SIGNAL (24 bits, BPSK 1/2): RATE+LENGTH+paridade+tail"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 3225]
+    rotation: 0
+    state: enabled
+- name: ifft
+  id: fft_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    fft_size: '64'
+    forward: 'False'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nthreads: '1'
+    shift: 'True'
+    type: complex
+    window: tuple([1/52**.5] * 64)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3040, 275]
+    rotation: 0
+    state: enabled
+- name: ifft_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"IFFT 64 pontos"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [780, 3635]
+    rotation: 0
+    state: enabled
+- name: imports_np
+  id: import
+  parameters:
+    alias: ''
+    comment: ''
+    imports: import numpy as np
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 120]
+    rotation: 0
+    state: enabled
+- name: ltf_freq_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"LTF no dominio da frequencia (k = -32..31, DC no indice 32)"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3400, 1600]
+    rotation: 0
+    state: enabled
+- name: ltf_taps_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Taps do filtro adaptado = conj(LT invertido no tempo), norma 1 (como LONG
+      no sync_long.cc)"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3400, 1730]
+    rotation: 0
+    state: enabled
+- name: ma_c
+  id: blocks_moving_average_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    length: int(nwin)
+    max_iter: '4000'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    scale: '1'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 510]
+    rotation: 0
+    state: enabled
+- name: ma_c_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"eq. (1): a[n], media movel de N_win coeficientes"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 4250]
+    rotation: 0
+    state: enabled
+- name: ma_p
+  id: blocks_moving_average_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    length: int(nwin) + 16
+    max_iter: '4000'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    scale: '1'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1520, 510]
+    rotation: 0
+    state: enabled
+- name: ma_p64
+  id: blocks_moving_average_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    length: '64'
+    max_iter: '4000'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    scale: '1'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3400, 400]
+    rotation: 0
+    state: enabled
+- name: ma_p_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"eq. (2): potencia media em N_win+16 amostras"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1180, 4455]
+    rotation: 0
+    state: enabled
+- name: mac_tx
+  id: ieee802_11_mac
+  parameters:
+    affinity: ''
+    alias: ''
+    bss_mac: '[0xff, 0xff, 0xff, 0xff, 0xff, 0xff]'
+    comment: ''
+    dst_mac: '[0x42, 0x42, 0x42, 0x42, 0x42, 0x42]'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    src_mac: '[0x23, 0x23, 0x23, 0x23, 0x23, 0x23]'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [760, 40]
+    rotation: 0
+    state: enabled
+- name: mac_tx_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"MPDU: cabecalho MAC 24 B + payload + FCS (4 B)"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1180, 3225]
+    rotation: 0
+    state: enabled
+- name: mag2
+  id: blocks_complex_to_mag_squared
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1140, 510]
+    rotation: 0
+    state: enabled
+- name: mag2_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"|s[n]|^2"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1180, 4250]
+    rotation: 0
+    state: enabled
+- name: mag_c
+  id: blocks_complex_to_mag
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [760, 510]
+    rotation: 0
+    state: enabled
+- name: mag_c_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"|a[n]|"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [780, 4250]
+    rotation: 0
+    state: enabled
+- name: mag_mf
+  id: blocks_complex_to_mag
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3700, 275]
+    rotation: 0
+    state: enabled
+- name: mag_rx
+  id: blocks_complex_to_mag
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [760, 980]
+    rotation: 0
+    state: enabled
+- name: mapper
+  id: ieee802_11_mapper
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'False'
+    encoding: ieee802_11.Encoding(encoding)
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1140, 40]
+    rotation: 0
+    state: enabled
+- name: mapper_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"PHY TX: scramble, FEC 1/2, puntura, interleaving, modulacao"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [780, 3225]
+    rotation: 0
+    state: enabled
+- name: mf_ltf
+  id: fir_filter_xxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    decim: '1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_delay: '0'
+    taps: ltf_taps
+    type: ccc
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3400, 275]
+    rotation: 0
+    state: enabled
+- name: mf_ltf_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"eq. (6): correlacao com o LT conhecido (filtro adaptado)"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3400, 1950]
+    rotation: 0
+    state: enabled
+- name: min_plateau_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Amostras consecutivas > threshold (o bloco exige min_plateau+1)"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1180, 2610]
+    rotation: 0
+    state: enabled
+- name: msg_dbg
+  id: blocks_message_debug
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    en_uvec: 'False'
+    log_level: info
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3040, 980]
+    rotation: 0
+    state: enabled
+- name: msg_dbg_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Metadados do PDU: encoding, snr, frequency offset, csi"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [780, 5275]
+    rotation: 0
+    state: enabled
+- name: msg_strobe
+  id: blocks_message_strobe
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    msg: pmt.cons(pmt.PMT_NIL, pmt.init_u8vector(int(payload_len), [0x41]*int(payload_len)))
+    period: interval
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 40]
+    rotation: 0
+    state: enabled
+- name: msg_strobe_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Payload de payload_len bytes a cada interval ms"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1180, 3020]
+    rotation: 0
+    state: enabled
+- name: mult
+  id: blocks_multiply_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '2'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 275]
+    rotation: 0
+    state: enabled
+- name: mult_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"s[n] * s*[n-16]"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 4045]
+    rotation: 0
+    state: enabled
+- name: nwin_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Janela de autocorrelacao (eq. 1) e da potencia (eq. 2, N_win+16)"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 2610]
+    rotation: 0
+    state: enabled
+- name: pad
+  id: foo_packet_pad2
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'False'
+    delay: 'False'
+    delay_sec: '0.001'
+    maxoutbuf: '0'
+    minoutbuf: '65536'
+    pad_front: '500'
+    pad_tail: int(pad_tail)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2280, 275]
+    rotation: 0
+    state: enabled
+- name: pad_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Silencio antes/depois de cada frame"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 3840]
+    rotation: 0
+    state: enabled
+- name: pad_tail_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"< 480 amostras: testa o MIN_GAP do sync_short (frames muito proximos)"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [780, 2815]
+    rotation: 0
+    state: enabled
+- name: parse
+  id: ieee802_11_parse_mac
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'False'
+    log: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2660, 1215]
+    rotation: 0
+    state: enabled
+- name: parse_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Desencapsula a MPDU (verifica o FCS)"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 5480]
+    rotation: 0
+    state: enabled
+- name: pcap
+  id: foo_wireshark_connector
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'False'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tech: '127'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2280, 1215]
+    rotation: 0
+    state: enabled
+- name: pcap_file
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: ''
+    file: cdig_80211a.pcap
+    type: byte
+    unbuffered: 'True'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1900, 1215]
+    rotation: 0
+    state: enabled
+- name: pcap_file_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Abrir em Wireshark (wlan.fc.type_subtype == 0x20)"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1180, 5480]
+    rotation: 0
+    state: enabled
+- name: pcap_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"PDUs -> pcap com DLT 127 (IEEE 802.11)"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [780, 5480]
+    rotation: 0
+    state: enabled
+- name: s2v
+  id: blocks_stream_to_vector
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: '64'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 745]
+    rotation: 0
+    state: enabled
+- name: s2v_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"1 simbolo OFDM = 64 amostras num vector"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 4865]
+    rotation: 0
+    state: enabled
+- name: sink_c
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'True'
+    grid: 'True'
+    gui_hint: 2,3,2,3
+    label1: c[n]
+    label10: Signal 10
+    label2: Signal 2
+    label3: Signal 3
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'False'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: '"c[n] - correlacao normalizada"'
+    nconnections: '1'
+    size: '1024'
+    srate: samp_rate
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.56'
+    tr_mode: qtgui.TRIG_MODE_AUTO
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: float
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: '|a|/p'
+    ymax: '1.1'
+    ymin: '0'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2280, 510]
+    rotation: 0
+    state: enabled
+- name: sink_long
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'True'
+    grid: 'True'
+    gui_hint: 4,0,3,1
+    label1: c_long[n]
+    label10: Signal 10
+    label2: Signal 2
+    label3: Signal 3
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'False'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: '"c_long[n] - correlacao com o LTF (filtro adaptado)"'
+    nconnections: '1'
+    size: '1024'
+    srate: samp_rate
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: 20e-6
+    tr_level: '0.8'
+    tr_mode: qtgui.TRIG_MODE_NORM
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: float
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: c_long
+    ymax: '1.1'
+    ymin: '0'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [4200, 330]
+    rotation: 0
+    state: enabled
+- name: sink_long_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Trigger 0.8 com atraso de 20 us: picos aparecem a meio do ecra. Cursor:
+      distancia T1-T2 = 3.2 us"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3400, 2090]
+    rotation: 0
+    state: enabled
+- name: sink_rx
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'True'
+    grid: 'True'
+    gui_hint: 2,0,2,3
+    label1: RX
+    label10: Signal 10
+    label2: Signal 2
+    label3: Signal 3
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'False'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: '"RX - |sinal recebido| (tempo)"'
+    nconnections: '1'
+    size: '8192'
+    srate: samp_rate
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.1'
+    tr_mode: qtgui.TRIG_MODE_AUTO
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: float
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: '|rx|'
+    ymax: '2'
+    ymin: '0'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 510]
+    rotation: 0
+    state: enabled
+- name: sl_delay
+  id: blocks_delay
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    delay: int(sync_length) + int(delay_offset)
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_ports: '1'
+    showports: 'False'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2660, 745]
+    rotation: 0
+    state: enabled
+- name: sl_delay_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Ramo atrasado: repoe as amostras consumidas na busca de picos"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [780, 4660]
+    rotation: 0
+    state: enabled
+- name: snr_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"SNR ~ 20*log10(1/noise): 0.05->26 dB, 0.10->20 dB, 0.30->10 dB, 0.60->4
+      dB. Confere com o campo snr das mensagens do decode (consola): 26.4 dB com noise=0.05"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [780, 6090]
+    rotation: 0
+    state: enabled
+- name: socket
+  id: network_socket_pdu
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    host: 127.0.0.1
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    mtu: '10000'
+    port: '52001'
+    tcp_no_delay: 'False'
+    type: TCP_SERVER
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1520, 1215]
+    rotation: 0
+    state: enabled
+- name: socket_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"PDUs por TCP 127.0.0.1:52001 - e preciso ligar um cliente: nc 127.0.0.1
+      52001. O Wireshark nao liga a sockets: abrir o cdig_80211a.pcap"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1180, 5685]
+    rotation: 0
+    state: enabled
+- name: sqrt_p64
+  id: blocks_transcendental
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: sqrt
+    type: float
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3700, 400]
+    rotation: 0
+    state: enabled
+- name: sync_length_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Janela de busca dos 2 picos LTF: minimo medido = 224 a 20 Msps"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 2815]
+    rotation: 0
+    state: enabled
+- name: sync_long
+  id: ieee802_11_sync_long
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'False'
+    log: 'False'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    sync_length: int(sync_length)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2280, 745]
+    rotation: 0
+    state: enabled
+- name: sync_long_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"CFO fina (2 LTF) + alinhamento + remocao do CP"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1180, 4660]
+    rotation: 0
+    state: enabled
+- name: sync_short
+  id: ieee802_11_sync_short
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    debug: 'False'
+    log: 'False'
+    maxoutbuf: '0'
+    min_plateau: int(min_plateau)
+    minoutbuf: '0'
+    threshold: threshold
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3040, 510]
+    rotation: 0
+    state: enabled
+- name: sync_short_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Valvula: min_plateau+1 amostras > threshold abrem a janela"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 4455]
+    rotation: 0
+    state: enabled
+- name: tag_dbg_long
+  id: blocks_tag_debug
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    display: 'True'
+    filter: '"wifi_start"'
+    name: '"long"'
+    num_inputs: '1'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3400, 745]
+    rotation: 0
+    state: enabled
+- name: tag_dbg_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Tags wifi_start: valor = CFO (rad/amostra). sync_long: CFO grossa - fina.
+      Contar com grep"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3400, 2160]
+    rotation: 0
+    state: enabled
+- name: tag_dbg_s2v
+  id: blocks_tag_debug
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    display: 'True'
+    filter: '"wifi_start"'
+    name: '"s2v"'
+    num_inputs: '1'
+    type: complex
+    vlen: '64'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3400, 980]
+    rotation: 0
+    state: enabled
+- name: tag_dbg_short
+  id: blocks_tag_debug
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    display: 'True'
+    filter: '"wifi_start"'
+    name: '"short"'
+    num_inputs: '1'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3400, 510]
+    rotation: 0
+    state: enabled
+- name: threshold_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"c_max = N_win/(N_win+16) = 0.75 para N_win=48: acima disso nunca deteta"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [780, 2610]
+    rotation: 0
+    state: enabled
+- name: throttle
+  id: blocks_throttle2
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    ignoretag: 'True'
+    limit: auto
+    maximum: '0.1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samples_per_second: samp_rate
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2272, 200.0]
+    rotation: 0
+    state: enabled
+- name: throttle_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"Throttle: sem hardware o fluxo corria o mais depressa possivel e a GUI
+      ficava sem resposta"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [380, 5885]
+    rotation: 0
+    state: enabled
+- name: tsmux
+  id: blocks_tagged_stream_mux
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    lengthtagname: '"packet_len"'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    ninputs: '2'
+    tag_preserve_head_pos: '1'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2660, 40]
+    rotation: 0
+    state: enabled
+- name: tsmux_note
+  id: note
+  parameters:
+    alias: ''
+    comment: ''
+    note: '"SIGNAL + dados numa tagged stream"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1180, 3430]
+    rotation: 0
+    state: enabled
+
+connections:
+- [alloc, '0', ifft, '0']
+- [c2s_hdr, '0', tsmux, '0']
+- [c2s_payload, '0', tsmux, '1']
+- [channel, '0', d16, '0']
+- [channel, '0', mag2, '0']
+- [channel, '0', mag_rx, '0']
+- [channel, '0', mf_ltf, '0']
+- [channel, '0', mult, '0']
+- [channel, '0', sync_short, '0']
+- [conj, '0', mult, '1']
+- [cp, '0', pad, '0']
+- [d16, '0', conj, '0']
+- [decode, out, msg_dbg, print]
+- [decode, out, parse, in]
+- [div, '0', sink_c, '0']
+- [div, '0', sync_short, '2']
+- [div_long, '0', sink_long, '0']
+- [eq, '0', decode, '0']
+- [eq, symbols, const_post, in]
+- [fft_rx, '0', eq, '0']
+- [gain_block, '0', channel, '0']
+- [hdr_gen, '0', c2s_hdr, '0']
+- [ifft, '0', cp, '0']
+- [ma_c, '0', mag_c, '0']
+- [ma_c, '0', sync_short, '1']
+- [ma_p, '0', div, '1']
+- [ma_p64, '0', sqrt_p64, '0']
+- [mac_tx, phy out, mapper, in]
+- [mag2, '0', ma_p, '0']
+- [mag2, '0', ma_p64, '0']
+- [mag_c, '0', div, '0']
+- [mag_mf, '0', div_long, '0']
+- [mag_rx, '0', sink_rx, '0']
+- [mapper, '0', c2s_payload, '0']
+- [mapper, '0', hdr_gen, '0']
+- [mf_ltf, '0', mag_mf, '0']
+- [msg_strobe, strobe, mac_tx, app in]
+- [mult, '0', ma_c, '0']
+- [pad, '0', throttle, '0']
+- [parse, out, pcap, in]
+- [parse, out, socket, pdus]
+- [pcap, '0', pcap_file, '0']
+- [s2v, '0', fft_rx, '0']
+- [s2v, '0', tag_dbg_s2v, '0']
+- [sl_delay, '0', sync_long, '1']
+- [sqrt_p64, '0', div_long, '1']
+- [sync_long, '0', s2v, '0']
+- [sync_long, '0', tag_dbg_long, '0']
+- [sync_short, '0', sl_delay, '0']
+- [sync_short, '0', sync_long, '0']
+- [sync_short, '0', tag_dbg_short, '0']
+- [throttle, '0', gain_block, '0']
+- [tsmux, '0', alloc, '0']
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0
