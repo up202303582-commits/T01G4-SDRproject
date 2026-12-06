@@ -1279,11 +1279,81 @@ blocks:
 - name: fecho_seguro
   id: snippet
   parameters:
-    section: main_after_init
-    priority: '0'
-    code: "import faulthandler\n_stop = self.stop\ndef _safe_stop():\n    # se o fecho encravar, ao fim\
-      \ de 5 s mostra onde parou e termina o processo\n    faulthandler.dump_traceback_later(5, exit=True)\n\
-      \    _stop()\nself.stop = _safe_stop"
+    alias: ''
+    code: |
+      import atexit, os, sys, threading
+
+      # A janela fecha de imediato; o fluxo para num fio e o processo sai quando o
+      # stop acabar. Nada aqui bloqueia a thread do Qt (era o que deixava a janela
+      # sem responder e o Run do GRC preso a espera do watchdog).
+      _stop_real, _wait_real = self.stop, self.wait
+      _pedido = threading.Event()   # stop pedido (uma so vez)
+      _parado = threading.Event()   # _stop_real + _wait_real terminaram
+
+      def _pedir_stop(*_a):
+          if _pedido.is_set():
+              return
+          _pedido.set()
+          try:
+              self.hide()
+          except Exception:
+              pass
+
+          def _trabalho():
+              try:
+                  _stop_real()
+                  _wait_real()
+              except Exception:
+                  pass
+              for _s in (sys.stdout, sys.stderr):
+                  try:
+                      _s.flush()
+                  except Exception:
+                      pass
+              _parado.set()
+              # sai já, sem o teardown do Qt/Python (era aí que o fecho se prendia)
+              os._exit(0)
+
+          threading.Thread(target=_trabalho, name="fecho", daemon=True).start()
+          # sai imediatamente: nao espera pelo stop() nem pelo teardown do Qt
+          for _s in (sys.stdout, sys.stderr):
+              try:
+                  _s.flush()
+              except Exception:
+                  pass
+          os._exit(0)
+          # rede: se um bloco se recusar a parar, o processo sai em 5 s
+          def _limite():
+              if not _parado.is_set():
+                  os._exit(0)
+          _t = threading.Timer(5.0, _limite)
+          _t.daemon = True
+          _t.start()
+
+      def _esperar_stop(*_a):
+          # so a saida do processo espera pelo stop; a janela nao
+          _parado.wait(6.0)
+
+      class _FiltroFecho(Qt.QObject):
+          # o main() gerado pelo GRC acaba em qapp.exec_() sem stop/wait: fechar a
+          # janela tem de parar o fluxo, senao fica vivo com o socket e o pcap abertos
+          def eventFilter(self, obj, ev):
+              if ev.type() == Qt.QEvent.Close:
+                  _pedir_stop()
+              return False
+
+      self.stop = _pedir_stop
+      self.wait = lambda *a: None
+      self._filtro_fecho = _FiltroFecho()
+      self.installEventFilter(self._filtro_fecho)
+      _app = Qt.QApplication.instance()
+      if _app is not None:
+          _app.aboutToQuit.connect(_pedir_stop)
+      atexit.register(_esperar_stop)
+      _fonte = "Pluto" if hasattr(self, "pluto") else (
+          "ficheiro" if hasattr(self, "rx_src") else "simulado (TX interno)")
+      print("fonte:", _fonte, flush=True)
+      print("pcap:", os.path.abspath("cdig_80211a.pcap"), flush=True)
   states:
     bus_sink: false
     bus_source: false
