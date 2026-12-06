@@ -112,8 +112,7 @@ With the **file** group, the `throttle` imposes 20 Msps of wall-clock time and `
 multiplies the recorded samples (amplitude ~10⁻³, hence the value 100). With the **Pluto** group the
 `throttle` is no longer the limit (the hardware sets the rate) and the digital gain goes to 1 — the
 Pluto delivers full-scale samples and has its own AGC. The `master_pluto.grc` and
-`tools/make_pluto.py` of v16 were removed: the Pluto source is inside the master. Details on
-connection, gains and pitfalls: [`../Week_07/README_Semana07.md`](../Week_07/README_Semana07.md).
+`tools/make_pluto.py` of v16 were removed: the Pluto source is inside the master.
 
 ## Outputs
 
