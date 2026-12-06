@@ -64,8 +64,8 @@ Master/
   recordings/             IQ 20 Msps (só o clip de 12 MB vai no git)
   tools/                  utilitários (point_input.py, janela_foto.py, ...)
   cdig_80211a.pcap        saída de cada corrida (não versionado)
-Week_01 .. Week_08    trabalho semanal e materiais de apoio
-arquivo/                  PDFs de referência e material antigo (fora do git)
+  Week_01 .. Week_08      trabalho semanal e materiais de apoio
+  arquivo/                PDFs de referência e material antigo (fora do git)
 ```
 
 ## Critérios de avaliação — onde está cada coisa
