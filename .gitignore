@@ -6,8 +6,8 @@ Master/recordings/*.bin
 __pycache__/
 
 # python gerado pelo grcc a partir de um .grc (nao versionado)
-Semana_07/master.py
-Semana_07/demo_s7_decode_payload.py
+Week_07/master.py
+Week_07/demo_s7_decode_payload.py
 
 # resultado de cada corrida do master
 Master/cdig_80211a.pcap

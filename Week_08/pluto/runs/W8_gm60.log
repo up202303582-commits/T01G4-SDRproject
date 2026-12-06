@@ -1,0 +1,12 @@
+# W8_gm60 {'gainmode': 'manual', 'pluto_gain': 60} freq=2437000000 secs=45
+Warning: QT_DEVICE_PIXEL_RATIO is deprecated. Instead use:
+   QT_AUTO_SCREEN_SCALE_FACTOR to enable platform plugin controlled per-screen factors.
+   QT_SCREEN_SCALE_FACTORS to set per-screen DPI.
+   QT_SCALE_FACTOR to set the application global scale factor.
+entrada (ficheiro): C:\Users\youss\Desktop\PLUTO\recordings\clip_ch6_20msps.bin (NAO EXISTE - este grupo nao arranca; corre Master/setup.sh)
+pcap: C:\Users\youss\Desktop\PLUTO\cdig_80211a.pcap
+fonte: Pluto
+pcap: C:\Users\youss\Desktop\PLUTO\cdig_80211a.pcap
+buffer_double_mapped :warning: allocate_buffer: tried to allocate   1365 items of size 48. Due to alignment requirements   4096 were allocated.  If this isn't OK, consider padding   your structure to a power-of-two bytes.   On this platform, our allocation granularity is 65536 bytes.
+frame_equalizer :info: encoding: 2 - length: 3366 - symbols: 562
+O
