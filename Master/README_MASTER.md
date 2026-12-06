@@ -1,36 +1,37 @@
-# Master — 802.11a/g/p receiver with three sources (simulated, IQ file, Pluto)
+# Master — 802.11a/g/p receiver with two sources (Pluto, IQ file)
 
-OFDM 802.11a/g/p receiver in GNU Radio. It has **three sources connected to the same flowgraph** and starts
-**out of the box** on the simulated source (internal 802.11a TX): no files, hardware or
-transmitter needed, just `Run`. For real traffic, switch to the **file** group (IQ recorded at
-20 Msps) or **Pluto**. In every case the receiver detects, equalizes, decodes, shows
-three plots and writes a `.pcap`.
+OFDM 802.11a/g/p receiver in GNU Radio. It has **two sources connected to the same flowgraph**:
+the **Pluto** (active by default) and an **IQ file** recorded at 20 Msps (disabled). Only one is
+active at a time. In both cases the receiver detects, equalizes, decodes, shows four plots and
+a statistics window, and writes a `.pcap` with a radiotap header.
 
 ```
-simulated: msg_strobe ─► mac ─► OFDM ─► channel ─┐
-file:      rx_src ─► gain_rx ────────────────────┼─► throttle ─┬─► |rx| (time)
-Pluto:     pluto ────────────────────────────────┘              ├─► c[n] (Schmidl & Cox)
-                                                                │      └─► sync_short ─► sync_long ─► FFT ─► eq ─┬─► constellation
-                                                                └──────────────────────────────────────────────┴─► decode ─► parse ─┬─► pcap
-                                                                                                                                   └─► socket 52001
+Pluto:  pluto ─────────────────┐
+file:   rx_src ─► gain_rx ─────┴─► throttle ─┬─► |rx| (time) and spectrum
+                                             ├─► c[n] (Schmidl & Cox)
+                                             │      └─► sync_short ─► sync_long ─► FFT ─► eq ─┬─► constellation
+                                             └───────────────────────────────────────────────┴─► decode ─► pcap_stats ─┬─► pcap (radiotap)
+                                                                                                                       └─► statistics window
 ```
 
-## Out-of-the-box start
+## Start-up
 
-`master.py` prints three lines at start-up:
+`master.py` prints these lines at start-up:
 
 ```
 entrada (ficheiro): C:\...\Master\recordings\clip_ch6_20msps.bin
-fonte: simulado (TX interno)
+pcap: C:\...\Master\cdig_80211a.pcap
+fonte: Pluto
 pcap: C:\...\Master\cdig_80211a.pcap
 ```
 
-The first says which file the **file** group would use (and warns if it does not exist), the second which
-of the three sources is active, the third where Wireshark should open. `master.py` changes to its
+`entrada (ficheiro)` says which file the **file** group would use (and warns if it does not exist), `fonte` says which
+of the two sources is active (`Pluto` or `ficheiro`), and `pcap` says which file Wireshark should open (it is
+printed twice: once by the `pcap_stats` block and once by the `fecho_seguro` snippet). `master.py` changes to its
 own folder at start-up, so relative paths (`recordings/…`, the pcap) always resolve
 to the same place — whether `Run` comes from GRC, from `run.ps1` or from `python Master/master.py`.
 
-(The console lines are printed in Portuguese by the program: *entrada (ficheiro)* = input (file), *fonte* = source, *simulado (TX interno)* = simulated (internal TX).)
+(The console lines are printed in Portuguese by the program: *entrada (ficheiro)* = input (file), *fonte* = source, *ficheiro* = file.)
 
 ## Installation (new machine)
 
@@ -60,18 +61,23 @@ powershell -ExecutionPolicy Bypass -File Master\run.ps1      # Windows
 bash Master/run.sh                                           # Linux/macOS
 ```
 
-or open `master.grc` in GNU Radio Companion and press **Run**. The three plot windows
-appear in the panel; the console prints, per frame, `snr` and `frequency offset`.
+or open `master.grc` in GNU Radio Companion and press **Run**. The plots appear in the main window
+and the statistics appear in a second window opened by `pcap_stats`.
+
+With the Pluto group active (the default), the Pluto must be connected before `Run`: the block connects to the
+device when the flowgraph starts. Without a Pluto, switch to the file group (see "Source: Pluto **or** file").
 
 ## The three required parameters
 
 | Control | What it is | Effect | Applied |
 |---|---|---|---|
-| **S&C window (N_win)** | window of the FIR filters for `a[n]` and `p[n]` (eq. 1 and 2 of Schmidl & Cox) | 16 → jittery metric, detects noise; 48 (reference value) → clean plateau; 128 → slow metric, delays detection | **in real time** |
-| **Threshold** | level of `c[n]` that opens the detection window (`min_plateau + 1` samples above) | low (0.3) → detects more, including false ones; high (0.9) → only strong STS get through; above the ceiling `N_win/(N_win+16)` it never triggers | **in real time** |
-| **RX gain** | multiplies the recorded samples (here they have amplitude ~10⁻³); the block of the file group applies `100 × gain`, so the value 1 already gives a gain of 100 | only changes the scale of the signal: 1 → `\|rx\|` ≈ 1; 10 → saturates the plot; does not change decoding (the detector is normalised) | **in real time** |
+| **S&C window (N_win)** | window of the FIR filters for `a[n]` and `p[n]` (eq. 1 and 2 of Schmidl & Cox) | 16 → jittery metric, detects noise; 48 (reference value) → clean plateau; 96 → slow metric, delays detection | **in real time** |
+| **Threshold** | level of `c[n]` that opens the detection window (`min_plateau + 1` samples above) | low (0.3) → detects more, including false ones; high → only strong STS get through; above the ceiling `N_win/(N_win+16)` (0.75 for N_win = 48) it never triggers | **in real time** |
+| **RX gain** | in the file group, multiplies the recorded samples (amplitude ~10⁻³); the block applies `100 × gain`, so the value 1 already gives a gain of 100 | only changes the scale of the signal: 1 → `\|rx\|` ≈ 1; 10 → saturates the plot; does not change decoding (the detector is normalised) | **in real time** |
 
 All three are **live sliders**. Moving `N_win` rebuilds the taps of the two FIR filters (`set_taps`), moving the `threshold` calls `set_k` on `c_escala`, and the gain is a `multiply_const` (`set_k`); measured with the flowgraph running, each of these callbacks blocks its block for less than 0.01 s, so the GUI stays responsive. `sync_short` has no threshold *setter*: it stays at 0.5 and `c_escala` multiplies `c[n]` by `0.5/threshold`, which gives exactly `c[n] > threshold`. The only one with a cost is `N_win` (it rebuilds the FIR history): changing it with dense traffic shows briefly in the frame rate.
+
+The panel also has **Equalizador** (LS / LMS / COMB / STA), **Escala Y do grafico RX** (Y scale of the RX plot) and **Ganho Pluto (dB)**. The Pluto gain slider has no effect in this version, because the Pluto block uses the `slow_attack` AGC.
 
 ## Input: `input_file`
 
@@ -82,8 +88,7 @@ python Master/tools/point_input.py C:/dados/Sample1_20MHz_Channel36.bin
 ```
 
 Recordings in `Master/recordings/` (3.6 GB — they stay on disk, they do **not** go into git, see `.gitignore`). The
-12 MB clip is cut by `setup` from the recordings zip; without the clip, the **simulated** group still
-starts (it is the one active by default):
+12 MB clip is cut by `setup` from the recordings zip:
 
 | File | Channel | `freq` to set in the variable | Duration at 20 Msps |
 |---|---|---|---|
@@ -92,62 +97,63 @@ starts (it is the one active by default):
 | `Sample2_20MHz_Channel6.bin` | 6 (2.4 GHz) | 2437e6 | 10 s |
 | `Sample3_20MHz_Channel100.bin` | 100 (5 GHz) | 5500e6 | 3.5 s |
 
-`freq` only feeds the metadata/radiotap of the pcap; it does not affect decoding. The
-`rx_src` block has `offset` and `length` in **samples** (useful to sweep a long recording without
-loading all of it) and `repeat: True`, so the 12 MB clip runs in a loop.
+With the file group, `freq` only feeds the equalizer metadata; it does not affect decoding (the radiotap
+header of the pcap has a fixed channel field, see "Outputs"). The `rx_src` block has `offset` and `length` in
+**samples** (useful to sweep a long recording without loading all of it) and `repeat: True`, so the 12 MB
+clip runs in a loop.
 
-## Source: file **or** Pluto
+## Source: Pluto **or** file
 
-There is **one** `master.grc` with three source groups, all already connected to the same
+There is **one** `master.grc` with two source groups, both already connected to the same
 `throttle`: only one is active at a time, and switching is `D` (disable the current group) + `E` (enable the
 desired one) in GRC, without rewiring.
 
 | Group | Blocks | Source | When |
 |---|---|---|---|
-| **simulated** (active by default) | `msg_strobe` → `mac_tx` → `mapper` → OFDM → `channel` (13 blocks) | TX synthesised in GRC itself | starts on any machine, with no files or hardware |
-| **file** | `rx_src` + `gain_rx` | `File Source` complex64, 20 Msps, `repeat: True` | real recordings |
-| **Pluto** | `pluto` + `pluto_gain` | `PlutoSDR Source` fc32, 20 Msps | Pluto connected over USB/Ethernet |
+| **Pluto** (active by default) | `pluto` | `PlutoSDR Source` fc32, 20 Msps, `uri = pluto_uri` (`ip:192.168.2.1`; empty = USB) | Pluto connected over Ethernet/USB |
+| **file** | `rx_src` + `gain_rx` | `File Source` complex64, 20 Msps, `repeat: True` | real recordings, no hardware |
 
 With the **file** group, the `throttle` imposes 20 Msps of wall-clock time and `gain_rx`
 multiplies the recorded samples (amplitude ~10⁻³, hence the value 100). With the **Pluto** group the
-`throttle` is no longer the limit (the hardware sets the rate) and the digital gain goes to 1 — the
-Pluto delivers full-scale samples and has its own AGC. The `master_pluto.grc` and
-`tools/make_pluto.py` of v16 were removed: the Pluto source is inside the master.
+`throttle` is no longer the limit (the hardware sets the rate) and the Pluto delivers full-scale samples with its
+own AGC (`slow_attack`); the canvas note says that 40 dB of manual gain gave 8 times fewer frames than the AGC. The
+connection can be tested with `iio_info -u ip:192.168.2.1`.
+
+The simulated group (internal 802.11a TX) of v18–v20 is not part of this version (see `CHANGELOG_MASTER.md`, v21).
 
 ## Outputs
 
-- **RX - |received signal|**: envelope of the signal; the tags `packet_len`/`psdu_len`/`encoding` appear attached to each frame.
-- **c[n]**: normalised Schmidl & Cox metric, with the dashed line at the `threshold` value.
+- **RX - |received signal|**: envelope of the signal.
+- **Spectrum RX**: spectrum of the received signal (2048-point FFT).
+- **c[n]**: normalised Schmidl & Cox metric.
 - **Post-equalizer constellation**: 48 data subcarriers per OFDM symbol.
-- **`Master/cdig_80211a.pcap`**: open in Wireshark. `master.py` prints the
-  absolute path of the file at start-up (`pcap: ...`), which is the one to open — the path is relative to the
-  working directory. Filter: `wlan.fc.type_subtype == 0x20` (*Data*). The frames carry an
-  LLC/SNAP header (OUI `00:00:00`, EtherType `0x88b5` for experimental use) and 10–100 B of
-  test payload (`0x41`), so Wireshark shows `wlan → llc → snap`.
-  No script is needed: the `file_sink` is *unbuffered*, so just open the file and
+- **Statistics window** (`pcap_stats`): frames per second, SNR, CFO and PSDU throughput, a bar chart per frame type, the last frame received and the totals.
+- **`Master/cdig_80211a.pcap`**: open in Wireshark. `pcap_stats` writes it with a **radiotap** header (link type 127), so
+  Wireshark shows `radiotap → wlan`. The radiotap fields are fixed (rate 6 Mb/s, channel 178, signal +10 dBm): they are
+  placeholders, not measurements. Filter: `wlan.fc.type_subtype == 0x20` (*Data*).
+  No script is needed: the file is written *unbuffered*, so just open it and
   do **View → Reload** (`Ctrl+R`) to see the frames that arrived since the last read. The
   `wireshark_live.py` only automates that *reload* (and warns when the flowgraph restarted and truncated the
   file); without it, reopen the pcap at each `Run`.
-- **TCP socket `127.0.0.1:52001`**: raw PDUs; a client is needed (`nc 127.0.0.1 52001`).
 
-## Custom block `rx_stats`
+There is no Parse MAC, Socket PDU or Message Debug block in this version: `pcap_stats` is the only consumer of the decoded frames.
 
-`epy_block` (Python inside the `.grc`; GRC extracts it to `Master/master_rx_stats.py`) that
-turns tags and messages into the four numbers of the panel: **Detected** (`wifi_start` tags at the
-output of `sync_short`), **Decoded** (messages from `decode` with FCS ok), **PDR** (%, in the
-same window) and **Frames/s**. Its inputs are the `sync_short` stream (it serves as a clock and carries the tags) and
-the `decoded` message; its outputs are four floats to the `stats_sink`.
+## Custom block `pcap_stats`
 
-| Parameter | Default | What it is |
-|---|---|---|
-| `janela_s` | `10.0` | length of the sliding window, in seconds |
-| `decim` | `20000` | samples per `work` call (1 kHz at 20 Msps: negligible load) |
-| `tag_key` | `wifi_start` | tag counted as a detection (works for any detector) |
+`epy_block` (Python inside the `.grc`; GRC extracts it to `Master/master_pcap_stats.py`). It has one message input,
+`in`, connected to the `out` port of `decode`, and no stream inputs or outputs. For each decoded frame it:
 
-Counting uses `time.monotonic()` and the rate divides by the time **actually elapsed**: after
-2 s the number is already correct, it does not wait for the 10 s window to fill.
+1. writes a pcap record (radiotap header + MPDU) to `cdig_80211a.pcap`;
+2. reads `snr` and `frequency offset` from the message metadata, and the type, transmitter and receiver from the MAC header;
+3. updates the counters that the statistics window shows every 0.5 s.
 
-## Measured results (15 s of running, `Master/recordings/`)
+The window is not opened if the environment variable `ESTAT_SEM_JANELA` is set (useful for runs without a screen).
+It replaces the gr-foo Wireshark Connector + File Sink and the older `rx_stats` block + QT Number Sink of v18–v20
+(`Master/master_rx_stats.py` is the extracted code of that older block and is no longer used by the `.grc`).
+
+## Measured results (15 s of running, `Master/recordings/`, v20)
+
+These measurements were taken with v20 (file group, FIR taps `1/N`). They have not yet been repeated with this version.
 
 | Input | Frames in 15 s (FIR) | Before (moving averages) |
 |---|---|---|
@@ -161,9 +167,8 @@ traffic in the capture), channels 36 and 100 are dense traffic.
 
 **Why the numbers went down.** Counting is done in wall-clock time: with the two FIR filters the chain processes ~77 % of the samples it processed with the moving averages (clip: 145 vs 188 frames in 24 s, 59 vs 77 in 12 s). Not a single detection is lost — at 5 Msps both versions count the same — speed is lost, and at 20 Msps the throttle is no longer the limit and the processing becomes it. On a Pluto in real time this means a smaller margin; lowering the `samplerate` to 10e6 recovers it (at the cost of the lag of 16 already documented).
 
-Counting: the **RX Statistics** panel (block `rx_stats`, 10 s sliding window) shows
-detected, decoded, PDR and frames/s every 0.5 s; for the total of a run,
-`grep -c "pdu length"` on the console or the number of packets in the pcap.
+Counting: the statistics window of `pcap_stats` shows the frames per second and the totals every 0.5 s; for the total
+of a run, count the packets in the pcap.
 
 ## Check against the paper (Schmidl & Cox)
 
@@ -171,38 +176,30 @@ The chain implements eq. (1)–(3) of the paper with the 802.11 STS (period 16 s
 
 | Paper | In the flowgraph |
 |---|---|
-| $P(d)=\sum_{m=0}^{L-1} r^*(d+m)\,r(d+m+L)$ | `d16` + `conj` + `mult` (lag 16) + `fir_c` (FIR with `N_win` taps `1/N_win`) |
-| $R(d)=\sum_{m=0}^{L-1}\lvert r(d+m+L)\rvert^2$ | `mag2` + `fir_p` (FIR with `N_win+16` taps `1/(N_win+16)`) |
+| $P(d)=\sum_{m=0}^{L-1} r^*(d+m)\,r(d+m+L)$ | `d16` + `conj` + `mult` (lag 16) + `fir_c` (FIR with `N_win` taps equal to 1) |
+| $R(d)=\sum_{m=0}^{L-1}\lvert r(d+m+L)\rvert^2$ | `mag2` + `fir_p` (FIR with `N_win+16` taps equal to 1) |
 | $M(d)=\lvert P(d)\rvert^2/R(d)^2$ | `mag_c` + `div` → $c[n]=\lvert a[n]\rvert/p[n]$ |
 | plateau of $M(d)$ | `sync_short` with `threshold` + `min_plateau` |
 
-**The paper's filter, not a moving average.** The two sliding sums are `filter.fir_filter_ccf` and `filter.fir_filter_fff` with rectangular taps (`nwin*[1.0/nwin]` and `(nwin+16)*[1.0/(nwin+16)]`), which is the block used in the paper's flowgraph. The maths is that of a moving average of `N` samples (same group delay, `(N-1)/2`): at 5 Msps, where neither version is limited by the CPU, the FIR and the moving average give exactly the same frames and the same SNR (clip 63/63 frames in 20 s, 9.8982 vs 9.8988 dB; channel 6 28/28, 8.75228 dB in both). What changes is the cost: two FIR filters with 48 and 64 taps per sample are ~25 % heavier than the O(1) sliding sum of `moving_average` (see “Measured results”).
+**The paper's filter, not a moving average.** The two sliding sums are `filter.fir_filter_ccf` and `filter.fir_filter_fff` with rectangular taps (`[1.0]*nwin` and `[1.0]*(nwin+16)`), which is the block used in the paper's flowgraph. The group delay is that of a moving average of `N` samples, `(N-1)/2`. What changes against a moving average is the cost: two FIR filters with 48 and 64 taps per sample are ~25 % heavier than the O(1) sliding sum of `moving_average` (see "Measured results").
 
-**Why `N_win+16` in `p[n]`.** The product uses samples offset by 16, so the power window covers both ends: it guarantees $\lvert a\rvert\le\sqrt{P\,(d)P\,(d+16)}$ for the two `N_win` windows. It costs a misalignment of 8 samples between the two branches (the 48-tap FIR delays 23.5 samples, the 64-tap one delays 31.5).
+**Why `N_win+16` in `p[n]`.** The product uses samples offset by 16, so the power window covers both ends: it guarantees $\lvert a\rvert\le p$ for the two `N_win` windows. It costs a misalignment of 8 samples between the two branches (the 48-tap FIR delays 23.5 samples, the 64-tap one delays 31.5).
 
-**Ceiling: 1, not 0.75.** The two sums are **averages** (taps `1/N`), so for the STS — constant modulus and periodic with period 16 — $\lvert a\rvert\to A$ and $p\to A$: **$c\to1$**, which is the Cauchy–Schwarz maximum when the two 48-sample windows see the same signal. Earlier versions of this document said $N_{win}/(N_{win}+16)=0.75$; that compares a sum of 48 samples with an average of 64, and it is not what these two FIR filters do. Measured with a `file_sink` at the output of `c[n]`: synthetic demo **p99 = 0.997** (max 1.009), clip in the master **p99 = 0.915**, p95 0.53, median 0.13, max **1.022** — the slight excess comes from the 64-sample window being able to fall on less power at the frame edges.
+**Ceiling: 0.75 for N_win = 48.** The two FIR filters are **sums** (taps equal to 1): $a[n]$ adds $N_{win}$ products and $p[n]$ adds $N_{win}+16$ powers. For the STS — constant modulus and periodic with period 16 — $\lvert a\rvert\to N_{win}A$ and $p\to(N_{win}+16)A$, so **$c\to N_{win}/(N_{win}+16)$**: 0.50 for N_win = 16, 0.75 for 48 and 0.86 for 96. A threshold above this ceiling never detects. (v17–v20 used taps `1/N`, which give a ceiling of 1; see `CHANGELOG_MASTER.md`, v21.)
 
-**Useful range of the `threshold` (measured on the clip, 15 s each, 2026-12):**
-
-| threshold | 0.30 | 0.40 | **0.56** | 0.70 | 0.80 | 0.90 |
-|---|---|---|---|---|---|---|
-| frames | 0 | 51 | **75** | 67 | 73 | 82 |
-
-Above 0.75 it **detects** — what limits is the threshold falling below the noise (~0.35) and the real plateau of the clip (~0.9), not a ceiling at 0.75.
-
-Below ~0.35 the `c[n]` of the noise is almost always above the threshold and the plateau detector never sees a rise; above ~0.72 there is never a plateau. **0.56 is the best measured point.**
+**Useful range of the `threshold`.** With the ceiling at 0.75 and the noise floor of `c[n]` at about 0.1, a threshold between 0.4 and 0.7 separates the two; **0.56** is the default. The sweep measured in v20 (taps `1/N`, ceiling 1) is in `CHANGELOG_MASTER.md` and does not apply directly to this version.
 
 **Deliberate differences from the paper:** (i) the paper uses $\lvert P\rvert^2/R^2$, here $\lvert P\rvert/R$ — a monotonic transformation, the threshold decision is the same; (ii) the paper looks for the maximum of the plateau, here threshold + `min_plateau` is used, which is what `gr-ieee802-11` offers; (iii) the fine CFO does not come from the phase between the two halves (paper), it comes from the 2 LTF (`sync_long`) and then from the 4 pilots (`frame_equalizer`) — more accurate in 802.11.
 
-**Numerical guard.** In silence $p\to0$ and the division gave `Inf`/`NaN` (`c[n]` went off the axis). `p_eps` (+1e-9) was added before the divider: the plot no longer has `Inf`/`NaN` spikes (it does not guarantee $c\le1$ — at the frame edges 1.02 is measured, see "Ceiling").
+**Numerical guard.** In silence $p\to0$ and the division gave `Inf`/`NaN` (`c[n]` went off the axis). `p_eps` (+1e-9) was added before the divider: the plot no longer has `Inf`/`NaN` spikes.
 
 ## Custom blocks that would make sense (not implemented)
 
 | Block | What for | Replaces | Effort |
 |---|---|---|---|
 | `sc_detector` | S&C metric with `set_window()`/`set_threshold()` **live**, output `c[n]` + detection tag | `d16`+`conj`+`mult`+`fir_c`+`mag_c`+`mag2`+`fir_p`+`div`+`sync_short` (9 blocks) | medium (Python, ~80 lines) |
-| ~~`frame_counter`~~ | solved: it is `rx_stats` (section above) | — | — |
-| `pcap_writer` | write the pcap without `gr-foo`, with a configurable name | `foo_wireshark_connector` | low/medium |
+| ~~`frame_counter`~~ | solved: it is the statistics window of `pcap_stats` | — | — |
+| ~~`pcap_writer`~~ | solved: `pcap_stats` writes the pcap without `gr-foo` | — | — |
 | `rx_source` | single source: file, list of files or SDR, with automatic scaling | `rx_src` + `gain_rx` | low |
 | `snr_csv` | write `snr`, `encoding`, `freq offset` per frame to a CSV | nothing (the guide's tables are done by hand) | low |
 | `csi_plot` | plot of $\lvert H(f)\rvert$ from the `csi` field of the messages | nothing | medium |
@@ -211,19 +208,21 @@ Below ~0.35 the `c[n]` of the noise is almost always above the threshold and the
 
 ## Known limitations
 
-- The Pluto path of the demo/master was **compiled** (rc = 0) but not run on hardware on this machine; running with the Pluto has to be done with the device connected.
+- **Pluto by default.** The Pluto group is the active one: without a Pluto connected, the flowgraph does not start until the file group is enabled instead.
 
 - **Closing the window.** The `main()` that GRC 3.10.12 generates for `qt_gui` ends in `qapp.exec_()`
   without `stop()`/`wait()`; closing the window left the process with the flowgraph threads alive
   (and GRC's *Run* stuck). The `snippet` `fecho_seguro` is connected to the window's *Close* event and
-  to `aboutToQuit`: it hides the window, does `stop`/`wait` in a thread and exits with code 0; a
-  2 s `Timer` guarantees the exit even if `stop` hangs, without writing files or messages.
+  to `aboutToQuit`: it hides the window, starts `stop`/`wait` in a thread and ends the process at once with
+  `os._exit(0)`, without waiting for `stop` to finish (the 5 s safety `Timer` written after that call is never reached).
 
-- **Heavier S&C filter.** The two FIR filters (48 and 64 taps) cost ~25 % of throughput at 20 Msps on this machine; the metric is identical to that of a moving average.
-- **Window and threshold only at start-up** (see above); the gain is real time.
+- **Heavier S&C filter.** The two FIR filters (48 and 64 taps) cost ~25 % of throughput at 20 Msps on this machine.
+- **Threshold and ceiling.** With summing taps, a threshold above `N_win/(N_win+16)` never detects; the slider goes up to 0.9.
+- **Fixed radiotap fields.** Rate, channel and signal in the pcap are constants, not values of each frame.
+- **Pluto gain slider.** No effect with the `slow_attack` AGC.
 - The constellation shows **real traffic**: a mix of BPSK/QPSK/QAM from several frames, so it is
-  a cloud and not two or four clean points as in the simulation.
-- `payload`/`MCS`/noise no longer exist as controls: they now come from the file.
+  a cloud and not two or four clean points as in a simulation.
+- `payload`/`MCS`/noise no longer exist as controls: they now come from the received signal.
 - Recordings with `Sample3` (channel 100) may have less traffic; in that case adjust `offset`.
 
-See `CHANGELOG_MASTER.md` for the history (v20 = this version).
+See `CHANGELOG_MASTER.md` for the history (v21 = this version).
