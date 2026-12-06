@@ -130,9 +130,9 @@ Um `throttle` a `samp_rate` fecha a cadeia depois do canal, como no master: gara
 
 ```bash
 # Linux
-grcc -o /tmp/s7 Semana_07/demo_s7_decode_payload.grc && python /tmp/s7/demo_s7_decode_payload.py
+grcc -o /tmp/s7 Week_07/demo_s7_decode_payload.grc && python /tmp/s7/demo_s7_decode_payload.py
 # Windows
-grcc -o .tmp\s7 Semana_07\demo_s7_decode_payload.grc; python .tmp\s7\demo_s7_decode_payload.py
+grcc -o .tmp\s7 Week_07\demo_s7_decode_payload.grc; python .tmp\s7\demo_s7_decode_payload.py
 ```
 
 ### 7.1 O que se observa
@@ -183,7 +183,7 @@ A 0,9 o detetor ainda não abre; a 0,6 ainda se descodificam 80 tramas em 10 s. 
 
 | Passo | Como | Resultado |
 |---|---|---|
-| Compila | `grcc -o /tmp/s7 Semana_07/demo_s7_decode_payload.grc` | rc = 0 (54 blocos, 40 ligações) |
+| Compila | `grcc -o /tmp/s7 Week_07/demo_s7_decode_payload.grc` | rc = 0 (54 blocos, 40 ligações) |
 | Corre | `python demo_s7_decode_payload.py` | 78–83 tramas em 10 s, `pdu length = 34`, 0 excepções |
 | Muda de MCS | editar `encoding` (0–7) e correr | `n_sym` = 14/7/5/4/2, tabela §7.2 |
 | FCS | nenhuma trama inválida no pcap | 0 descartes |
