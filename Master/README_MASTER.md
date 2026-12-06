@@ -395,7 +395,7 @@ O `sc_detector` é o único que muda a cadeia do guião — os restantes são in
   foram **removidos**; agora a consola do processo fica em **527 B** por 6–10 s.
   O pcap e a janela de estatísticas são agora do bloco `pcap_stats` (ver acima); o socket TCP
   e o `parse` foram **removidos** (não faziam nada com estas fontes). O mesmo `snippet` está na demo da semana 7
-  (`Semana_07/demo_s7_decode_payload.grc`).
+  (`Week_07/demo_s7_decode_payload.grc`).
 
 - **Filtro de S&C mais pesado.** Os dois FIR (48 e 64 taps) custam ~25 % de débito a 20 Msps nesta máquina; a métrica é idêntica à de uma média móvel.
 - **O `N_win` reconstrói os taps dos FIR** (a taxa pode hesitar um instante); o `threshold` e o ganho são a quente (ver acima).
