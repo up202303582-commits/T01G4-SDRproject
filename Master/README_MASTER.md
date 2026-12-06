@@ -125,7 +125,7 @@ Com o grupo **ficheiro**, o `throttle` impõe 20 Msps de tempo de parede e o `ga
 multiplica as amostras gravadas por `100 × ganho` (o clip vem com amplitude ~10⁻³, daí o 100).
 Com o grupo **Pluto** o `throttle` deixa de ser o limite (o hardware impõe a cadência) e o ganho
 digital fica a 1 — o Pluto entrega amostras a escala inteira. Detalhes de ligação, ganhos e
-armadilhas: [`../Semana_07/README_Semana07.md`](../Semana_07/README_Semana07.md).
+armadilhas: [`../Week_07/README_Week07.md`](../Week_07/README_Week07.md).
 
 ## Porque aparecem `O` (overflow) — e porque a Pluto não é o limite
 
