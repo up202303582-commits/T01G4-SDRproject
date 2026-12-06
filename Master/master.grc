@@ -85,7 +85,7 @@ blocks:
 - name: gain
   id: variable_qtgui_range
   parameters:
-    label: 'Ganho (sim: TX / ficheiro: RX)'
+    label: 'Ganho (ficheiro: RX)'
     rangeType: float
     value: '1'
     start: '0.1'
@@ -691,7 +691,7 @@ blocks:
 - name: nota_entrada
   id: note
   parameters:
-    note: '"FONTES (so uma ativa de cada vez): [1] SIMULADO (por defeito) = msg_strobe ... channel. [2] FICHEIRO = rx_src + gain_rx (input_file e freq 5.5e9 p/ canal 100). [3] PLUTO = pluto (freq 2.437e9, ganho no slider). Trocar: selecionar o grupo atual (caixa) + D; selecionar o outro + E. Todas ligam ao mesmo ponto: throttle."'
+    note: '"FONTES (so uma ativa de cada vez): [1] PLUTO (por defeito) = pluto (freq 2.437e9, AGC slow_attack). [2] FICHEIRO = rx_src + gain_rx (input_file; freq 5.5e9 p/ canal 100). Trocar: selecionar o grupo atual (caixa) + D; selecionar o outro + E. Ambas ligam ao mesmo ponto: throttle."'
   states:
     bus_sink: false
     bus_source: false
@@ -704,7 +704,7 @@ blocks:
 - name: nota_sc
   id: note
   parameters:
-    note: '"METRICA (Schmidl & Cox): d16+conj+mult = s[n]*s*[n-16] | fir_c = media de N_win amostras -> a[n] | mag2+fir_p = media de N_win+16 amostras -> p[n] | taps 1/N (o fir_filter nao normaliza) -> c[n]=|a|/p ~ 1.0 no STS, independente de N_win | p_eps soma 1e-9 para nao dividir por zero."'
+    note: '"METRICA (Schmidl & Cox): d16+conj+mult = s[n]*s*[n-16] | fir_c = soma de N_win amostras -> a[n] | mag2+fir_p = soma de N_win+16 amostras -> p[n] | taps [1.0] (somas) -> c[n]=|a|/p ~ N_win/(N_win+16) no STS (0.75 com N_win=48); threshold acima disto nunca deteta | p_eps soma 1e-9 para nao dividir por zero."'
   states:
     bus_sink: false
     bus_source: false
@@ -730,7 +730,7 @@ blocks:
 - name: nota_out
   id: note
   parameters:
-    note: '"SAIDA: decode = de-interleaving + Viterbi + descrambler + FCS | decode -> pcap (todas as tramas validas) | decode -> msg_dbg | parse -> socket TCP 127.0.0.1:52001 (so MPDU >= 20 bytes; precisa de cliente: nc 127.0.0.1 52001). | WIRESHARK: abrir cdig_80211a.pcap e fazer View -> Reload (Ctrl+R) para ver as tramas novas; wireshark_live.py so automatiza o reload."'
+    note: '"SAIDA: decode = de-interleaving + Viterbi + descrambler + FCS | decode -> pcap_stats: escreve cdig_80211a.pcap (radiotap, DLT 127) e abre a janela de estatisticas. | WIRESHARK: abrir cdig_80211a.pcap e fazer View -> Reload (Ctrl+R) para ver as tramas novas; wireshark_live.py so automatiza o reload."'
   states:
     bus_sink: false
     bus_source: false
@@ -1032,7 +1032,7 @@ blocks:
 - name: nota_fonte
   id: note
   parameters:
-    note: '"TROCAR FONTE: D no grupo ativo, E no grupo pretendido. Simulado = 13 blocos (msg_strobe, mac_tx, mapper, hdr_gen, c2s_hdr, c2s_payload, tsmux, alloc, ifft, cp, pad, gain_block, channel). Ficheiro = rx_src + gain_rx. Pluto = pluto. Se nao tens a Pluto ligada, deixa-a desativada (o bloco liga ao dispositivo ao arrancar)."'
+    note: '"TROCAR FONTE: D no grupo ativo, E no grupo pretendido. Pluto = pluto. Ficheiro = rx_src + gain_rx. Se nao tens a Pluto ligada, desativa-a e ativa o ficheiro (o bloco liga ao dispositivo ao arrancar)."'
   states:
     bus_sink: false
     bus_source: false
@@ -1071,7 +1071,7 @@ blocks:
 - name: rotulo_fontes
   id: note
   parameters:
-    note: '"=== FONTES === (so uma ativa; ligam todas ao throttle)"'
+    note: '"=== FONTES === (so uma ativa; ligam ambas ao throttle)"'
   states:
     bus_sink: false
     bus_source: false
