@@ -265,6 +265,46 @@ blocks:
     coordinate: [40, 1240.0]
     rotation: 0
     state: enabled
+- name: blocks_moving_average_xx_0
+  id: blocks_moving_average_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    length: int(nwin)
+    max_iter: '4000'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    scale: '1'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1680, 252.0]
+    rotation: 0
+    state: enabled
+- name: blocks_moving_average_xx_0_0
+  id: blocks_moving_average_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    length: int(nwin) + 16
+    max_iter: '4000'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    scale: '1'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1440, 516.0]
+    rotation: 0
+    state: enabled
 - name: c_scale
   id: blocks_multiply_const_vxx
   parameters:
@@ -393,44 +433,6 @@ blocks:
     bus_structure: null
     coordinate: [856, 896.0]
     rotation: 180
-    state: enabled
-- name: fir_c
-  id: fir_filter_xxx
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    decim: '1'
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    samp_delay: '0'
-    taps: '[1.0]*int(nwin)'
-    type: ccf
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [1704, 268.0]
-    rotation: 0
-    state: enabled
-- name: fir_p
-  id: fir_filter_xxx
-  parameters:
-    affinity: ''
-    alias: ''
-    comment: ''
-    decim: '1'
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    samp_delay: '0'
-    taps: '[1.0]*(int(nwin)+16)'
-    type: fff
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [1408, 532.0]
-    rotation: 0
     state: enabled
 - name: gain_rx
   id: blocks_multiply_const_vxx
@@ -982,7 +984,7 @@ blocks:
   states:
     _io_cache: '(''pcap + statistics'', ''blk'', [(''freq'', ''5180000000.0''), (''threshold'',
       ''0.75''), (''nwin'', ''48''), (''gain_db'', ''40.0''), (''eq_algo'', ''0'')],
-      [(''0'', ''complex'', 1), (''symbols'', ''message'', 1), (''in'', ''message'',
+      [(''0'', ''complex'', 1), (''in'', ''message'', 1), (''symbols'', ''message'',
       1)], [], ''802.11 decoded-frame statistics, pcap writer and CSV logger.\n\n    Stream
       input 0: output of sync_short (only used to count "wifi_start" tags,\n    i.e.
       detections). Message input "in": decoded frames from decode_mac.\n    Message
@@ -1501,6 +1503,9 @@ blocks:
     state: enabled
 
 connections:
+- [blocks_moving_average_xx_0, '0', mag_c, '0']
+- [blocks_moving_average_xx_0, '0', sync_short, '1']
+- [blocks_moving_average_xx_0_0, '0', p_eps, '0']
 - [c_scale, '0', sync_short, '2']
 - [conj, '0', mult, '1']
 - [d16, '0', conj, '0']
@@ -1510,14 +1515,11 @@ connections:
 - [eq, '0', decode, '0']
 - [eq, symbols, pcap_stats, symbols]
 - [fft_rx, '0', eq, '0']
-- [fir_c, '0', mag_c, '0']
-- [fir_c, '0', sync_short, '1']
-- [fir_p, '0', p_eps, '0']
 - [gain_rx, '0', throttle, '0']
-- [mag2, '0', fir_p, '0']
+- [mag2, '0', blocks_moving_average_xx_0_0, '0']
 - [mag_c, '0', div, '0']
 - [mag_rx, '0', sink_rx, '0']
-- [mult, '0', fir_c, '0']
+- [mult, '0', blocks_moving_average_xx_0, '0']
 - [p_eps, '0', div, '1']
 - [pluto, '0', throttle, '0']
 - [rx_src, '0', gain_rx, '0']
