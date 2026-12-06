@@ -403,13 +403,48 @@ comparable with the 15 s table in the README): `grcc` rc = 0; simulated source 1
 swapped, 81 frames in 10 s and a 3507 B pcap; a run from another folder writes the pcap in
 `Master/`; `point_input.py` idempotent.
 
+## v21 — Pluto by default, `pcap_stats` and the documentation aligned with the `.grc`
+
+This entry describes the `master.grc` committed on 4 December 2026, which changed after v20, and brings the
+README and the canvas notes back into line with it.
+
+**Sources.** Two groups instead of three: **Pluto** (`pluto`, enabled by default, `uri = pluto_uri`,
+`slow_attack` AGC) and **file** (`rx_src` + `gain_rx`, disabled). The simulated group (13 blocks, internal
+802.11a TX) was removed. The title of the flowgraph is now "Master - recetor 802.11a/g/p (fonte: ficheiro / Pluto)".
+
+**Outputs.** `decode` → `pcap_stats` only. The Parse MAC, the Socket PDU on TCP 52001, the Message Debug,
+the gr-foo Wireshark Connector + File Sink and the `rx_stats` block + QT Number Sink were removed.
+
+**New custom block `pcap_stats`** (`epy_block`, extracted to `master_pcap_stats.py`). Message input `in`
+from `decode`. It writes `cdig_80211a.pcap` with a **radiotap** header (link type 127; fixed fields: rate 6 Mb/s,
+channel 178, signal +10 dBm) and opens a statistics window (frames/s, SNR, CFO, PSDU throughput, bars per
+frame type, last frame, totals), refreshed every 0.5 s. `master_rx_stats.py` stays in the folder but is no
+longer used by the `.grc`.
+
+**Taps of the S&C filters.** `fir_c` and `fir_p` now have taps `[1.0]*nwin` and `[1.0]*(nwin+16)` (**sums**),
+not `1/N`. With sums, the plateau of $c[n]$ on the STS is $N_{win}/(N_{win}+16)$ = 0.75 for $N_{win}=48$,
+not 1. This reverses the v17 erratum for this version: the erratum was right for taps `1/N`, but those are
+no longer the taps of the `.grc`. The threshold sweep of v11 and the measurements of v16–v20 were taken
+with taps `1/N` and were not repeated.
+
+**Window close.** `fecho_seguro` now calls `os._exit(0)` right after starting `stop`/`wait` in a thread,
+so the window closes at once; the 5 s safety timer written after that call is never reached.
+
+**Panel.** Besides `nwin`, `threshold` and `gain`, the panel has `eq_algo` (Equalizador: LS / LMS / COMB /
+STA), `escala_rx` (Y scale of the RX plot) and `pluto_gain` (no effect while the AGC is selected). The plots
+are `sink_rx`, `spectrum` (Espetro RX), `sink_c` and `const_post`.
+
+**Documentation.** `README_MASTER.md` rewritten for this version (two sources, `pcap_stats`, ceiling
+$N_{win}/(N_{win}+16)$, Pluto in the limitations). Canvas notes `nota_entrada`, `nota_fonte`,
+`rotulo_fontes`, `nota_sc` and `nota_out` and the label of the `gain` slider updated to match the blocks.
+
 ## Technical debt and next steps (W7+)
 
 | Item | Impact | Effort |
 |---|---|---|
 | ~~Guard on the division of $c[n]$ ($p<\epsilon$)~~ | solved in v11 with `p_eps` (+1e-9) | — |
 | ~~`N_win` applicable live~~ | solved in v18: slider with live `set_taps`, 0.00 s of blocking measured | — |
-| Radiotap in the pcap | physical metrics in Wireshark | medium |
+| Radiotap in the pcap | done in v21 (`pcap_stats`), but with fixed fields; fill rate, channel and signal from the frame metadata | low |
 | `decode_mac` split into blocks (deinterleaver, Viterbi, descrambler) | real experimentation with algorithms | high (C++/GRC) |
 | Resampling/AGC in the receive chain | robustness with the Pluto | medium |
 
@@ -436,4 +471,5 @@ v17 metric erratum (ceiling 1, not 0.75) + demo constellation with markers
 v18 a single master with 3 sources (D/E), rx_stats block on the panel, safe window close
 v19 pcap with LLC/SNAP (SNAP readable in Wireshark) + pcap path printed + close without messages
 v20 out of the box (start-up banner, master folder, gain_rx x100) + rx_stats revised
+v21 Pluto by default + file, pcap_stats (radiotap pcap + statistics window), summing FIR taps, docs aligned
 ```
