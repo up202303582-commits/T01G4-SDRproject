@@ -150,14 +150,14 @@ class master(gr.top_block, Qt.QWidget):
         # Variables
         ##################################################
         self.samp_rate = samp_rate = 20000000
-        self.channel = channel = 36
+        self.channel = channel = 6
         self.threshold = threshold = 0.75
         self.sync_length = sync_length = 320
         self.rx_scale = rx_scale = 0.2
         self.pluto_gain = pluto_gain = 52
         self.nwin = nwin = 48
         self.min_plateau = min_plateau = 2
-        self.input_file = input_file = 'recordings/20MHz_Channel%d.bin' % channel
+        self.input_file = input_file = 'recordings/clip_ch6_20msps.bin' if channel == 6 else 'recordings/20MHz_Channel%d.bin' % channel
         self.gain = gain = 40
         self.freq = freq = (2407 + 5*channel)*1e6 if channel <= 14 else (5000 + 5*channel)*1e6
         self.eq_algo = eq_algo = 0
@@ -464,7 +464,7 @@ class master(gr.top_block, Qt.QWidget):
     def set_channel(self, channel):
         self.channel = channel
         self.set_freq((2407 + 5*self.channel)*1e6 if self.channel <= 14 else (5000 + 5*self.channel)*1e6)
-        self.set_input_file('recordings/20MHz_Channel%d.bin' % self.channel)
+        self.set_input_file('recordings/clip_ch6_20msps.bin' if self.channel == 6 else 'recordings/20MHz_Channel%d.bin' % self.channel)
 
     def get_threshold(self):
         return self.threshold

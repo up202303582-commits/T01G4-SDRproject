@@ -126,10 +126,24 @@ def _read(msg):
     return meta, bytes(pmt.u8vector_elements(val)) if pmt.is_u8vector(val) else b""
 
 
+def _to_float(v):
+    """Number inside a PMT, whatever its type.
+
+    gr-ieee802-11 (frame_equalizer) tags "snr" and "frequency offset" as doubles
+    but "encoding" and "frame bytes" as uint64, and pmt.to_double() refuses a
+    uint64 (it only takes reals and longs), so each type is tried in turn.
+    """
+    if pmt.is_real(v) or pmt.is_integer(v):
+        return float(pmt.to_double(v))
+    if pmt.is_uint64(v):
+        return float(pmt.to_uint64(v))
+    return float(pmt.to_python(v))
+
+
 def _number(meta, key, default=0.0):
     try:
         v = pmt.dict_ref(meta, pmt.intern(key), pmt.PMT_NIL)
-        return default if pmt.is_null(v) else float(pmt.to_double(v))
+        return default if pmt.is_null(v) else _to_float(v)
     except Exception:
         return default
 
@@ -151,6 +165,30 @@ def _ideal(enc):
     levels = {1: [-1, 1], 2: [-3, -1, 1, 3], 3: [-7, -5, -3, -1, 1, 3, 5, 7]}[m]
     norm = {1: 2.0, 2: 10.0, 3: 42.0}[m] ** 0.5
     return [complex(a, b) / norm for a in levels for b in levels]
+
+
+# minimum distance between ideal points (unit power) for BPSK, QPSK, 16-QAM, 64-QAM
+_DMIN = [2.0, 2.0 ** 0.5, 2.0 / 10.0 ** 0.5, 2.0 / 42.0 ** 0.5]
+
+
+def _guess_order(pts):
+    """Fallback when the decoder gives no 'encoding': the lowest-order
+    modulation whose ideal points fit the (unit-power) symbols well.
+    Returns an encoding index (0, 2, 4 or 6, i.e. the 1/2-rate one of each
+    modulation; only the modulation matters for the drawing) or None."""
+    if len(pts) < 48:
+        return None
+    z = np.asarray(pts[-48 * 40:], dtype=np.complex64)
+    power = float(np.mean(np.abs(z) ** 2))
+    if power <= 0:
+        return None
+    z = z / power ** 0.5
+    for m in range(4):
+        ideal = np.asarray(_ideal(2 * m), dtype=np.complex64)
+        err = np.min(np.abs(z[:, None] - ideal[None, :]), axis=1)
+        if float(np.sqrt(np.mean(err ** 2))) < 0.25 * _DMIN[m]:
+            return 2 * m
+    return None
 
 
 def _mac(data):
@@ -387,7 +425,12 @@ class _Constellation(Qt.QWidget):
         font.setBold(False)
         font.setPointSize(9)
         p.setFont(font)
-        side = max(60, min(r.width() - 24, r.height() - 78))
+        fm = p.fontMetrics()
+        line_h = fm.lineSpacing()
+        # room for the two text lines under the plot, measured with the real font
+        # (with screen scaling the old fixed 28 px was too small and they overlapped)
+        text_h = 2 * line_h + 12
+        side = max(60, min(r.width() - 24, r.height() - 40 - text_h - 6))
         half = side / 2.0
         cx = r.left() + r.width() / 2.0
         cy = r.top() + 40 + half
@@ -406,6 +449,8 @@ class _Constellation(Qt.QWidget):
         for g in (-1.0, 1.0):
             p.drawLine(int(sx(g)), int(cy - half), int(sx(g)), int(cy + half))
             p.drawLine(int(cx - half), int(sy(g)), int(cx + half), int(sy(g)))
+        # keep the dots inside the plot so they never cover the text below
+        p.setClipRect(Qt.QRectF(cx - half - 4, cy - half - 4, side + 8, side + 8))
         pts = self.pts
         if len(pts) > 3000:
             pts = pts[::len(pts) // 3000 + 1]
@@ -420,17 +465,29 @@ class _Constellation(Qt.QWidget):
                 x, y = z.real * k, z.imag * k
                 if abs(x) < self.SPAN * 1.4 and abs(y) < self.SPAN * 1.4:
                     p.drawEllipse(Qt.QPointF(sx(x), sy(y)), 1.6, 1.6)
+        enc = self.enc
+        if enc is not None and 0 <= int(enc) < 8:
+            what = "last decoded frame: " + ENC_NAMES[int(enc)]
+        else:
+            enc = _guess_order(self.pts)
+            if enc is not None:
+                what = ("modulation guessed from the points: "
+                        + ENC_NAMES[enc].split(" ")[0])
+            else:
+                what = "no 'encoding' from the decoder, modulation unclear"
         p.setPen(Qt.QPen(Qt.QColor(AMBER), 2))
         p.setBrush(Qt.Qt.NoBrush)
-        for z in _ideal(self.enc):
+        for z in _ideal(enc):
             p.drawEllipse(Qt.QPointF(sx(z.real), sy(z.imag)), 5, 5)
+        p.setClipping(False)
         p.setPen(Qt.QColor(MUTED))
-        if self.enc is not None and 0 <= int(self.enc) < 8:
-            what = "last decoded frame: " + ENC_NAMES[int(self.enc)]
-        else:
-            what = "ideal points need the decoder's 'encoding' field"
-        p.drawText(16, r.bottom() - 28, "%d points  |  ideal points in amber" % len(self.pts))
-        p.drawText(16, r.bottom() - 10, what)
+        width = r.width() - 32
+        base2 = r.bottom() - 8 - fm.descent()
+        base1 = base2 - line_h
+        p.drawText(16, base1, fm.elidedText(
+            "%d points  |  ideal points in amber" % len(self.pts),
+            Qt.Qt.ElideRight, width))
+        p.drawText(16, base2, fm.elidedText(what, Qt.Qt.ElideRight, width))
         p.end()
 
 
